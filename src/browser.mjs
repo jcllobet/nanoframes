@@ -21,7 +21,7 @@ export async function serve(root, plan, folders, boards = false) {
       if (path === '/stage') return send('text/html', stage);
       if (path === '/plan') return send('application/json', JSON.stringify({ plan, folders, boards }));
       let file;
-      if (/^\/engine\/(frame|timeline|preview|html-scene|pose-motion)\.js$/.test(path)) file = await inside(engine, path.slice(8));
+      if (/^\/engine\/(frame|timeline|preview|html-scene|pose-motion|handoff-2d)\.js$/.test(path)) file = await inside(engine, path.slice(8));
       if (path === '/engine/effects.css') file = await inside(engine,'effects.css');
       if (path.startsWith('/project/') && !path.split('/').some(p => p.startsWith('.')) && types[extname(path)]) file = await inside(root, path.slice(9));
       if (/^\/frames\/[a-f0-9]{64}\/\d{8}\.png$/.test(path) && Object.values(folders).includes(path.split('/')[2])) file = await inside(root, `.nanoframes/${path.slice(8)}`);

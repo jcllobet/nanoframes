@@ -1,4 +1,5 @@
 import { connectPoses } from './pose-motion.js';
+import { handoff2D } from './handoff-2d.js';
 
 async function ready(doc) {
   await Promise.all([...doc.images].map(img => img.decode().catch(() => { throw new Error(`Image failed: ${img.currentSrc || img.src}`); })));
@@ -34,7 +35,7 @@ export async function mountHtml(host, scene, context, boards, initialFootage) {
   if (scene.motion && !boards) {
     const module = await import(context.asset(scene.motion));
     if (typeof module.mount !== 'function') throw new Error(`${scene.motion} must export mount`);
-    draw = await module.mount(body,{...context,poses:scene.poses ?? {},connectPoses});
+    draw = await module.mount(body,{...context,poses:scene.poses ?? {},connectPoses,handoff2D});
     if (typeof draw !== 'function') throw new Error(`${scene.motion}: mount must return a draw function`);
   }
   return async state => {

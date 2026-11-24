@@ -23,6 +23,17 @@ nf sample film.mjs --frames tool/offered,tool/taken:-1,tool/taken,tool/landed --
 nf rough film.mjs --from tool/offered --to tool/landed:1 --out out/move.mp4
 ```
 
+### Pass one object between two moving 2D anchors
+
+Use `handoff2D` in a motion module when a tool, card or other persistent object changes who carries it. Supply functions that return the giver’s and receiver’s local-to-scene `DOMMatrix` for any frame. Keep the object in the same shared scene space with `transform-origin: 0 0`. `offset` is the object’s initial grip relative to the giver; it defaults to identity.
+
+```js
+const carried = handoff2D({at: poses.contact, from: hand, to: holder, offset: grip});
+return ({local}) => { tool.style.transform = carried(local); };
+```
+
+At contact the helper preserves the object’s full planar transform. Afterward it carries that pose with the receiver, even if the receiver rotates or scales. It does not line up distant hands, match velocity, change the paint order or recover hidden fingers. Author the approach, release, and any foreground mask yourself. [See the two rendered examples and decoded-frame check](handoff/README.md).
+
 ### Four reusable treatments
 
 These are original CSS recipes, not imported HyperFrames blocks. The choices draw on CleanTake's curated before/after, directional wipe, iris, and attention-guiding camera vocabulary. No catalog installation or vendor bundle is required. Set variables in your pose CSS and pass the **computed property** to `connectPoses`.
