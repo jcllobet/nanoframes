@@ -8,7 +8,7 @@ Nanoframes turns an editable JavaScript timeline into a local MP4. It’s for de
 
 ## See your first frame
 
-Install Node 22+, Google Chrome, and FFmpeg with `libx264`. Put `ffmpeg` and `ffprobe` on `PATH`. Run these commands from this checkout; `CHROME_PATH` can point to a different Chromium executable.
+Install Node 22+ and Google Chrome. For footage or MP4 exports, including the example below, also put `ffmpeg` (with `libx264`) and `ffprobe` on `PATH`. Boards and stills with no footage in the selected frames do not need either executable. Run these commands from this checkout; `CHROME_PATH` can point to a different Chromium executable.
 
 ```sh
 npm ci

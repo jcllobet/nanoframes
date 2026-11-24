@@ -13,14 +13,14 @@ async function digest(file) {
 /** Cache only the requested source frames. Extract to a staging directory so an interrupted FFmpeg run cannot poison the cache. */
 export async function prepare(root, plan, first, end, samples) {
   const folders = {}, identities = new Map();
-  let extracted = 0;
-  const version = (await run('ffmpeg', ['-version'])).split('\n')[0];
+  let extracted = 0, version;
   for (const scene of plan.scenes) {
     if (scene.end <= first || end <= scene.start) continue;
     const selected = samples?.filter(frame => frame >= scene.start && frame < scene.end);
     if (selected && !selected.length) continue;
     await inside(root, scene.src);
     if (!scene.footage) continue;
+    version ??= (await run('ffmpeg', ['-version'])).split('\n')[0];
     const file = await inside(root, scene.footage.src);
     if (!identities.has(file)) {
       if (!(await probe(file)).some(s => s.codec_type === 'video')) throw new Error(`${scene.id}: no video stream in ${file}`);
