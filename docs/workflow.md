@@ -1,0 +1,93 @@
+# Make a film from a brief
+
+Use the project skills [nanoframes-film](../.agents/skills/nanoframes-film/SKILL.md) to author/revise and [nanoframes-study](../.agents/skills/nanoframes-study/SKILL.md) for reference teardown. In Pi open this repository and reload project skills. No agent, account or API key is required to run the CLI. There is no model inside `render`. Use existing trusted film modules without migrating them.
+
+## Start, review, assign
+
+From the Nanoframes repository:
+
+```sh
+nf() { node "$NF/cli.mjs" "$@"; }
+NF="$PWD"
+nf init /tmp/my-film
+cd /tmp/my-film
+```
+
+`init` requires a **new** directory. For existing documents use `--brief PATH --script PATH --brand PATH` separately or together; they are copied byte-for-byte. Otherwise it gives you a complete editable silent example. It does not convert prose into scenes. The user or film skill replaces the example decisions and shot plan before making a different film.
+
+| Decision | Reviewable file | Production owner |
+| --- | --- | --- |
+| What must the viewer learn? What proof exists? | `brief.md` | The author updates the script if the promise changes. |
+| What do we see and hear in each beat? | `script.md` | `edit/shot-plan.json` sets actual frame durations, source paths, overlaps and audio placement. `film.mjs` loads it. |
+| What should this particular film look and sound like? | `brand.md` | `edit/brand.js`, `page/styles.css`, and scene modules implement the choices. Render a representative still before agreeing on a look. |
+
+Pause at the documents the user wants to approve. Delegating direction is not consent to invent facts, buy media, or publish. If using filmed speech, transcribe before locking the script. Without a reference or narration, skip both optional sections below.
+
+## Optional: study a reference
+
+```sh
+nf study /path/to/reference.mp4 --id editorial
+nf teardown sheet --id editorial --from 0 --to 2 --fps 4
+nf teardown frame --id editorial --at 1 --grid
+```
+
+A direct HTTP(S) **MP4** also works. The downloader limits the transfer to 512 MiB and two minutes. It records the URL without its query string and the source hash; local study copies are ignored by Git. Publisher pages and private platform integrations are not downloaders. Ask for a local copy if a link fails. An existing ID is never replaced by `study`. Each reference is independent of the film and of other references.
+
+`study` measures shots, audio and an overview; it does **not** guess the style. Use the study skill to inspect actual frames and write validated `reference.json` and `style.json` from its drafts. Use FFmpeg built with `drawtext` and a bold font for burned-in time labels; `FFMPEG=/path/to/ffmpeg` selects the evidence tool binary. Without labels, `teardown.json` and the review report record each page's first sample and interval. Choose what to borrow in `brand.md`. No reference means no `references/` directory.
+
+## Optional: produce or import speech
+
+Use a WAV from any recorder or synthesizer. On macOS, the local system voice can read an approved plain-text file containing just the spoken lines:
+
+```sh
+nf narrate spoken-lines.txt --out media/narration/take-01.wav
+nf speech media/narration/take-01.wav --dir . --model /path/to/ggml-base.en.bin --language en
+```
+
+Local transcription requires a separately installed `whisper-cli` (whisper.cpp) and compatible model. Nothing downloads automatically. Alternatively use `--words /path/to/aligned.json` instead of `--model`: e.g. `{"words":[{"word":"Four","start":0.1,"end":0.4}]}`. For filmed speech run `speech` on the original local video with its audio. `edit/speech.json` keeps one track per project-relative source path, with its hash, text, words, and normalization counts. Word times are **source seconds**, not scene frames. Verify recognition and timing by listening; neither ASR nor import verifies the approved script was spoken.
+
+Add the sound explicitly to the `audio` array in `edit/shot-plan.json`, e.g. `{"src":"media/narration/take-01.wav","scene":"run","at":0,"duration":80}` for an 80-frame take in a film at least that long. Set duration from the actual take. A palette edit needs no re-recording. A new take needs a new alignment.
+
+### Keep captions and cutaways on the spoken word
+
+After placing the voice, run `nf inspect film.mjs --words`. It prints the retained words in playback order: `word` is the zero-based output index, `sourceWord` is the original index within `src`, and `start`/`end` are output frames. It works before you author cues and even if an existing cue needs repair. Only explicitly mixed, non-muted aligned audio contributes words. Words whose midpoint lies outside a retained clip are dropped; retained intervals are clipped to that placement. Reusing a clip creates another placement of its words.
+
+To show one caption per active word, add `edit/speech-cues.json` with `{"captions":true}`. To also show an image during a phrase:
+
+```json
+{
+  "captions": true,
+  "cutaways": [{
+    "src": "media/checklist.png",
+    "from": {"src":"media/narration/take-01.wav", "word":1, "text":"checklist"},
+    "to":   {"src":"media/narration/take-01.wav", "word":2, "text":"ready"}
+  }]
+}
+```
+
+This image appears at the start of “checklist” and disappears at the start of “ready”. Use `"end"` for a cutaway that holds to the end of the film. Without `src` in an anchor, `word` counts across the **finished edit**. With `src`, it counts within the **original recording**, so cutting an earlier word does not renumber the cue. A source word used twice is ambiguous: choose its output index instead. Optional `text` guards against selecting the wrong word (case and surrounding punctuation are ignored). A missing word, a mismatch or a replaced recording with stale alignment stops the render. Correct the cue or re-align the audio; the renderer never searches for a guessed replacement.
+
+Style `.nf-caption` and `.nf-cutaway` in `page/styles.css`. The same overlay is used in preview, stills and exports. This feature does not choose shots, generate footage or duck music. No cue file means no speech overlay and no change to the render path for existing films.
+
+## Rough cut, feedback, master
+
+```sh
+nf still film.mjs --frame 48 --out out/style-frame.png
+nf rough film.mjs --out out/rough-v1.mp4
+nf review out/rough-v1.mp4 --film film.mjs
+nf render film.mjs --out out/master-v1.mp4
+nf audit out/master-v1.mp4
+nf compare out/rough-v1.mp4 out/rough-v2.mp4
+```
+
+`rough` captures the same CSS viewport and timeline at half pixel density (padded to even encoded dimensions). Both MP4s include the complete audio mix. `review` and `audit` **decode the exported MP4**. Each run creates a new evidence folder beside it or under `--out DIR`, with a SHA-256 report, contact sheets, audio measurements, exact boundary PNGs and `feedback.md`. Keep the reviewed cut along with its notes. Review the opening, transitions, overlaps and end at viewing size. Watch and listen to the actual MP4; a sheet is not an audio review. Record timestamps and revise the owning file. Never record approval on the user's behalf.
+
+Each `render` or `rough` writes `<cut>.mp4.record/render.json` and lossless sample PNGs beside the cut. The record contains the resolved timeline, exported frame range, scale, export hash and sample hashes. Samples include the first, middle and last frame of each interval between scene boundaries (including overlaps). Add `--witness 6,231` for specific absolute film frames inside the render range. Identical PNGs are stored once per cut. Keep the whole record directory with the versioned MP4; it contains film props and actual frames, not public metadata. Use versioned names to keep separate revisions.
+
+`audit` compares the MP4 with its record without executing the film module. It checks the export hash, streams, size, duration, frame count and sampled picture fidelity. A structural-only audit of older exports still works with `--film film.mjs`. With a record, `--film` also checks that the current resolved plan matches the snapshot. To check a separately delivered MP4 against a known record, pass `--record path/to/master.mp4.record/render.json`. A mismatch exits nonzero. In the report, `expected` links to the original PNG, `actual` to the decoded PNG, and `difference` to a difference image on mismatch. RGB thumbnails (160×96) pass when mean absolute error is ≤3/255 overall and ≤12/255 in every 16×16 tile. This is a compression-tolerant spot check, not pixel equality, proof of creative intent, or validation of unsampled frames.
+
+`compare` requires both MP4s and their matching records. It reports added/removed scenes, changed start/duration/props, scene order and audio placements. For retained scene IDs it compares the first, middle and last shared local frame in the actual exports, not the same absolute timestamp. An overlapping layer contributes to the picture too. Different rates, render scales or canvas sizes are reported rather than implicitly aligned. Unchanged samples do not prove the whole scene or soundtrack is unchanged. Open `report.json` and the paired frame files to review discrepancies. No upload is performed.
+
+## Origin
+
+Reference study and export review share the measurement functions under `workflow/media/`. No wallet or external model service is used.

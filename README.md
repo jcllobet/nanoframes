@@ -6,6 +6,10 @@
 
 Start with [the finished MP4](film.mp4), then [the 3-scene edit that made it](example/film.mjs). *Signal Studies* is a 10-second film about acoustic beats. The middle scene plays locally generated footage and audio of the sum of two tones, 220 Hz and 222 Hz. The last scene overlaps it for 15 frames. The separate [CSV chart](chart/) shows how to make an original SVG visual without changing the engine.
 
+## Make a new film
+
+Start with `node cli.mjs init /tmp/my-film`. Review `brief.md`, `script.md`, and `brand.md`. Supply your own documents or use the project film skill to draft them. Study references and add narration only if needed. See **[the complete workflow](docs/workflow.md)** for acquisition, speech, shot planning, rough-cut feedback, and the encoded-master audit. Each cut now saves its resolved timeline and selected pre-encode pictures beside the MP4. `audit` checks sampled delivered pictures against that record; `compare BEFORE.mp4 AFTER.mp4` explains changes in timing and compares pictures by scene ID and local frame. The renderer still runs ordinary film modules without the Markdown authoring files.
+
 ## Run locally
 
 Use Node 22+, npm, Google Chrome, FFmpeg with `libx264`, and FFprobe. `ffmpeg` and `ffprobe` must be on PATH. Playwright Core drives the installed Chrome; it does not download a browser. Set `CHROME_PATH` to use a different Chromium executable.

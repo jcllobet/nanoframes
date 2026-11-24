@@ -21,7 +21,7 @@ export async function encode(root, plan, framesDir, first, end, output) {
   filters.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0:duration=first[mix]`);
   const dir = await mkdtemp(join(dirname(output), '.nanoframes-')), temp = join(dir, 'film.mp4');
   try {
-    await ffmpeg([...inputs, '-filter_complex', filters.join(';'), '-map','0:v:0','-map','[mix]', '-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',temp]);
+    await ffmpeg([...inputs, '-filter_complex', filters.join(';'), '-map','0:v:0','-map','[mix]', '-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2', '-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',temp]);
     const streams = await probe(temp), video = streams.find(s => s.codec_type === 'video');
     if (Number(video?.nb_frames) !== end-first || !streams.some(s => s.codec_type === 'audio')) throw new Error('Export failed stream or frame-count verification');
     await rename(temp,output);

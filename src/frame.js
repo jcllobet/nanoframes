@@ -3,6 +3,28 @@ import { at } from './timeline.js';
 const project = name => '/project/' + name.split('/').map(encodeURIComponent).join('/');
 const stage = document.querySelector('#stage');
 
+function mountSpeech(speech) {
+  if (!speech) return () => {};
+  const images = speech.cutaways.map(({src,from,to}) => {
+    const img = document.createElement('img');
+    img.className = 'nf-cutaway'; img.alt = ''; img.hidden = true; img.src = project(src); stage.append(img);
+    return {img,from,to};
+  });
+  const caption = document.createElement('div');
+  caption.className = 'nf-caption'; caption.hidden = true;
+  if (speech.captions) stage.append(caption);
+  return async frame => {
+    if (speech.captions) {
+      caption.textContent = speech.words.filter(w => w.start <= frame && frame < w.end).map(w => w.text).join(' ');
+      caption.hidden = !caption.textContent;
+    }
+    for (const {img,from,to} of images) {
+      img.hidden = frame < from || frame >= to;
+      if (!img.hidden) await img.decode();
+    }
+  };
+}
+
 async function setup() {
   const { plan, folders } = await (await fetch('/plan')).json();
   const entries = new Map();
@@ -22,6 +44,7 @@ async function setup() {
     if (typeof draw !== 'function') throw new Error(`${scene.id}: mount must return a draw function`);
     entries.set(scene.id, { host, draw });
   }
+  const drawSpeech = mountSpeech(plan.speech);
   return async frame => {
     const visible = new Map(at(plan, frame).map(state => [state.id, state]));
     for (const [id, { host, draw }] of entries) {
@@ -34,6 +57,7 @@ async function setup() {
         await Promise.all([...host.querySelectorAll('img')].map(img => img.decode().catch(() => { throw new Error(`image failed: ${img.currentSrc || img.src}`); })));
       } catch (error) { throw new Error(`${id} at frame ${frame}: ${error.message}`); }
     }
+    await drawSpeech(frame);
     stage.getBoundingClientRect();
     await document.fonts.ready;
     for (const face of document.fonts) if (face.status === 'error') throw new Error(`Font failed: ${face.family} at frame ${frame}`);

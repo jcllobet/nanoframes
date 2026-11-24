@@ -7,7 +7,7 @@ import { inside } from './media.mjs';
 
 const engine = import.meta.dirname;
 const types = { '.js':'text/javascript', '.mjs':'text/javascript', '.svg':'image/svg+xml', '.css':'text/css', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.woff2':'font/woff2', '.woff':'font/woff', '.ttf':'font/ttf', '.json':'application/json', '.csv':'text/csv', '.wav':'audio/wav', '.mp4':'video/mp4' };
-const stage = `<!doctype html><html><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0;background:#000}#stage{position:relative;overflow:hidden;isolation:isolate}.scene{position:absolute;inset:0;overflow:hidden;isolation:isolate}.scene[hidden]{display:none!important}</style><div id="stage"></div><script type="module" src="/engine/frame.js"></script></html>`;
+const stage = `<!doctype html><html><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0;background:#000}#stage{position:relative;overflow:hidden;isolation:isolate}.scene{position:absolute;inset:0;overflow:hidden;isolation:isolate}.scene[hidden],.nf-caption[hidden],.nf-cutaway[hidden]{display:none!important}.nf-cutaway{position:absolute;inset:10% 5% auto auto;width:35%;max-height:65%;object-fit:contain;z-index:100}.nf-caption{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);max-width:90%;padding:.15em .5em;background:#101010;color:white;font:bold 6vh/1.15 system-ui;text-align:center;z-index:101}</style><div id="stage"></div><script type="module" src="/engine/frame.js"></script></html>`;
 
 export async function serve(root, plan, folders) {
   const server = createServer(async (req,res) => {
@@ -33,10 +33,10 @@ export async function serve(root, plan, folders) {
   return { url: `http://127.0.0.1:${server.address().port}`, close: () => { server.closeAllConnections(); return new Promise(ok => server.close(ok)); } };
 }
 
-export async function camera(url, size) {
+export async function camera(url, size, scale = 1) {
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   try {
-    const page = await browser.newPage({ viewport: { width:size[0], height:size[1] }, deviceScaleFactor:1 });
+    const page = await browser.newPage({ viewport: { width:size[0], height:size[1] }, deviceScaleFactor:scale });
     await page.goto(`${url}/stage`);
     await page.evaluate(() => {
       window.bounded = async (work, label) => {

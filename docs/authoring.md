@@ -29,7 +29,7 @@ Global frame decides *which* scene is active. Local frame decides *how* it looks
 
 ## A prompt for a coding agent
 
-> Make an editable Nanoframes film from these local assets: **[paths]**. Audience: **[who]**. Point of the film: **[what they should understand]**. Duration and shape: **[seconds and orientation]**. First propose three scenes with a subject, payoff and cut point for each. Then create `film.mjs`, scene modules, visual styles and local assets in a new project folder. Use relative placement and scene-local cues; keep editable copy and data separate from rendering code. Do not invent quotes, performance data, or footage. No paid services, uploads or remote assets. Inspect a cut and an overlapping frame, render stills, then export `film.mp4` with the Nanoframes CLI and verify its frame count and audio. Return the sources and export, not just a prompt.
+> Make an editable Nanoframes film from these local assets: **[paths]**. Audience: **[who]**. Point of the film: **[what they should understand]**. Duration and shape: **[seconds and orientation]**. Follow the [brief-first workflow](workflow.md). Draft `brief.md`, `script.md`, and `brand.md` from my inputs. Do not invent proof or footage. Show me the rough cut before rendering the master. Use the frame and audio contracts above, run an audit on the encoded master, and return the editable project, export, and evidence. No paid services or uploads.
 
 ## Recreate the example media
 

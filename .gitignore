@@ -1,3 +1,5 @@
 node_modules/
 .nanoframes/
+*.mp4.record/
 .DS_Store
+research/
