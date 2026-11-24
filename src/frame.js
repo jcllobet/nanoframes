@@ -1,4 +1,5 @@
 import { at } from './timeline.js';
+import { mountHtml } from './html-scene.js';
 
 const project = name => '/project/' + name.split('/').map(encodeURIComponent).join('/');
 const stage = document.querySelector('#stage');
@@ -26,7 +27,7 @@ function mountSpeech(speech) {
 }
 
 async function setup() {
-  const { plan, folders } = await (await fetch('/plan')).json();
+  const { plan, folders, boards } = await (await fetch('/plan')).json();
   const entries = new Map();
   Object.assign(stage.style, { width: `${plan.size[0]}px`, height: `${plan.size[1]}px` });
   if (plan.css) {
@@ -38,23 +39,23 @@ async function setup() {
     const host = document.createElement('section');
     host.className = 'scene'; host.dataset.scene = scene.id;
     stage.append(host); host.hidden = true;
-    const { mount } = await import(project(scene.src));
-    if (typeof mount !== 'function') throw new Error(`${scene.id}: ${scene.src} must export mount`);
-    const draw = await mount(host, { props: scene.props, asset: project, size: plan.size, rate: plan.rate, duration: scene.duration });
-    if (typeof draw !== 'function') throw new Error(`${scene.id}: mount must return a draw function`);
-    entries.set(scene.id, { host, draw });
+    entries.set(scene.id, { host, scene, draw:null });
   }
   const drawSpeech = mountSpeech(plan.speech);
   return async frame => {
     const visible = new Map(at(plan, frame).map(state => [state.id, state]));
-    for (const [id, { host, draw }] of entries) {
+    for (const [id, entry] of entries) {
+      const { host, scene } = entry;
       const state = visible.get(id);
       host.hidden = !state;
       if (!state) continue;
       const footage = state.source === null ? null : `/frames/${folders[id]}/${String(state.source).padStart(8, '0')}.png`;
       try {
-        await draw({ ...state, frame, time: state.local * plan.rate[1] / plan.rate[0], footage });
-        await Promise.all([...host.querySelectorAll('img')].map(img => img.decode().catch(() => { throw new Error(`image failed: ${img.currentSrc || img.src}`); })));
+        if (!entry.draw) {
+          const context = { props:scene.props, asset:project, size:plan.size, rate:plan.rate, duration:scene.duration };
+          entry.draw = await mountHtml(host,scene,context,boards,footage);
+        }
+        await entry.draw({ ...state, frame, time: state.local * plan.rate[1] / plan.rate[0], footage });
       } catch (error) { throw new Error(`${id} at frame ${frame}: ${error.message}`); }
     }
     await drawSpeech(frame);

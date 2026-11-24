@@ -1,10 +1,9 @@
 {
   "size": [960, 540],
   "fps": 24,
-  "css": "page/styles.css",
   "scenes": [
-    { "id": "run", "src": "scenes/run.js", "duration": 48, "props": { "symbols": "AAAA", "label": "Four copies of A" } },
-    { "id": "pair", "after": "run", "src": "scenes/run.js", "duration": 48, "props": { "symbols": "4A", "label": "One count, one symbol" } }
+    { "id": "run", "src": "scenes/run.html", "duration": 48, "poses": { "copies": 0 } },
+    { "id": "pair", "after": "run", "src": "scenes/pair.html", "duration": 48, "poses": { "symbol": 0, "counted": 14, "explained": 28 }, "motion": "scenes/pair-motion.js" }
   ],
   "audio": []
 }

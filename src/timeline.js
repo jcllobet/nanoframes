@@ -26,12 +26,25 @@ export function compile(film) {
   const positions = new Map();
   const resolved = scenes.map(scene => {
     requireValue(typeof scene.id === 'string' && /^[a-zA-Z][\w-]*$/.test(scene.id) && !positions.has(scene.id), `invalid or duplicate scene id: ${scene.id}`);
-    requireValue(typeof scene.src === 'string' && scene.src.length, `${scene.id}: missing scene module`);
+    requireValue(typeof scene.src === 'string' && scene.src.endsWith('.html'), `${scene.id}: scene src must be a local .html document; put optional seekable JavaScript in motion`);
     const duration = frames(scene.duration, `${scene.id}.duration`, 1);
     const start = placed(scene, positions, [...positions.values()].at(-1)?.end ?? 0);
     const footage = scene.footage ? { src: scene.footage.src, trim: frames(scene.footage.trim ?? 0, `${scene.id}.trim`) } : null;
     if (footage) requireValue(typeof footage.src === 'string' && footage.src.length, `${scene.id}: missing footage src`);
     const row = { id: scene.id, src: scene.src, props: scene.props ?? {}, start, duration, end: start + duration, footage };
+    if (scene.motion !== undefined) {
+      requireValue(typeof scene.motion === 'string' && /\.m?js$/.test(scene.motion), `${scene.id}: motion must be a local .js or .mjs module`);
+      row.motion = scene.motion;
+    }
+    if (scene.poses !== undefined) {
+      requireValue(scene.poses && typeof scene.poses === 'object' && !Array.isArray(scene.poses), `${scene.id}: poses must map names to local frames`);
+      const entries = Object.entries(scene.poses).sort((a,b) => a[1]-b[1]);
+      for (const [i,[name,frame]] of entries.entries()) {
+        requireValue(/^[A-Za-z][\w-]*$/.test(name) && Number.isSafeInteger(frame) && frame >= 0 && frame < duration, `${scene.id}/${name}: expected a named pose inside frames 0..${duration-1}`);
+        requireValue(i ? entries[i-1][1] !== frame : frame === 0, `${scene.id}/${name}: poses must start at 0 and use distinct frames`);
+      }
+      row.poses = Object.fromEntries(entries);
+    }
     positions.set(row.id, row);
     return row;
   });

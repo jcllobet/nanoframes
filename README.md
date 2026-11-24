@@ -1,62 +1,61 @@
 # Nanoframes
 
-**Describe the edit in scenes. Ask for a frame by number. Render the same picture with sound.** Nanoframes is a small local Chromium + FFmpeg film renderer. There is no HyperFrames or Remotion runtime, no account, and no model dependency.
+Nanoframes turns an editable JavaScript timeline into a local MP4. It’s for developers and technical designers who want to keep a film’s copy, data, timing, and visual changes in code review. Use it for product demos, data explainers, or repeatable cuts. If you want to arrange clips by dragging them around or generate a finished film from a sentence, this is not that editor.
 
-[![Opening, oscilloscope and end card from Signal Studies](docs/film-strip.jpg)](film.mp4)
+[![Three frames from the example film](docs/film-strip.jpg)](film.mp4)
 
-Start with [the finished MP4](film.mp4), then [the 3-scene edit that made it](example/film.mjs). *Signal Studies* is a 10-second film about acoustic beats. The middle scene plays locally generated footage and audio of the sum of two tones, 220 Hz and 222 Hz. The last scene overlaps it for 15 frames. The separate [CSV chart](chart/) shows how to make an original SVG visual without changing the engine.
+**Watch:** [Signal Studies, 10 seconds](film.mp4) · **Read its source:** [three scenes, one edit](example/film.mjs).
 
-## Make a new film
+## See your first frame
 
-Start with `node cli.mjs init /tmp/my-film`. Review `brief.md`, `script.md`, and `brand.md`. Supply your own documents or use the project film skill to draft them. Study references and add narration only if needed. See **[the complete workflow](docs/workflow.md)** for acquisition, speech, shot planning, rough-cut feedback, and the encoded-master audit. Each cut now saves its resolved timeline and selected pre-encode pictures beside the MP4. `audit` checks sampled delivered pictures against that record; `compare BEFORE.mp4 AFTER.mp4` explains changes in timing and compares pictures by scene ID and local frame. The renderer still runs ordinary film modules without the Markdown authoring files.
-
-## Run locally
-
-Use Node 22+, npm, Google Chrome, FFmpeg with `libx264`, and FFprobe. `ffmpeg` and `ffprobe` must be on PATH. Playwright Core drives the installed Chrome; it does not download a browser. Set `CHROME_PATH` to use a different Chromium executable.
+Install Node 22+, Google Chrome, and FFmpeg with `libx264`. Put `ffmpeg` and `ffprobe` on `PATH`. Run these commands from this checkout; `CHROME_PATH` can point to a different Chromium executable.
 
 ```sh
 npm ci
 node cli.mjs inspect example/film.mjs --frame 231
-node cli.mjs still example/film.mjs --frame 231 --out /tmp/overlap.png
-node cli.mjs preview example/film.mjs
+node cli.mjs still example/film.mjs --frame 231 --out /tmp/frame-231.png
 ```
 
-Open the loopback URL printed by `preview`. Drag the frame slider; Ctrl-C stops the server. This is a **silent scrubber**, not an audio playback editor. Restart the command after changing source files. To export:
+Why frame **231**? Two scenes are visible. The scope is at its local frame 141, reading source footage frame 171 after its trim. The end card is on local frame 6 of its 15-frame fade. `inspect` tells you **what** should be visible; `still` shows you the picture. `preview` gives you a silent scrubber. Play an exported MP4 to judge sound.
+
+## Inspect an edit without rendering the whole film
 
 ```sh
-npm run film                                             # writes film.mp4
-node cli.mjs render example/film.mjs --from 225 --to 240 --out /tmp/fade.mp4
-node cli.mjs render chart/film.mjs --out /tmp/chart.mp4
-npm test                                                 # renders a real fractional-rate proof film
+node cli.mjs check example/film.mjs --json
+node cli.mjs sample example/film.mjs --frames end:-1,end,end:6 --out /tmp/end-evidence
+node cli.mjs rough example/film.mjs --from end:-6 --to end:12 --out /tmp/end-cut.mp4
 ```
 
-`--to` is exclusive. `inspect` prints JSON without launching Chrome. `still` writes lossless PNG. `render` writes H.264/AAC MP4, verifying the stream and exact frame count before replacing the requested output. Render and preview serve local files on loopback only. Use **trusted projects**: `film.mjs` executes as Node code with your user permissions. This is not a sandbox for third-party films.
+`end` is a scene ID. Offsets are relative to its start; `end:-1` is the film frame before the scene begins. The sample directory must be new. Open `sheet.png` for the pictures or `index.json` for film, local and footage frames. The rough is a playable excerpt with audio; `--to` is exclusive. Overlaps show **all** visible scenes, not a solo layer. See [edit-loop recipes](docs/workflow.md#check-and-sample-an-edit) for plan diffs and verification limits.
 
-## What produces a frame?
+## Make and revise a film
 
-| File | Responsibility |
-| --- | --- |
-| [film.mjs](example/film.mjs) | Authored order, relative placement, durations, footage and audio. Scene modules and assets sit beside it. |
-| [timeline.js](src/timeline.js) | `compile()` resolves `at`, `after`, and `overlap`. `at(plan, f)` returns visible scenes in paint order, with local and source frame numbers. No browser or I/O. |
-| [prepare.mjs](src/prepare.mjs) | Checks source footage and uses FFmpeg to extract needed frames. A single still requests one source frame, not a whole clip. |
-| [frame.js](src/frame.js) | Mounts each scene once. Draws visible layers at the requested time, waits for images, fonts and paint. Both preview and export use this page. |
-| [browser.mjs](src/browser.mjs) | Serves the film and prepared images, opens Chromium at the film dimensions and captures lossless PNGs. |
-| [encode.mjs](src/encode.mjs) | Places and mixes local audio tracks at 48 kHz, then combines the mix and the numbered pictures with FFmpeg. |
-| [render.mjs](src/render.mjs) | Connects those steps and cleans up intermediate capture files. |
+```sh
+node cli.mjs init /tmp/my-film
+node cli.mjs rough /tmp/my-film/film.mjs --out /tmp/v1.mp4
+```
 
-At frame **231** the demo is on local frame **141** (source frame **171** after a 30-frame trim). The end card is on local frame **6**, painted above it at **40%** opacity. The timeline knows nothing about fonts, GSAP or charts. The encoder knows nothing about scene DOM.
+`init` makes a runnable two-shot HTML film. Edit pictures in `scenes/*.html` and the linked CSS. Run `node cli.mjs boards /tmp/my-film/film.mjs --out /tmp/boards-v1` to review the named poses before writing motion. See [HTML pictures first; motion second](docs/html-scenes.md). Edit the first scene’s `duration` in `/tmp/my-film/edit/shot-plan.json` from **48 to 36**. The second scene starts `after` the first. At 24 fps it should now start half a second earlier, without changing its own drawing code.
 
-## Edit or author a film
+```sh
+node cli.mjs rough /tmp/my-film/film.mjs --out /tmp/v2.mp4
+node cli.mjs compare /tmp/v1.mp4 /tmp/v2.mp4
+node cli.mjs render /tmp/my-film/film.mjs --out /tmp/master.mp4
+node cli.mjs audit /tmp/master.mp4
+```
 
-- Change `title` in [example/film.mjs](example/film.mjs) and rerun the still command on frame 48. Changing copy does not invalidate cached footage.
-- Change `calloutAt` to move a cue on the demo's local clock. Change the opening `duration` and the later scenes move together; scene-bound audio follows.
-- Change [chart/transit.csv](chart/transit.csv) to revise a completely different film. Its bar chart is [ordinary SVG scene code](chart/bars.js), not a built-in template type.
-- See [the authoring contract and a prompt to create a film](docs/authoring.md) and [the optional single-scene HyperFrames importer](docs/porting.md).
+The comparison matches scenes by ID and local frame, not by absolute timestamp. Each render writes a `.mp4.record/` directory next to the MP4; keep them together. The audit checks the encoded streams and compares **selected** delivered frames with pre-encode pictures. It doesn’t decide whether the film is clear or the narration sounds right.
 
-## Limits and checks
+## How it works
 
-For fixed local inputs and browser environment, scenes must return the same picture for the same frame regardless of seek order. This is an author contract, not a promise of byte-identical text or WebGL across operating systems. Capture is single-worker. At most one prepared footage source per scene is built in; overlapping scenes can each have one. Source audio is never implicitly mixed. There is no cloud service, editor integration, general HyperFrames project reader or automatic film generation from text.
+1. **Author.** No brief, agency or editor is required. The starter’s `film.mjs` loads the shot plan; a custom film can export its own timeline. Every scene starts with a local `.html` picture. An optional external motion module can animate its elements. Standalone JS scene entries are not supported.
+2. **Resolve and draw.** The [timeline](src/timeline.js) converts durations, trims, and overlaps into exact frames. FFmpeg prepares the needed footage; Chromium draws each frame using the scene’s HTML, CSS, SVG, or canvas. Both stills and the export use the same drawing code.
+3. **Encode and check.** FFmpeg mixes the explicitly placed audio and encodes H.264/AAC. Review the rough cut for story and pacing; audit the master for delivery. `--from` and `--to` render a range; `--to` is exclusive.
 
-Prepared lossless frames live under the film folder in `.nanoframes/`. The cache is keyed by source bytes, extraction settings, and FFmpeg version; each file is addressed by source frame. Revising the trim or selecting a partial range can reuse overlapping frames. Extraction prioritizes exactness over fast seeking in long sources. Remove the cache when disk space matters. Raw output frames live in an OS temp directory for the export and are removed afterward.
+## Go further
 
-[`npm test`](scripts/verify.mjs) checks numbered source frames, shot boundaries, a fresh seek vs a sequential PNG, copy-edit cache reuse, 30000/1001 output rate, and the position of two audio clicks decoded from the exported AAC. The bundled film, illustrations, synthesized sound, and scope footage were created for this repo. No CleanTake project data is included.
+- [Authoring contract](docs/authoring.md): HTML pictures, the three clocks, exact footage frames, and audio.
+- [CLI recipes](docs/workflow.md): measure a reference, sync a cutaway to speech, inspect a rough, or compare two cuts. Customer intake, direction, storyboards and revision guidance live in the separate `nano-video-agency` repo.
+- `npm test` exercises real footage, seek order, fractional frame rate, and audio placement. `node cli.mjs --help` lists the commands.
+
+Use trusted film modules: `film.mjs` executes with your Node permissions. No account or model is required. Rendering is local and single-worker. Scenes must draw the same picture regardless of seek order; fonts and browsers can differ across machines. Prepared footage is cached under the film’s `.nanoframes/`; remove it to reclaim space.

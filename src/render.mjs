@@ -1,9 +1,12 @@
-import { mkdir, mkdtemp, realpath, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { loadFilmPlan } from './film-plan.mjs';
 import { at } from './timeline.js';
 import { prepare } from './prepare.mjs';
+import { resolveFrame } from './frame-selector.mjs';
+import { captureSamples } from './samples.mjs';
+import { diffPlans } from './plan-diff.mjs';
 import { camera, serve } from './browser.mjs';
 import { encode } from './encode.mjs';
 import { numbered } from './media.mjs';
@@ -15,20 +18,35 @@ export async function render(command, input, options) {
   const plan = await loadFilmPlan(file,{wordsOnly});
   if (wordsOnly) { console.log(JSON.stringify(plan.speech.words,null,2)); return; }
   if (command === 'inspect') {
-    console.log(JSON.stringify(options.frame === undefined ? plan : at(plan, Number(options.frame)), null, 2)); return;
+    const value = options.against !== undefined ? diffPlans(JSON.parse(await readFile(options.against,'utf8')),plan) : options.frame === undefined ? plan : at(plan,resolveFrame(plan,options.frame));
+    console.log(JSON.stringify(value,null,2)); return;
   }
-  const first = Number(options.frame ?? options.from ?? 0), end = command === 'still' ? first+1 : Number(options.to ?? plan.length);
-  at(plan,first); at(plan,end-1);
-  if (end <= first) throw new Error('Empty frame range');
-  const witnesses = witnessFrames(plan,first,end,options.witness === undefined ? [] : options.witness.split(',').map(s => s.trim() ? Number(s) : NaN));
-  const { folders, extracted } = await prepare(root,plan,first,end);
-  console.log(`Prepared ${extracted} new footage frames`);
-  const server = await serve(root,plan,folders);
+  const boards = command === 'boards';
+  let samples;
+  if (boards || command === 'sample') {
+    if (options.frames !== undefined) samples = options.frames.split(',').map(s => resolveFrame(plan,s));
+    else if (boards) samples = [...new Set(plan.scenes.flatMap(scene => {
+      const poses = Object.values(scene.poses ?? {});
+      return poses.length ? poses.map(local => scene.start+local) : [scene.start];
+    }))].sort((a,b) => a-b);
+    if (!samples?.length || samples.length > 48 || !options.out) throw new Error(`${command}: use --out NEW_DIR and select 1–48 pictures with --frames`);
+  }
+  const first = samples ? Math.min(...samples) : resolveFrame(plan,options.frame ?? options.from ?? 0);
+  const end = samples ? Math.max(...samples)+1 : command === 'still' ? first+1 : resolveFrame(plan,options.to ?? plan.length,true);
+  if (end <= first) throw new Error('Empty frame range: --to is exclusive and must be after --from');
+  const witnesses = witnessFrames(plan,first,end,options.witness === undefined ? [] : options.witness.split(',').map(s => resolveFrame(plan,s)));
+  const { folders, extracted } = await prepare(root,plan,first,end,samples);
+  if (!samples) console.log(`Prepared ${extracted} new footage frames`);
+  const server = await serve(root,plan,folders,boards);
   let browser, temp;
   try {
     if (command === 'preview') {
       console.log(server.url);
       await new Promise(ok => { process.once('SIGINT',ok); process.once('SIGTERM',ok); }); return;
+    }
+    if (samples) {
+      browser = await camera(server.url,plan.size);
+      console.log(await captureSamples(browser,plan,samples,options.out,boards?'boards':'sample')); return;
     }
     const out = resolve(options.out ?? (command === 'still' ? 'frame.png' : 'film.mp4'));
     if (!out.toLowerCase().endsWith(command === 'still' ? '.png' : '.mp4')) throw new Error('Expected .png for still or .mp4 for render');

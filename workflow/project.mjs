@@ -10,6 +10,6 @@ export async function initProject(target, options) {
     await cp(new URL('../starter/', import.meta.url), root, { recursive: true });
     for (const [name, data] of documents) await writeFile(join(root, `${name}.md`), data);
     for (const dir of ['media/narration', 'media/clips', 'out']) await mkdir(join(root, dir), { recursive: true });
-    console.log(`${root}\nReview brief.md, script.md and brand.md. The runnable starter is an example, not a compilation of supplied prose.`);
+    console.log(`${root}\nEdit scenes/*.html and the linked CSS. Use boards to review poses or render film.mjs.`);
   } catch (error) { await rm(root, { recursive: true, force: true }); throw error; }
 }

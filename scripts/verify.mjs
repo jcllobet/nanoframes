@@ -13,14 +13,15 @@ const root = await realpath(await mkdtemp(join(tmpdir(),'nanoframes-check-')));
 let server, browser;
 try {
   const rate = [30000,1001], sample = f => Math.round(f*48000*1001/30000);
-  const src = 'marker.js';
+  const src = 'marker.html';
   const plan = compile({ fps:rate, size:[160,90], scenes:[
     { id:'shot', src, duration:20, footage:{ src:'count.mkv',trim:3 } },
-    { id:'card', src, after:'shot', overlap:4, duration:14 },
+    { id:'card', src:'card.html', after:'shot', overlap:4, duration:14 },
   ], audio:[{ src:'tick.wav', scene:'card', at:1, duration:10 }] });
   assert.deepEqual(at(plan,16),[{ id:'shot',local:16,source:19 },{ id:'card',local:0,source:null }]);
   assert.deepEqual(at(plan,20),[{ id:'card',local:4,source:null }]);
-  await writeFile(join(root,src),`export function mount(host){host.innerHTML='<img style="width:100%">';const img=host.firstChild;return ({footage})=>{if(footage)img.src=footage;else{img.remove();host.style.background='white'}}}`);
+  await writeFile(join(root,src),'<!doctype html><img data-footage style="width:100%" alt="frame marker">');
+  await writeFile(join(root,'card.html'),'<!doctype html><body style="background:white"></body>');
   await ffmpeg(['-f','lavfi','-i',`nullsrc=s=160x90:r=30000/1001,geq=lum='if(bitand(N,pow(2,floor(X/20))),220,30)':cb=128:cr=128`, '-frames:v','24','-c:v','ffv1',join(root,'count.mkv')]);
   await ffmpeg(['-f','lavfi','-i',`aevalsrc=if(between(n\\,0\\,199)+between(n\\,${sample(8)}\\,${sample(8)+199})\\,0.5*sin(2*PI*3000*n/48000)\\,0):s=48000:d=0.4`,join(root,'tick.wav')]);
   assert.equal((await prepare(root,plan,15,16)).extracted,1);

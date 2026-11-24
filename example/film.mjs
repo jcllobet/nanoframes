@@ -1,11 +1,9 @@
 export default {
-  size: [960, 540],
-  fps: 30,
-  css: 'film.css',
-  scenes: [
-    { id: 'opening', src: 'scenes/opening.js', duration: 90, props: { title: 'Two tones.', sub: 'One pulse.' } },
-    { id: 'scope', src: 'scenes/scope.js', after: 'opening', duration: 150, footage: { src: 'assets/scope.mp4', trim: 30 }, props: { calloutAt: 30 } },
-    { id: 'end', src: 'scenes/end.js', after: 'scope', overlap: 15, duration: 75, props: { fadeFrames: 15 } },
+  size:[960,540], fps:30,
+  scenes:[
+    {id:'opening', src:'scenes/opening.html', duration:90, poses:{tones:0,pulse:24}, motion:'scenes/move.js', props:{tracks:{'.hero':['transform'],'.hero span':['opacity']}}},
+    {id:'scope', src:'scenes/scope.html', after:'opening', duration:150, footage:{src:'assets/scope.mp4',trim:30}, poses:{listen:0,notice:30,explain:42}, motion:'scenes/move.js', props:{tracks:{'.callout':['opacity']}}},
+    {id:'end', src:'scenes/end.html', after:'scope', overlap:15, duration:75, poses:{incoming:0,result:15}, motion:'scenes/move.js', props:{tracks:{'.panel':['opacity']}}}
   ],
-  audio: [{ src: 'assets/beat.wav', scene: 'scope', trim: 30, duration: 150, gain: 0.72 }],
+  audio:[{src:'assets/beat.wav',scene:'scope',trim:30,duration:150,gain:0.72}]
 };

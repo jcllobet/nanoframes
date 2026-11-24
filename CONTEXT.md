@@ -1,25 +1,17 @@
-# Nanoframes film production
+# Nanoframes film framework
 
-The authoring workflow turns decisions about a film into a frame-addressable edit. The renderer can draw that edit without the authoring documents.
+A film is a runnable edit. The framework can inspect, draw, mix and export it without a customer brief, an agency or an editor.
 
-## Language
+**Shot plan**: The editable scene, footage and audio placements in timeline frames. The starter loads its shot plan from `film.mjs`; a custom film can export its own timeline.
 
-**Brief**: The film's audience, one takeaway, evidence and constraints.
+**Pose**: A named picture at a scene-local frame. For HTML scenes it selects a CSS state on the body. The board sheet shows these pictures without running the optional motion module.
 
-**Script**: The human-readable sequence of beats, including intended picture and sound.
+**Scene**: A stable ID and a local HTML picture, with optional external motion, evaluated at a scene-local frame. A source clip can also have a distinct source frame after trimming.
 
-**Direction**: The visual and sound choices selected for this film.
+**Rough cut**: A lower-resolution export made from the same resolved edit as the master.
 
-**Reference study**: Recorded observations and measurements of a source film, not instructions for a new one.
+**Render record**: The resolved edit, output range, artifact hash and pre-encode samples associated with an export. It is not a recoverable copy of all editable inputs.
 
-**Shot plan**: The editable scene, footage and audio placements in timeline frames.
+**Export audit**: Technical checks on the encoded master, including comparison with sampled expected pictures when a render record exists. Passing is not editorial approval.
 
-**Rough cut**: A lower-resolution export for judging the edit at its intended pace.
-
-**Export audit**: A comparison of an encoded master against the film timeline, with evidence for editorial review.
-
-## Relationships
-
-- A **brief** guides the **script** and **direction**. A film may use zero or several **reference studies**.
-- The **script** describes intent. The **shot plan** resolves timing. Both the **rough cut** and the master use the same plan.
-- Editorial feedback belongs to a specific cut. A passing **export audit** is not approval of that cut.
+Reference measurements, voice synthesis and word alignment are reusable tools. Choice of reference, casting, story and customer decisions belong to consumers such as Nano Video Agency.

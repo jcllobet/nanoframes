@@ -11,13 +11,16 @@ async function digest(file) {
 }
 
 /** Cache only the requested source frames. Extract to a staging directory so an interrupted FFmpeg run cannot poison the cache. */
-export async function prepare(root, plan, first, end) {
+export async function prepare(root, plan, first, end, samples) {
   const folders = {}, identities = new Map();
   let extracted = 0;
   const version = (await run('ffmpeg', ['-version'])).split('\n')[0];
   for (const scene of plan.scenes) {
+    if (scene.end <= first || end <= scene.start) continue;
+    const selected = samples?.filter(frame => frame >= scene.start && frame < scene.end);
+    if (selected && !selected.length) continue;
     await inside(root, scene.src);
-    if (!scene.footage || scene.end <= first || end <= scene.start) continue;
+    if (!scene.footage) continue;
     const file = await inside(root, scene.footage.src);
     if (!identities.has(file)) {
       if (!(await probe(file)).some(s => s.codec_type === 'video')) throw new Error(`${scene.id}: no video stream in ${file}`);
@@ -31,10 +34,15 @@ export async function prepare(root, plan, first, end) {
     const existing = new Set(await readdir(folder));
     const start = Math.max(first - scene.start, 0) + scene.footage.trim;
     const stop = Math.min(end - scene.start, scene.duration) + scene.footage.trim;
-    for (let i = start; i < stop;) {
-      if (existing.has(numbered(i))) { i++; continue; }
-      const lo = i++;
-      while (i < stop && !existing.has(numbered(i))) i++;
+    const ranges = [];
+    const add = frame => {
+      if (existing.has(numbered(frame))) return;
+      if (ranges.at(-1)?.[1] === frame) ranges.at(-1)[1]++;
+      else ranges.push([frame,frame+1]);
+    };
+    if (selected) for (const frame of [...new Set(selected)].sort((a,b) => a-b)) add(frame-scene.start+scene.footage.trim);
+    else for (let frame=start; frame<stop; frame++) add(frame);
+    for (const [lo,i] of ranges) {
       const tmp = await mkdtemp(join(folder, 'extract-'));
       try {
         await ffmpeg(['-i', file, '-map', '0:v:0', '-an', '-vf', `${filter},trim=start_frame=${lo}:end_frame=${i},setpts=PTS-STARTPTS`, '-fps_mode', 'passthrough', '-frames:v', String(i-lo), '-pix_fmt', 'rgb24', '-start_number', String(lo), join(tmp, '%08d.png')]);

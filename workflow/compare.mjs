@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { fileHash, loadRecord } from '../src/render-record.mjs';
+import { sceneChanges, timelineChanges } from '../src/plan-diff.mjs';
 import { comparePictures, extractFrames } from './media/pictures.mjs';
 
 async function recorded(movie) {
@@ -17,7 +18,7 @@ function alignScenes(left, right) {
   return [...new Set([...a.keys(),...b.keys()])].map(id => {
     const old = a.get(id), next = b.get(id);
     if (!old || !next) return {id,status:old ? 'removed' : 'added',samples:[]};
-    const changes = Object.fromEntries(['start','duration','src','props','footage'].filter(k => !isDeepStrictEqual(old[k],next[k])).map(k => [k,{from:old[k],to:next[k]}]));
+    const changes = sceneChanges(old,next);
     const start = Math.max(0,left.first-old.start,right.first-next.start);
     const end = Math.min(old.duration,next.duration,left.end-old.start,right.end-next.start);
     const locals = canCompare && end>start ? [...new Set([start,Math.floor((start+end-1)/2),end-1])] : [];
@@ -39,10 +40,7 @@ export async function compareCuts(before, after, {out}) {
     const result = await comparePictures(old,next,join(folder,difference));
     Object.assign(sample,result,{before:relative(folder,old),after:relative(folder,next)},!result.match && {difference});
   }
-  const changes = {};
-  for (const key of ['size','rate','length','css','audio']) if (!isDeepStrictEqual(left.plan[key],right.plan[key])) changes[key]={from:left.plan[key],to:right.plan[key]};
-  const order = p => p.scenes.map(s => s.id);
-  if (!isDeepStrictEqual(order(left.plan),order(right.plan))) changes.sceneOrder = {from:order(left.plan),to:order(right.plan)};
+  const changes = timelineChanges(left.plan,right.plan);
   const cut = (file,r) => ({file:basename(file),sha256:r.sha256,first:r.first,end:r.end,scale:r.scale});
   const report={ before:cut(before,left),after:cut(after,right),changes,scenes,unchecked:['Unsampled pictures','Audio content and sync','Cause of visual changes not evident in the plan'] };
   await writeFile(join(folder,'report.json'),JSON.stringify(report,null,2)+'\n');

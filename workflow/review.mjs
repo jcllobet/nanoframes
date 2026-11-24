@@ -51,7 +51,6 @@ export async function review(command, input, { film, out, record: explicit }) {
     sheets, boundaries: frames.map(frame => ({ frame, filmFrame:first+frame, seconds:frame/fps, file:relative(evidence,decoded.get(frame)) })),
     unchecked: [pictures.length ? 'Pictures between sampled frames' : 'Match to pre-encode pictures', 'Story and claims', 'Readability and unintended overlap', 'Spoken words, sync and music balance', 'User approval'] };
   await writeFile(join(evidence,'report.json'), JSON.stringify(report,null,2)+'\n');
-  await writeFile(join(evidence,'feedback.md'), `# ${command}: ${basename(file)}\n\nArtifact SHA-256: ${report.sha256}\n\nDecision: not reviewed\n\n| Time / frame | Observation | Requested change | Owning file | Verified in revision |\n| --- | --- | --- | --- | --- |\n\nRecord who watched, which frames and audio were checked, and what remains unverified.\n`);
   console.log(`${evidence}/report.json`);
   const failed = Object.keys(checks).filter(k => !checks[k]);
   if (failed.length) throw new Error(`Export failed: ${failed.join(', ')}. Inspect ${evidence}/report.json`);

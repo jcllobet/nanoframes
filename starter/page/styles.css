@@ -1,3 +1,7 @@
-.scene { background: var(--paper); color: var(--ink); padding: 9vh 8vw; font: 600 4.2vh system-ui, sans-serif; }
-.scene header { letter-spacing: .18em; font-size: 2.6vh; }
-.scene strong { display: block; margin: 10vh 0 2vh; font: bold 23vh/1 monospace; font-variant-numeric: tabular-nums; color: var(--accent); }
+body { background:#101e30; color:#e5edf2; padding:9vh 8vw; font:600 4.2vh system-ui,sans-serif; }
+header { letter-spacing:.18em; font-size:2.6vh; }
+strong { display:block; margin:10vh 0 2vh; font:bold 23vh/1 monospace; font-variant-numeric:tabular-nums; color:#8aebbe; }
+p { margin:0; }
+strong span { display:inline-block; }
+body[data-pose="symbol"] { --covered:100%; --x:-.6em; }
+body:is([data-pose="symbol"],[data-pose="counted"]) { --opacity:0; --blur:4px; }

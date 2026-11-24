@@ -1,8 +1,8 @@
-# Make a film from a brief
+# Framework CLI recipes
 
-Use the project skills [nanoframes-film](../.agents/skills/nanoframes-film/SKILL.md) to author/revise and [nanoframes-study](../.agents/skills/nanoframes-study/SKILL.md) for reference teardown. In Pi open this repository and reload project skills. No agent, account or API key is required to run the CLI. There is no model inside `render`. Use existing trusted film modules without migrating them.
+No agent, agency checkout, account or API key is required. Film modules execute trusted local code. For customer intake, direction and editorial review, use the separate `nano-video-agency` repository.
 
-## Start, review, assign
+## Start a runnable film
 
 From the Nanoframes repository:
 
@@ -13,15 +13,26 @@ nf init /tmp/my-film
 cd /tmp/my-film
 ```
 
-`init` requires a **new** directory. For existing documents use `--brief PATH --script PATH --brand PATH` separately or together; they are copied byte-for-byte. Otherwise it gives you a complete editable silent example. It does not convert prose into scenes. The user or film skill replaces the example decisions and shot plan before making a different film.
+`init` requires a **new** directory. It creates a runnable shot plan, HTML scenes, CSS and an optional motion module. See [HTML storyboards and motion](html-scenes.md). The existing optional `--brief`, `--script` and `--brand` flags still copy caller-supplied files byte-for-byte. The framework supplies no creative documents by default and never reads them to render a film.
 
-| Decision | Reviewable file | Production owner |
-| --- | --- | --- |
-| What must the viewer learn? What proof exists? | `brief.md` | The author updates the script if the promise changes. |
-| What do we see and hear in each beat? | `script.md` | `edit/shot-plan.json` sets actual frame durations, source paths, overlaps and audio placement. `film.mjs` loads it. |
-| What should this particular film look and sound like? | `brand.md` | `edit/brand.js`, `page/styles.css`, and scene modules implement the choices. Render a representative still before agreeing on a look. |
+## Check and sample an edit
 
-Pause at the documents the user wants to approve. Delegating direction is not consent to invent facts, buy media, or publish. If using filmed speech, transcribe before locking the script. Without a reference or narration, skip both optional sections below.
+From a starter film directory, with the `nf` function above:
+
+```sh
+nf check film.mjs --json
+nf inspect film.mjs > out/before.json
+# Edit the duration of run in edit/shot-plan.json.
+nf inspect film.mjs --against out/before.json
+nf sample film.mjs --frames pair:-1,pair,pair:12 --out out/sample-v2
+nf rough film.mjs --from pair:-6 --to pair:6 --out out/join-v2.mp4
+```
+
+- `check` exits nonzero on diagnostics. Its JSON contains `ok`, `film`, and `diagnostics` with `path`, `code`, and `message`. It checks reserved film, scene, footage and audio keys, compiles placements, loads configured speech cues, and checks declared asset paths. Scene `props` remain open. It does not run scene code, discover assets referenced dynamically by JS/CSS, or verify media decodes. Legacy renders do not become strict automatically.
+- `inspect --against` compares a saved **resolved plan** with the current one, without drawing. Changed start/duration, placement of audio, scene order and props are visible. Unchanged paths do not prove that source, media, voice or pixels are unchanged. For edited pixels use `sample`, then compare recorded exports when needed.
+- Selectors are absolute frame numbers, scene IDs or `scene/pose`. An optional `:signedOffset` counts from the scene's resolved start. Offsets may cross scene boundaries but not film bounds. Only exclusive range ends may equal the film length. These work in `inspect --frame`, `still`, `sample`, and rough/master ranges and witnesses.
+- `sample` takes 1–48 selectors in request order, uses one Chromium session, and refuses to overwrite its output directory. `index.json` lists each requested film frame, its PNG, and the active scene IDs with local and source frames. `sheet.png` and `sheet.html` label those pictures. Repeated frames share a PNG. Out-of-order sampling requires seekable scene code just like the scrubber.
+- Scene hosts retain paint order. Each module mounts on first visibility; picture preparation only needs scene modules and source footage for the requested frames. Active overlapping scenes still render together. An inactive broken scene body does not block the shot. The film entry, plan, shared CSS and configured speech alignment still need to be valid. A successful excerpt is not a full-film check.
 
 ## Optional: study a reference
 
@@ -33,7 +44,7 @@ nf teardown frame --id editorial --at 1 --grid
 
 A direct HTTP(S) **MP4** also works. The downloader limits the transfer to 512 MiB and two minutes. It records the URL without its query string and the source hash; local study copies are ignored by Git. Publisher pages and private platform integrations are not downloaders. Ask for a local copy if a link fails. An existing ID is never replaced by `study`. Each reference is independent of the film and of other references.
 
-`study` measures shots, audio and an overview; it does **not** guess the style. Use the study skill to inspect actual frames and write validated `reference.json` and `style.json` from its drafts. Use FFmpeg built with `drawtext` and a bold font for burned-in time labels; `FFMPEG=/path/to/ffmpeg` selects the evidence tool binary. Without labels, `teardown.json` and the review report record each page's first sample and interval. Choose what to borrow in `brand.md`. No reference means no `references/` directory.
+`study` measures shots, audio and an overview; it does **not** guess the style. Use `teardown write` and `teardown check` to validate caller-supplied beat and style observations. Use FFmpeg built with `drawtext` and a bold font for burned-in time labels; `FFMPEG=/path/to/ffmpeg` selects the evidence tool binary. Without labels, `teardown.json` and the review report record each page's first sample and interval. No reference means no `references/` directory.
 
 ## Optional: produce or import speech
 
@@ -69,7 +80,7 @@ This image appears at the start of “checklist” and disappears at the start o
 
 Style `.nf-caption` and `.nf-cutaway` in `page/styles.css`. The same overlay is used in preview, stills and exports. This feature does not choose shots, generate footage or duck music. No cue file means no speech overlay and no change to the render path for existing films.
 
-## Rough cut, feedback, master
+## Rough cut, evidence and master
 
 ```sh
 nf still film.mjs --frame 48 --out out/style-frame.png
@@ -80,7 +91,7 @@ nf audit out/master-v1.mp4
 nf compare out/rough-v1.mp4 out/rough-v2.mp4
 ```
 
-`rough` captures the same CSS viewport and timeline at half pixel density (padded to even encoded dimensions). Both MP4s include the complete audio mix. `review` and `audit` **decode the exported MP4**. Each run creates a new evidence folder beside it or under `--out DIR`, with a SHA-256 report, contact sheets, audio measurements, exact boundary PNGs and `feedback.md`. Keep the reviewed cut along with its notes. Review the opening, transitions, overlaps and end at viewing size. Watch and listen to the actual MP4; a sheet is not an audio review. Record timestamps and revise the owning file. Never record approval on the user's behalf.
+`rough` captures the same CSS viewport and timeline at half pixel density (padded to even encoded dimensions). Both MP4s include the complete audio mix. `review` and `audit` **decode the exported MP4**. Each run creates a new evidence folder beside it or under `--out DIR`, with a SHA-256 report, contact sheets, audio measurements, and decoded boundary PNGs. `report.json` identifies the artifact by name and SHA-256. A consumer can attach customer notes to this identity. The framework does not write customer feedback or grant approval.
 
 Each `render` or `rough` writes `<cut>.mp4.record/render.json` and lossless sample PNGs beside the cut. The record contains the resolved timeline, exported frame range, scale, export hash and sample hashes. Samples include the first, middle and last frame of each interval between scene boundaries (including overlaps). Add `--witness 6,231` for specific absolute film frames inside the render range. Identical PNGs are stored once per cut. Keep the whole record directory with the versioned MP4; it contains film props and actual frames, not public metadata. Use versioned names to keep separate revisions.
 
