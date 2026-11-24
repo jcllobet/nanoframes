@@ -1,0 +1,12 @@
+{
+  "name": "nanoframes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An editable film, a shared clock, and a small Browser + FFmpeg renderer.",
+  "engines": { "node": ">=22" },
+  "bin": { "nanoframes": "./cli.mjs" },
+  "scripts": { "film": "node cli.mjs render example/film.mjs --out film.mp4",
+    "test": "node scripts/verify.mjs" },
+  "dependencies": { "playwright-core": "1.65.1" }
+}
