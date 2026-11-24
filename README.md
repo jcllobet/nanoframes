@@ -30,6 +30,8 @@ node cli.mjs rough example/film.mjs --from end:-6 --to end:12 --out /tmp/end-cut
 
 ## Make and revise a film
 
+[Watch the worked edit: before and after](docs/worked-edit/README.md). Shorten the opening and reveal the count without moving the symbol; the example includes both movies, the boards, and the exact patch.
+
 ```sh
 node cli.mjs init /tmp/my-film
 node cli.mjs rough /tmp/my-film/film.mjs --out /tmp/v1.mp4
