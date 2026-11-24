@@ -10,10 +10,15 @@ async function digest(file) {
   return hash.digest('hex');
 }
 
+async function alphaPixelFormats() {
+  const json = await run('ffprobe',['-v','error','-show_pixel_formats','-show_entries','pixel_format=name:pixel_format_flags=alpha','-of','json']);
+  return new Set(JSON.parse(json).pixel_formats.filter(format => format.flags.alpha).map(format => format.name));
+}
+
 /** Cache only the requested source frames. Extract to a staging directory so an interrupted FFmpeg run cannot poison the cache. */
 export async function prepare(root, plan, first, end, samples) {
   const folders = {}, identities = new Map();
-  let extracted = 0, version;
+  let extracted = 0, version, alphaFormats;
   for (const scene of plan.scenes) {
     if (scene.end <= first || end <= scene.start) continue;
     const selected = samples?.filter(frame => frame >= scene.start && frame < scene.end);
@@ -23,11 +28,17 @@ export async function prepare(root, plan, first, end, samples) {
     version ??= (await run('ffmpeg', ['-version'])).split('\n')[0];
     const file = await inside(root, scene.footage.src);
     if (!identities.has(file)) {
-      if (!(await probe(file)).some(s => s.codec_type === 'video')) throw new Error(`${scene.id}: no video stream in ${file}`);
-      identities.set(file, await digest(file));
+      const stream = (await probe(file)).find(s => s.codec_type === 'video');
+      if (!stream) throw new Error(`${scene.id}: no video stream in ${file}`);
+      alphaFormats ??= await alphaPixelFormats();
+      const tagged = Number(stream.tags?.alpha_mode ?? stream.tags?.ALPHA_MODE) === 1;
+      const decoder = tagged && ({vp8:'libvpx',vp9:'libvpx-vp9'})[stream.codec_name];
+      if (tagged && !decoder && !alphaFormats.has(stream.pix_fmt)) throw new Error(`${scene.id}: no supported alpha decoder for ${stream.codec_name}/${stream.pix_fmt}`);
+      identities.set(file,{hash:await digest(file),format:tagged || alphaFormats.has(stream.pix_fmt) ? 'rgba' : 'rgb24',decoder});
     }
     const filter = `fps=${plan.rate.join('/')},scale=${plan.size[0]}:${plan.size[1]}:force_original_aspect_ratio=decrease:flags=lanczos,setsar=1`;
-    const key = createHash('sha256').update(JSON.stringify([identities.get(file), filter, version, 'png-rgb24-v1'])).digest('hex');
+    const {hash,format,decoder} = identities.get(file);
+    const key = createHash('sha256').update(JSON.stringify([hash, filter, version, `png-${format}-v1`])).digest('hex');
     const folder = join(root, '.nanoframes', key);
     await mkdir(folder, { recursive: true });
     folders[scene.id] = key;
@@ -45,7 +56,7 @@ export async function prepare(root, plan, first, end, samples) {
     for (const [lo,i] of ranges) {
       const tmp = await mkdtemp(join(folder, 'extract-'));
       try {
-        await ffmpeg(['-i', file, '-map', '0:v:0', '-an', '-vf', `${filter},trim=start_frame=${lo}:end_frame=${i},setpts=PTS-STARTPTS`, '-fps_mode', 'passthrough', '-frames:v', String(i-lo), '-pix_fmt', 'rgb24', '-start_number', String(lo), join(tmp, '%08d.png')]);
+        await ffmpeg([...(decoder ? ['-c:v',decoder] : []), '-i', file, '-map', '0:v:0', '-an', '-vf', `${filter},trim=start_frame=${lo}:end_frame=${i},setpts=PTS-STARTPTS`, '-fps_mode', 'passthrough', '-frames:v', String(i-lo), '-pix_fmt', format, '-start_number', String(lo), join(tmp, '%08d.png')]);
         if ((await readdir(tmp)).length !== i-lo) throw new Error(`${scene.id}: ${scene.footage.src} ends before requested source frame ${i-1}`);
         for (let f = lo; f < i; f++) await rename(join(tmp, numbered(f)), join(folder, numbered(f)));
         extracted += i-lo;

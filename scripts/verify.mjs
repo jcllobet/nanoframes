@@ -40,6 +40,11 @@ try {
     const source = Array.from({ length:8 },(_,i) => (pixels[45*160+i*20+10]>128 ? 1<<i : 0)).reduce((a,b) => a+b,0);
     assert.equal(source,f+3);
   }
+  await ffmpeg(['-f','lavfi','-i','color=c=white@0.5:s=160x90:r=24,format=argb','-frames:v','1','-c:v','qtrle',join(root,'alpha.mov')]);
+  const layered = compile({size:[160,90],fps:24,scenes:[{id:'plate',src,duration:1,footage:{src:'alpha.mov'}}]});
+  const plate = await prepare(root,layered,0,1);
+  const rgba = decode(join(root,'.nanoframes',plate.folders.plate,numbered(0)),['-f','rawvideo','-pix_fmt','rgba']);
+  assert.ok([127,128].includes(rgba[3]),`Expected half-transparent foreground, got alpha ${rgba[3]}`);
   const output = join(root,'proof.mp4'); await encode(root,plan,root,0,30,output);
   const video = (await probe(output)).find(s => s.codec_type === 'video');
   assert.equal(Number(video.nb_frames),30); assert.equal(video.avg_frame_rate,'30000/1001');
@@ -51,5 +56,5 @@ try {
     while (detected < expected+400 && Math.abs(pcm.readFloatLE(detected*4)) < .08) detected++;
     errors.push(detected-expected); assert.ok(Math.abs(detected-expected)<=32, `audio click ${detected-expected} samples off`);
   }
-  console.log(`PASS: source-frame markers, overlap and cut, seek vs sequential PNG, copy-edit cache hit, ${video.nb_frames} frames at ${video.avg_frame_rate}, AAC click offsets ${errors.join(', ')} samples`);
+  console.log(`PASS: half-transparent footage, source-frame markers, overlap and cut, seek vs sequential PNG, copy-edit cache hit, ${video.nb_frames} frames at ${video.avg_frame_rate}, AAC click offsets ${errors.join(', ')} samples`);
 } finally { await browser?.close(); await server?.close(); await rm(root,{ recursive:true,force:true }); }
