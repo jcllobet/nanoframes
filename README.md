@@ -46,7 +46,7 @@ node cli.mjs render /tmp/my-film/film.mjs --out /tmp/master.mp4
 node cli.mjs audit /tmp/master.mp4
 ```
 
-The comparison matches scenes by ID and local frame, not by absolute timestamp. Each render writes a `.mp4.record/` directory next to the MP4; keep them together. The audit checks the encoded streams and compares **selected** delivered frames with pre-encode pictures. It doesn’t decide whether the film is clear or the narration sounds right.
+The comparison matches scenes by ID and local frame, not by absolute timestamp. To protect one named pose exactly, render both versions with `--witness scene/pose`, then run `compare BEFORE.mp4 AFTER.mp4 --protect scene/pose`. [Watch a cut become an anchored push without changing the ending](docs/launch-proof/README.md). Each render writes a `.mp4.record/` directory next to the MP4; keep them together. The audit checks the encoded streams and compares **selected** delivered frames with pre-encode pictures. It doesn’t decide whether the film is clear or the narration sounds right.
 
 ## How it works
 

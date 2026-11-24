@@ -25,9 +25,9 @@ nanoframes rough FILM [--from SELECTOR --to SELECTOR] [--out rough.mp4] [--witne
 nanoframes render FILM [--from SELECTOR --to SELECTOR] [--out film.mp4] [--witness 6,231]
 nanoframes review MP4 [--film FILM] [--out EVIDENCE_PARENT]
 nanoframes audit MP4 [--record render.json] [--film FILM] [--out EVIDENCE_PARENT]
-nanoframes compare BEFORE.mp4 AFTER.mp4 [--out EVIDENCE_PARENT]
+nanoframes compare BEFORE.mp4 AFTER.mp4 [--protect scene/pose] [--out EVIDENCE_PARENT]
 SELECTOR: absolute frame, scene ID or scene/pose, optionally followed by :signedOffset; --to is exclusive.`;
-const flags = { init:['brief','script','brand'], study:['dir','id'], narrate:['voice','out'], speech:['dir','words','model','language'], check:['json'], inspect:['frame','words','against'], still:['frame','out'], sample:['frames','out'], boards:['frames','out'], render:['from','to','out','witness'], rough:['from','to','out','witness'], preview:[], review:['film','out'], audit:['film','out','record'], compare:['out'] };
+const flags = { init:['brief','script','brand'], study:['dir','id'], narrate:['voice','out'], speech:['dir','words','model','language'], check:['json'], inspect:['frame','words','against'], still:['frame','out'], sample:['frames','out'], boards:['frames','out'], render:['from','to','out','witness'], rough:['from','to','out','witness'], preview:[], review:['film','out'], audit:['film','out','record'], compare:['out','protect'] };
 try {
   const [command, file, ...args] = process.argv.slice(2);
   if (command === '--help' || command === '-h') console.log(usage);
