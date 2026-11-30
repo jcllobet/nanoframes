@@ -62,7 +62,7 @@ export async function camera(url, size, scale = 1) {
       shot: (frame, path) => shoot(page, frame, path),
       async captureRange(first, end, pathFor) {
         const count = end - first;
-        const workers = Math.max(1, Math.min(availableParallelism(), 4, Math.floor(count / 24)));
+        const workers = Math.max(1, Math.min(availableParallelism(), 4, Math.floor(count / 15)));
         if (workers === 1) {
           for (let f = first; f < end; f++) await shoot(page, f, pathFor(f));
           return;
@@ -77,7 +77,7 @@ export async function camera(url, size, scale = 1) {
             const a = first + idx * chunk, b = Math.min(end, a + chunk);
             for (let f = a; f < b; f++) await shoot(p, f, pathFor(f));
           }));
-        } finally { await Promise.all(extraBrowsers.map(b => b.close().catch(() => {}))); }
+        } finally { await Promise.allSettled(extraBrowsers.map(b => b.close())); }
       },
       async sheet(url, path, width) {
         const sheet = await browser.newPage({ viewport:{ width, height:128 } });

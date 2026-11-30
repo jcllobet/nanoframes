@@ -36,27 +36,22 @@ export function resolveCutaway(cue,words,length) {
   return {src:cue.src,from,to};
 }
 
-/** Group timed words into readable sentence/phrase caption lines, breaking on punctuation, pauses (>=0.45s), source switches, or line length. */
+/** Group timed words into readable sentence/phrase caption lines, breaking on punctuation, pauses (>=0.45s), source switches, or line length (>52 chars). */
 export function groupCaptionLines(words, fps) {
   const pauseFrames = Math.round(0.45 * fps);
   const lines = [];
   let cur = null;
-  const push = () => { if (cur) { lines.push(cur); cur = null; } };
   for (const w of words) {
-    if (!cur) { cur = { src: w.src, start: w.start, end: w.end, words: [w.text], chars: w.text.length }; continue; }
-    const prev = cur.words.at(-1);
-    const sentenceEnd = /[.!?]["'”’)\]]*$/.test(prev);
-    const clauseBreak = /[,;:—–]$/.test(prev) || /—/.test(prev);
-    const nextChars = cur.chars + 1 + w.text.length;
-    if (w.src !== cur.src || w.start - cur.end >= pauseFrames || sentenceEnd || (clauseBreak && cur.chars >= 28) || (nextChars > 56 && cur.words.length >= 3)) {
-      push();
+    const breakLine = !cur || w.src !== cur.src || w.start - cur.end >= pauseFrames || /[.!?]["'”’)\]]*$/.test(cur.words.at(-1)) || cur.chars + 1 + w.text.length > 52;
+    if (breakLine) {
+      if (cur) lines.push({ start: cur.start, end: cur.end, text: cur.words.join(' ') });
       cur = { src: w.src, start: w.start, end: w.end, words: [w.text], chars: w.text.length };
     } else {
       cur.words.push(w.text);
       cur.end = Math.max(cur.end, w.end);
-      cur.chars = nextChars;
+      cur.chars += 1 + w.text.length;
     }
   }
-  push();
-  return lines.map(l => ({ start: l.start, end: l.end, text: l.words.join(' ') }));
+  if (cur) lines.push({ start: cur.start, end: cur.end, text: cur.words.join(' ') });
+  return lines;
 }

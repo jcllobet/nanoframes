@@ -4,7 +4,7 @@ Pick the macOS capture pathway that matches the app you are filming:
 
 | App state | Pathway | Why |
 |---|---|---|
-| **Built / installed locally** | **Live Retina/4K macOS capture** (`nanoframes record --out assets/demo.mp4 --seconds 8 [--window ID]`) → `<img data-footage>` with `"native": true` | Captures native Retina/4K resolution (`3024×1964` / `3456×2234` / `3840×2160`) with genuine AppKit/SwiftUI animations and zero downscaling on zoom-ins. |
+| **Built / installed locally** | **Live Retina/4K macOS capture** (`nanoframes record --out assets/demo.mp4 --seconds 8 [--window ID]`) → `<img data-footage>` | Captures native Retina/4K resolution (`3024×1964` / `3456×2234` / `3840×2160`) automatically preserved up to 4K for crisp zoom-ins. |
 | **SwiftUI / AppKit / Electron repo** | **Codebase → FigCraft Storyboard** (`nanoframes storyboard push\|pull`) + **`kits/macos/`** | Maps real menus, settings panels, and workflows into a native `.figcraft` storyboard and deterministic HTML scenes. |
 | **Pre-launch concept or outside-the-app chrome** | **Reusable macOS Liquid Glass Kit (`kits/macos/`)** | Zero-dependency macOS desktop, menu bar + dropdowns, frosted Dock, native windows, System Settings sheets, Notifications, and Terminal windows. |
 
@@ -43,6 +43,6 @@ node cli.mjs record --windows
 node cli.mjs record --out assets/app-demo.mp4 --window 12345 --seconds 8 --fps 60
 ```
 
-Mount the clip with `"footage": { "src": "assets/app-demo.mp4", "trim": 0, "native": true }` in `edit/shot-plan.json` (or render with `--scale 3`) so Nanoframes preserves full 4K/Retina pixels during zoom-ins.
+Mount the clip with `"footage": { "src": "assets/app-demo.mp4", "trim": 0 }` in `edit/shot-plan.json`—Nanoframes automatically preserves source footage up to 4K (`3840×2160`) without downscaling.
 
 Pre-built starter kit: [`kits/macos/macos-ui-kit.figcraft`](../kits/macos/macos-ui-kit.figcraft) (rebuildable via `node kits/macos/build-figcraft.mjs`).

@@ -1,7 +1,7 @@
 const fields = {
   film:['size','fps','css','scenes','audio'],
   scene:['id','src','duration','at','after','overlap','footage','props','poses','motion'],
-  footage:['src','trim','native'],
+  footage:['src','trim'],
   audio:['src','scene','at','duration','trim','gain']
 };
 
@@ -77,11 +77,8 @@ export function compile(film) {
     requireValue(typeof scene.src === 'string' && scene.src.endsWith('.html'), `${scene.id}: scene src must be a local .html document; put optional seekable JavaScript in motion`);
     const duration = frames(scene.duration, `${scene.id}.duration`, 1);
     const start = placed(scene, positions, [...positions.values()].at(-1)?.end ?? 0);
-    const footage = scene.footage ? { src: scene.footage.src, trim: frames(scene.footage.trim ?? 0, `${scene.id}.trim`), native: scene.footage.native ?? false } : null;
-    if (footage) {
-      requireValue(typeof footage.src === 'string' && footage.src.length, `${scene.id}: missing footage src`);
-      requireValue(typeof footage.native === 'boolean', `${scene.id}: footage.native must be boolean`);
-    }
+    const footage = scene.footage ? { src: scene.footage.src, trim: frames(scene.footage.trim ?? 0, `${scene.id}.trim`) } : null;
+    if (footage) requireValue(typeof footage.src === 'string' && footage.src.length, `${scene.id}: missing footage src`);
     const row = { id: scene.id, src: scene.src, props: scene.props ?? {}, start, duration, end: start + duration, footage };
     if (scene.motion !== undefined) {
       requireValue(typeof scene.motion === 'string' && /\.m?js$/.test(scene.motion), `${scene.id}: motion must be a local .js or .mjs module`);

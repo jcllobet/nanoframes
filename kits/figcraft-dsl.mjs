@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runFigcraft } from '../workflow/storyboard.mjs';
 
-export const FONT = 'Inter';
+const FONT = 'Inter';
 export const SERIF = 'Playfair Display';
 export const MONO = 'Liberation Mono';
 

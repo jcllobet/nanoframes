@@ -7,7 +7,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { ffmpeg, inside, probe, run } from '../src/media.mjs';
 import { importWords } from './media/measurements.mjs';
 
-export const ELEVENLABS_VOICES = {
+const ELEVENLABS_VOICES = {
   sarah:   { id: 'EXAVITQu4vr4xnSDxMaL', note: 'American female — mature, reassuring, confident (default)' },
   jessica: { id: 'cgSgspJ2msm6clMCkdW9', note: 'American female — playful, bright, warm (consumer apps)' },
   bella:   { id: 'hpp4J3VqNfWAUOO0d1Us', note: 'American female — professional, bright, warm' },
