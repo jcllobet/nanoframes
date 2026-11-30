@@ -14,7 +14,8 @@ import { compareCuts } from './workflow/compare.mjs';
 const usage = `nanoframes init NEW_FOLDER [--brief brief.md] [--script script.md] [--brand brand.md]
 nanoframes study FILE_OR_DIRECT_MP4_URL [--dir PROJECT] [--id SLUG]
 nanoframes teardown shots|sheet|frame|audio|words|write|check [--dir PROJECT] [--id SLUG] [step options]
-nanoframes narrate LINES.txt --out MEDIA.wav [--voice NAME]
+nanoframes narrate LINES.txt --out MEDIA.wav [--engine elevenlabs|kokoro|say] [--voice NAME_OR_ID] [--model eleven_v3] [--stability creative|natural|robust] [--words ALIGNED.json]
+nanoframes narrate --voices
 nanoframes speech MEDIA --dir PROJECT (--words ALIGNED.json | --model LOCAL_WHISPER_MODEL [--language en])
 nanoframes sfx list [--source all|elevenlabs|cc0|kenney|freesound|openverse|opengameart|wikimedia] [--query TEXT] [--json]
 nanoframes sfx search QUERY [--source all|openverse|freesound|kenney|opengameart|wikimedia] [--limit N] [--json]
@@ -32,7 +33,7 @@ nanoframes review MP4 [--film FILM] [--out EVIDENCE_PARENT]
 nanoframes audit MP4 [--record render.json] [--film FILM] [--out EVIDENCE_PARENT]
 nanoframes compare BEFORE.mp4 AFTER.mp4 [--protect scene/pose] [--out EVIDENCE_PARENT]
 SELECTOR: absolute frame, scene ID or scene/pose, optionally followed by :signedOffset; --to is exclusive.`;
-const flags = { init:['brief','script','brand'], study:['dir','id'], narrate:['voice','out'], speech:['dir','words','model','language'], check:['json'], inspect:['frame','words','against'], still:['frame','out'], sample:['frames','out'], boards:['frames','out'], render:['from','to','out','witness'], rough:['from','to','out','witness'], preview:[], review:['film','out'], audit:['film','out','record'], compare:['out','protect'] };
+const flags = { init:['brief','script','brand'], study:['dir','id'], narrate:['engine','voice','out','model','stability','words','voices'], speech:['dir','words','model','language'], check:['json'], inspect:['frame','words','against'], still:['frame','out'], sample:['frames','out'], boards:['frames','out'], render:['from','to','out','witness'], rough:['from','to','out','witness'], preview:[], review:['film','out'], audit:['film','out','record'], compare:['out','protect'] };
 try {
   const [command, file, ...args] = process.argv.slice(2);
   if (command === '--help' || command === '-h') console.log(usage);
@@ -50,8 +51,9 @@ try {
     else await sfxSteps[file](positionals.join(' '), values);
   }
   else {
+    if (command === 'narrate' && file === '--voices') { await narrate(null, { voices: true }); process.exit(0); }
     if (!Object.hasOwn(flags,command) || !file) throw new Error(usage);
-    const options = Object.fromEntries(flags[command].map(name => [name,{ type:(name === 'words' && command === 'inspect') || name === 'json' ? 'boolean' : 'string' }]));
+    const options = Object.fromEntries(flags[command].map(name => [name,{ type:(name === 'words' && command === 'inspect') || name === 'json' || name === 'voices' ? 'boolean' : 'string' }]));
     const other = command === 'compare' ? args.shift() : null;
     if (command === 'compare' && (!other || other.startsWith('--'))) throw new Error('compare requires BEFORE.mp4 AFTER.mp4');
     const { values } = parseArgs({ args, options });

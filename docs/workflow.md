@@ -48,11 +48,12 @@ A direct HTTP(S) **MP4** also works. The downloader limits the transfer to 512 M
 
 ## Optional: produce or import speech
 
-Use a WAV from any recorder or synthesizer. On macOS, the local system voice can read an approved plain-text file containing just the spoken lines:
+Nanoframes defaults to **ElevenLabs (`eleven_v3`)** for expressive narration with emotional audio tags (`[warmly]`, `[short pause]`, `[whispers]`, `[thoughtful]`) and built-in word timestamps—see [Voices and emotional speech](voice.md). When `ELEVENLABS_API_KEY` / `ELEVENLABS_BASE_URL` is unset (or with `--engine kokoro`), it falls back to free local Kokoro (`bash scripts/setup-kokoro.sh`, cached in `~/.cache/nanoframes/kokoro` or `~/.cache/kokoro`). Pass `--engine say` on macOS for system voices.
 
 ```sh
-nf narrate spoken-lines.txt --out media/narration/take-01.wav
-nf speech media/narration/take-01.wav --dir . --model /path/to/ggml-base.en.bin --language en
+nf narrate --voices
+nf narrate spoken-lines.txt --out media/narration/take-01.wav --voice sarah --words media/narration/take-01.words.json
+nf speech media/narration/take-01.wav --dir . --words media/narration/take-01.words.json
 ```
 
 Local transcription requires a separately installed `whisper-cli` (whisper.cpp) and compatible model. Nothing downloads automatically. Alternatively use `--words /path/to/aligned.json` instead of `--model`: e.g. `{"words":[{"word":"Four","start":0.1,"end":0.4}]}`. For filmed speech run `speech` on the original local video with its audio. `edit/speech.json` keeps one track per project-relative source path, with its hash, text, words, and normalization counts. Word times are **source seconds**, not scene frames. Verify recognition and timing by listening; neither ASR nor import verifies the approved script was spoken.
