@@ -1,13 +1,13 @@
 # Sound effects
 
-Nanoframes includes **111 mastered 48 kHz stereo WAV sound effects** across two libraries, plus a direct-URL CC0 hashmap and live CC0 search CLI:
+Nanoframes includes **111 mastered 48 kHz stereo WAV sound effects** indexed in a single hashmap, [`sfx/manifest.json`](../sfx/manifest.json):
 
-1. **Studio library (`sfx/`, 58 WAVs)**: Generated with ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`) via [`sfx/make.py`](../sfx/make.py), covering Mac, iPhone, messaging, UI, transitions, and cinematic accents. ElevenLabs' commercial terms for generated audio apply.
-2. **Public Domain CC0 library (`sfx/cc0/`, 53 WAVs)**: Verified **CC0 1.0** recordings and UI packs pulled from **Kenney**, **Freesound (via Openverse)**, **OpenGameArt**, and **Wikimedia Commons** via [`sfx/cc0/pull.py`](../sfx/cc0/pull.py). [`sfx/cc0/catalog.json`](../sfx/cc0/catalog.json) is the direct-URL hashmap mapping every slug to its destination URL and license.
+1. **Studio library (`sfx/*.wav`, 58 WAVs)**: Generated with ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`) via [`sfx/make.mjs`](../sfx/make.mjs), covering Mac, iPhone, messaging, UI, transitions, and cinematic accents. ElevenLabs' commercial terms for generated audio apply.
+2. **Public Domain CC0 library (`sfx/cc0/*.wav`, 53 WAVs)**: Verified **CC0 1.0** recordings and UI packs from **Kenney**, **Freesound (via Openverse)**, **OpenGameArt**, and **Wikimedia Commons**. Every CC0 entry in `sfx/manifest.json` also carries its direct destination `url` (and `archiveEntry` for ZIP packs) for one-command download.
 
-All files in both libraries are mastered with DC removal, silence trimming, and peak normalization to −1 dBFS, and indexed with measured `seconds`, `hit`, and suggested `gain` (`sfx/manifest.json` and `sfx/cc0/manifest.json`).
+All 111 files are mastered through one shared helper (`masterWav` in `workflow/sfx.mjs`): DC removal, silence trim, −1 dBFS peak normalization, measured `seconds`, `hit`, and narration-relative `gain`.
 
-## Studio library (`sfx/`)
+## Studio library (`sfx/*.wav`)
 
 | Group | Effects |
 |---|---|
@@ -21,9 +21,9 @@ All files in both libraries are mastered with DC removal, silence trimming, and 
 | Accent | `sparkle`, `reveal`, `impact`, `sub-drop`, `glitch` |
 | Build | `riser`, `riser-long` |
 
-## Curated CC0 1.0 library & direct-URL hashmap (`sfx/cc0/`)
+## Curated CC0 1.0 hashmap (`sfx/cc0/*.wav`)
 
-| Source | Effects (`sfx/cc0/catalog.json`) |
+| Source | Effects |
 |---|---|
 | Kenney (22) | `kenney-click`, `kenney-click-soft`, `kenney-mouse-click`, `kenney-mouse-release`, `kenney-hover`, `kenney-select`, `kenney-switch`, `kenney-toggle-on`, `kenney-toggle-off`, `kenney-window-open`, `kenney-window-hide`, `kenney-open`, `kenney-close`, `kenney-back`, `kenney-drop`, `kenney-confirmation`, `kenney-glass`, `kenney-scroll`, `kenney-tick`, `kenney-error`, `kenney-glitch`, `kenney-pluck` |
 | Freesound / Openverse (20) | `freesound-whoosh`, `freesound-whoosh-deep`, `freesound-swipe`, `freesound-pop`, `freesound-ui-click`, `freesound-notification`, `freesound-loading-chime`, `freesound-ding`, `freesound-elevator-ding`, `freesound-glass-ping`, `freesound-shutter`, `freesound-key-press`, `freesound-paper-crumple`, `freesound-page-flip`, `freesound-error`, `freesound-impact`, `freesound-thud`, `freesound-riser`, `freesound-riser-hit`, `freesound-glitch` |
@@ -32,25 +32,23 @@ All files in both libraries are mastered with DC removal, silence trimming, and 
 
 ## Search & fetch CLI (`nanoframes sfx`)
 
-Browse local libraries and the CC0 hashmap, search all 5 CC0 websites live, or fetch and master any slug, direct URL, or query straight into a film project:
-
 ```sh
-# List local + CC0 hashmap entries (filterable by source or keyword)
+# List local + hashmap entries
 node cli.mjs sfx list --source cc0
 node cli.mjs sfx list --query window
 
-# Live CC0-only search across Openverse, Freesound, Kenney, OpenGameArt, and Wikimedia Commons
+# Search the curated CC0 hashmap + live Openverse CC0 API (Freesound & Wikimedia)
 node cli.mjs sfx search "camera shutter" --source all --limit 3
 node cli.mjs sfx search "mouse click" --source freesound --limit 5 --json
 
-# Copy from local/hashmap slug, download a direct URL, or pull the top live CC0 search match
+# Copy a local/hashmap slug, download a direct URL, or pull the top live CC0 match
 node cli.mjs sfx get kenney-window-hide --out assets/sfx/window-hide.wav
 node cli.mjs sfx get imessage-received --out assets/sfx/imessage-received.wav
 node cli.mjs sfx get "https://upload.wikimedia.org/wikipedia/commons/a/ac/Computer_Mouse_Click.wav" --out assets/sfx/mouse.wav
 node cli.mjs sfx get "paper crumple" --source openverse --out assets/sfx/crumple.wav
 ```
 
-`freesound` search uses Openverse (`source=freesound&license=cc0`) automatically with no API key, or queries Freesound API v2 directly when `FREESOUND_API_KEY` is set.
+`freesound` search uses Openverse (`source=freesound&license=cc0`) automatically with no key, or queries Freesound API v2 directly when `FREESOUND_API_KEY` is set.
 
 ## Place an effect
 
@@ -78,9 +76,9 @@ audio: [
 ## Regenerate or refresh
 
 ```sh
-# Refresh or add CC0 effects from sfx/cc0/catalog.json
+# Pull any missing CC0 WAVs defined in sfx/manifest.json (pass --force to re-download)
 npm run sfx:cc0
 
 # Regenerate specific ElevenLabs v3 studio effects
-ELEVENLABS_API_KEY=... python3 sfx/make.py --force imessage-sent mac-click
+ELEVENLABS_API_KEY=... node sfx/make.mjs --force imessage-sent mac-click
 ```

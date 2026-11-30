@@ -19,6 +19,7 @@ nanoframes speech MEDIA --dir PROJECT (--words ALIGNED.json | --model LOCAL_WHIS
 nanoframes sfx list [--source all|elevenlabs|cc0|kenney|freesound|openverse|opengameart|wikimedia] [--query TEXT] [--json]
 nanoframes sfx search QUERY [--source all|openverse|freesound|kenney|opengameart|wikimedia] [--limit N] [--json]
 nanoframes sfx get SLUG_OR_URL_OR_QUERY --out FILE.wav [--source SOURCE] [--entry ZIP_ENTRY] [--json]
+nanoframes sfx pull [--force]
 nanoframes check FILM [--json]
 nanoframes inspect FILM [--frame SELECTOR | --words | --against saved-plan.json]
 nanoframes still FILM --frame SELECTOR [--out frame.png]
@@ -43,9 +44,9 @@ try {
     const { values, positionals } = parseArgs({
       args,
       allowPositionals: true,
-      options: { source:{type:'string'}, query:{type:'string'}, limit:{type:'string'}, out:{type:'string'}, entry:{type:'string'}, json:{type:'boolean'} }
+      options: { source:{type:'string'}, query:{type:'string'}, limit:{type:'string'}, out:{type:'string'}, entry:{type:'string'}, json:{type:'boolean'}, force:{type:'boolean'} }
     });
-    if (file === 'list') await sfxSteps.list(values);
+    if (file === 'list' || file === 'pull') await sfxSteps[file](values);
     else await sfxSteps[file](positionals.join(' '), values);
   }
   else {

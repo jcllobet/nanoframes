@@ -8,7 +8,7 @@
   "bin": { "nanoframes": "./cli.mjs" },
   "scripts": { "film": "node cli.mjs render example/film.mjs --out film.mp4",
     "test": "node scripts/verify.mjs",
-    "sfx": "python3 sfx/make.py",
-    "sfx:cc0": "python3 sfx/cc0/pull.py" },
+    "sfx": "node sfx/make.mjs",
+    "sfx:cc0": "node cli.mjs sfx pull" },
   "dependencies": { "playwright-core": "1.65.1" }
 }
