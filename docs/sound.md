@@ -66,12 +66,15 @@ audio: [
 
 ## Mix
 
+- **Stay in one sonic world per film**: match SFX timbre to the visual world (`iPhone` / `Mac` cues for modern app UIs, dry acoustic foley for physical products, subtle editorial cues for board decks). Do not mix crisp Apple-style taps with gamey synth plucks.
+- **Spot SFX after the picture rough and music bed are locked**: adjust cuts, pose holds, and SFX hits together so visual transitions and cues land cleanly in the pockets between words and musical phrasing.
+- **Check repeated staggered cues**: when 4–6 list items or chips enter rapidly, use a velvety short cue (`ios-pop`, `pop-soft`, `picker-tick`) at lowered gain so it feels tactile instead of machine-gunning or clashing with the music's key.
 - The suggested gain puts the loudest 100 ms about 8 dB under narration near −20 dBFS. Start there and lower it when an effect competes with a word.
 - Tie each effect to something the viewer sees: a cut, a tap, a click, a window hiding, a message landing. Silence between events is part of the design.
 - At most one transition sound per cut. Use Mac and iPhone interface sounds only for on-screen app actions. Use one heavy accent (`impact`, `sub-drop`, `reveal`, `whoosh-deep`) per film.
 - `tick`, `picker-tick`, and `kenney-tick` are for counters and dials; keep them quiet and stop them when the value settles.
 - For a music bed under the effects, see [Music beds](music.md).
-- Listen to the rough with sound. Captions, frames and the audit do not show whether an effect masks speech.
+- Listen to the rough with sound. Captions, frames and the audit do not show whether an effect masks speech or clashes with the music.
 
 ## Regenerate or refresh
 
