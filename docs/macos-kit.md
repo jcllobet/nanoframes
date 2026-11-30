@@ -45,4 +45,4 @@ node cli.mjs record --out assets/app-demo.mp4 --window 12345 --seconds 8 --fps 6
 
 Mount the clip with `"footage": { "src": "assets/app-demo.mp4", "trim": 0 }` in `edit/shot-plan.json`—Nanoframes automatically preserves source footage up to 4K (`3840×2160`) without downscaling.
 
-Pre-built starter kit: [`kits/macos/macos-ui-kit.figcraft`](../kits/macos/macos-ui-kit.figcraft) (rebuildable via `node kits/macos/build-figcraft.mjs`).
+Pre-built starter kit: [`kits/macos/macos-ui-kit.figcraft`](../kits/macos/macos-ui-kit.figcraft) (rebuildable via `node kits/build-figcraft.mjs macos`).

@@ -40,6 +40,10 @@ Install the pinned **FigCraft CLI (`0.19.0`)** once (`npm run setup:figcraft`). 
 # Build a native .figcraft storyboard (openable directly in FigCraft) and record node IDs in storyboard.json
 node cli.mjs storyboard push /path/to/app-dir --out /path/to/app-dir/storyboard.figcraft
 
+# Rebuild the clean-room iOS / macOS FigCraft starter kits
+node kits/build-figcraft.mjs ios
+node kits/build-figcraft.mjs all
+
 # Export screen frames from .figcraft as crisp vector SVG (default) into your film project's assets/
 node cli.mjs storyboard pull /path/to/app-dir/storyboard.json --out assets/screens
 
