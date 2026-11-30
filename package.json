@@ -9,6 +9,14 @@
   "scripts": { "film": "node cli.mjs render example/film.mjs --out film.mp4",
     "test": "node scripts/verify.mjs",
     "sfx": "node sfx/make.mjs",
-    "sfx:cc0": "node cli.mjs sfx pull" },
+    "sfx:cc0": "node cli.mjs sfx pull",
+    "setup:figcraft": "bash scripts/setup-figcraft.sh" },
+  "figcraft": {
+    "version": "0.19.0",
+    "release": "https://github.com/storytold/figcraft/releases/download/v0.19.0/figcraft-cli-0.19.0-macos-universal.zip",
+    "sha256": {
+      "darwin-universal": "435a282994cbcdb35d6dfbf9d52e303fce7b3ab47ed21b8759723704d1a546e7"
+    }
+  },
   "dependencies": { "playwright-core": "1.65.1" }
 }

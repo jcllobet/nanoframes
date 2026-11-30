@@ -16,7 +16,7 @@ async function alphaPixelFormats() {
 }
 
 /** Cache only the requested source frames. Extract to a staging directory so an interrupted FFmpeg run cannot poison the cache. */
-export async function prepare(root, plan, first, end, samples) {
+export async function prepare(root, plan, first, end, samples, scale = 1) {
   const folders = {}, identities = new Map();
   let extracted = 0, version, alphaFormats;
   for (const scene of plan.scenes) {
@@ -36,7 +36,11 @@ export async function prepare(root, plan, first, end, samples) {
       if (tagged && !decoder && !alphaFormats.has(stream.pix_fmt)) throw new Error(`${scene.id}: no supported alpha decoder for ${stream.codec_name}/${stream.pix_fmt}`);
       identities.set(file,{hash:await digest(file),format:tagged || alphaFormats.has(stream.pix_fmt) ? 'rgba' : 'rgb24',decoder});
     }
-    const filter = `fps=${plan.rate.join('/')},scale=${plan.size[0]}:${plan.size[1]}:force_original_aspect_ratio=decrease:flags=lanczos,setsar=1`;
+    const maxW = Math.round(plan.size[0] * Math.max(1, scale));
+    const maxH = Math.round(plan.size[1] * Math.max(1, scale));
+    const filter = scene.footage.native
+      ? `fps=${plan.rate.join('/')},setsar=1`
+      : `fps=${plan.rate.join('/')},scale='min(${maxW},iw)':'min(${maxH},ih)':force_original_aspect_ratio=decrease:flags=lanczos,setsar=1`;
     const {hash,format,decoder} = identities.get(file);
     const key = createHash('sha256').update(JSON.stringify([hash, filter, version, `png-${format}-v1`])).digest('hex');
     const folder = join(root, '.nanoframes', key);

@@ -35,3 +35,28 @@ export function resolveCutaway(cue,words,length) {
   if (from >= to) throw new Error(`Empty or reversed speech range for ${cue.src}`);
   return {src:cue.src,from,to};
 }
+
+/** Group timed words into readable sentence/phrase caption lines, breaking on punctuation, pauses (>=0.45s), source switches, or line length. */
+export function groupCaptionLines(words, fps) {
+  const pauseFrames = Math.round(0.45 * fps);
+  const lines = [];
+  let cur = null;
+  const push = () => { if (cur) { lines.push(cur); cur = null; } };
+  for (const w of words) {
+    if (!cur) { cur = { src: w.src, start: w.start, end: w.end, words: [w.text], chars: w.text.length }; continue; }
+    const prev = cur.words.at(-1);
+    const sentenceEnd = /[.!?]["'”’)\]]*$/.test(prev);
+    const clauseBreak = /[,;:—–]$/.test(prev) || /—/.test(prev);
+    const nextChars = cur.chars + 1 + w.text.length;
+    if (w.src !== cur.src || w.start - cur.end >= pauseFrames || sentenceEnd || (clauseBreak && cur.chars >= 28) || (nextChars > 56 && cur.words.length >= 3)) {
+      push();
+      cur = { src: w.src, start: w.start, end: w.end, words: [w.text], chars: w.text.length };
+    } else {
+      cur.words.push(w.text);
+      cur.end = Math.max(cur.end, w.end);
+      cur.chars = nextChars;
+    }
+  }
+  push();
+  return lines.map(l => ({ start: l.start, end: l.end, text: l.words.join(' ') }));
+}

@@ -34,8 +34,10 @@ export async function render(command, input, options) {
   const first = samples ? Math.min(...samples) : resolveFrame(plan,options.frame ?? options.from ?? 0);
   const end = samples ? Math.max(...samples)+1 : command === 'still' ? first+1 : resolveFrame(plan,options.to ?? plan.length,true);
   if (end <= first) throw new Error('Empty frame range: --to is exclusive and must be after --from');
+  const scale = options.scale === undefined ? (command === 'rough' ? 0.5 : 1) : Number(options.scale);
+  if (!Number.isFinite(scale) || scale < 0.25 || scale > 4) throw new Error('--scale must be a number between 0.25 and 4');
   const witnesses = witnessFrames(plan,first,end,options.witness === undefined ? [] : options.witness.split(',').map(s => resolveFrame(plan,s)));
-  const { folders, extracted } = await prepare(root,plan,first,end,samples);
+  const { folders, extracted } = await prepare(root,plan,first,end,samples,scale);
   if (!samples) console.log(`Prepared ${extracted} new footage frames`);
   const server = await serve(root,plan,folders,boards);
   let browser, temp;
@@ -51,13 +53,13 @@ export async function render(command, input, options) {
     const out = resolve(options.out ?? (command === 'still' ? 'frame.png' : 'film.mp4'));
     if (!out.toLowerCase().endsWith(command === 'still' ? '.png' : '.mp4')) throw new Error('Expected .png for still or .mp4 for render');
     await mkdir(dirname(out),{ recursive:true });
-    browser = await camera(server.url,plan.size,command === 'rough' ? 0.5 : 1);
+    browser = await camera(server.url,plan.size,scale);
     if (command === 'still') await browser.shot(first,out);
     else {
       temp = await mkdtemp(join(tmpdir(),'nanoframes-'));
-      for (let f=first; f<end; f++) await browser.shot(f,join(temp,numbered(f)));
+      await browser.captureRange(first, end, f => join(temp, numbered(f)));
       await encode(root,plan,temp,first,end,out);
-      await saveRecord(out,plan,first,end,witnesses,temp,command === 'rough' ? 0.5 : 1);
+      await saveRecord(out,plan,first,end,witnesses,temp,scale);
     }
     console.log(`${out} (${end-first} frame${end-first === 1 ? '' : 's'})`);
   } finally { try { await browser?.close(); } finally { await server.close(); if (temp) await rm(temp,{ recursive:true,force:true }); } }

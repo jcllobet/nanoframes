@@ -4,6 +4,7 @@ import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { at, compile } from '../src/timeline.js';
+import { groupCaptionLines } from '../src/speech-cues.js';
 import { prepare } from '../src/prepare.mjs';
 import { camera, serve } from '../src/browser.mjs';
 import { encode } from '../src/encode.mjs';
@@ -45,6 +46,20 @@ try {
   const plate = await prepare(root,layered,0,1);
   const rgba = decode(join(root,'.nanoframes',plate.folders.plate,numbered(0)),['-f','rawvideo','-pix_fmt','rgba']);
   assert.ok([127,128].includes(rgba[3]),`Expected half-transparent foreground, got alpha ${rgba[3]}`);
+  await ffmpeg(['-f','lavfi','-i','color=c=blue:s=320x180:r=24','-frames:v','1','-c:v','ffv1',join(root,'hi.mkv')]);
+  const scaledPlan = compile({size:[160,90],fps:24,scenes:[{id:'hi',src,duration:1,footage:{src:'hi.mkv'}}]});
+  const hi2x = await prepare(root,scaledPlan,0,1,undefined,2);
+  const hi2xStream = (await probe(join(root,'.nanoframes',hi2x.folders.hi,numbered(0)))).find(s => s.codec_type === 'video');
+  assert.equal(hi2xStream.width,320); assert.equal(hi2xStream.height,180);
+  const nativePlan = compile({size:[160,90],fps:24,scenes:[{id:'hi',src,duration:1,footage:{src:'hi.mkv',native:true}}]});
+  const hiNative = await prepare(root,nativePlan,0,1,undefined,1);
+  const hiNativeStream = (await probe(join(root,'.nanoframes',hiNative.folders.hi,numbered(0)))).find(s => s.codec_type === 'video');
+  assert.equal(hiNativeStream.width,320); assert.equal(hiNativeStream.height,180);
+  const captionLines = groupCaptionLines([
+    {src:'a.wav',text:'First',start:0,end:6},{src:'a.wav',text:'sentence.',start:6,end:12},
+    {src:'a.wav',text:'Second',start:14,end:20},{src:'a.wav',text:'pause',start:40,end:46},
+  ], 24);
+  assert.deepEqual(captionLines.map(l => l.text), ['First sentence.', 'Second', 'pause']);
   const output = join(root,'proof.mp4'); await encode(root,plan,root,0,30,output);
   const video = (await probe(output)).find(s => s.codec_type === 'video');
   assert.equal(Number(video.nb_frames),30); assert.equal(video.avg_frame_rate,'30000/1001');

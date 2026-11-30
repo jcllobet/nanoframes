@@ -8,6 +8,8 @@ import { study } from './workflow/study.mjs';
 import { referenceSteps } from './workflow/reference.mjs';
 import { narrate, speech } from './workflow/speech.mjs';
 import { sfxSteps } from './workflow/sfx.mjs';
+import { storyboardSteps } from './workflow/storyboard.mjs';
+import { recordMac } from './workflow/record.mjs';
 import { review } from './workflow/review.mjs';
 import { compareCuts } from './workflow/compare.mjs';
 
@@ -21,19 +23,24 @@ nanoframes sfx list [--source all|elevenlabs|cc0|kenney|freesound|openverse|open
 nanoframes sfx search QUERY [--source all|openverse|freesound|kenney|opengameart|wikimedia] [--limit N] [--json]
 nanoframes sfx get SLUG_OR_URL_OR_QUERY --out FILE.wav [--source SOURCE] [--entry ZIP_ENTRY] [--json]
 nanoframes sfx pull [--force]
+nanoframes storyboard push APP_DIR [--out FILE.figcraft] [--in FILE.figcraft] [--page NAME] [--section NAME] [--json]
+nanoframes storyboard pull STORYBOARD.json|FILE.figcraft --out DIR [--format svg|png] [--page NAME] [--scale 2] [--json]
+nanoframes storyboard kit ios|macos [--query TEXT] [--page NAME] [--json]
+nanoframes record --windows [--json]
+nanoframes record --out CLIP.mp4 --seconds N [--window ID | --display N] [--fps 60] [--json]
 nanoframes check FILM [--json]
 nanoframes inspect FILM [--frame SELECTOR | --words | --against saved-plan.json]
-nanoframes still FILM --frame SELECTOR [--out frame.png]
+nanoframes still FILM --frame SELECTOR [--scale N] [--out frame.png]
 nanoframes sample FILM --frames SELECTOR,... --out NEW_DIR
 nanoframes boards FILM --out NEW_DIR [--frames SELECTOR,...]
 nanoframes preview FILM
-nanoframes rough FILM [--from SELECTOR --to SELECTOR] [--out rough.mp4] [--witness 6,231]
-nanoframes render FILM [--from SELECTOR --to SELECTOR] [--out film.mp4] [--witness 6,231]
+nanoframes rough FILM [--from SELECTOR --to SELECTOR] [--scale N] [--out rough.mp4] [--witness 6,231]
+nanoframes render FILM [--from SELECTOR --to SELECTOR] [--scale N] [--out film.mp4] [--witness 6,231]
 nanoframes review MP4 [--film FILM] [--out EVIDENCE_PARENT]
 nanoframes audit MP4 [--record render.json] [--film FILM] [--out EVIDENCE_PARENT]
 nanoframes compare BEFORE.mp4 AFTER.mp4 [--protect scene/pose] [--out EVIDENCE_PARENT]
 SELECTOR: absolute frame, scene ID or scene/pose, optionally followed by :signedOffset; --to is exclusive.`;
-const flags = { init:['brief','script','brand'], study:['dir','id'], narrate:['engine','voice','out','model','stability','words','voices'], speech:['dir','words','model','language'], check:['json'], inspect:['frame','words','against'], still:['frame','out'], sample:['frames','out'], boards:['frames','out'], render:['from','to','out','witness'], rough:['from','to','out','witness'], preview:[], review:['film','out'], audit:['film','out','record'], compare:['out','protect'] };
+const flags = { init:['brief','script','brand'], study:['dir','id'], narrate:['engine','voice','out','model','stability','words','voices'], speech:['dir','words','model','language'], check:['json'], inspect:['frame','words','against'], still:['frame','out','scale'], sample:['frames','out'], boards:['frames','out'], render:['from','to','out','witness','scale'], rough:['from','to','out','witness','scale'], preview:[], review:['film','out'], audit:['film','out','record'], compare:['out','protect'] };
 try {
   const [command, file, ...args] = process.argv.slice(2);
   if (command === '--help' || command === '-h') console.log(usage);
@@ -49,6 +56,19 @@ try {
     });
     if (file === 'list' || file === 'pull') await sfxSteps[file](values);
     else await sfxSteps[file](positionals.join(' '), values);
+  } else if (command === 'storyboard' && Object.hasOwn(storyboardSteps,file)) {
+    const { values, positionals } = parseArgs({
+      args,
+      allowPositionals: true,
+      options: { in:{type:'string'}, page:{type:'string'}, section:{type:'string'}, out:{type:'string'}, format:{type:'string'}, scale:{type:'string'}, query:{type:'string'}, json:{type:'boolean'} }
+    });
+    await storyboardSteps[file](positionals[0], values);
+  } else if (command === 'record') {
+    const { values } = parseArgs({
+      args: [file, ...args].filter(Boolean),
+      options: { out:{type:'string'}, seconds:{type:'string'}, window:{type:'string'}, display:{type:'string'}, fps:{type:'string'}, windows:{type:'boolean'}, json:{type:'boolean'} }
+    });
+    await recordMac(values);
   }
   else {
     if (command === 'narrate' && file === '--voices') { await narrate(null, { voices: true }); process.exit(0); }

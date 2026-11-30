@@ -1,10 +1,11 @@
 import { at } from './timeline.js';
 import { mountHtml } from './html-scene.js';
+import { groupCaptionLines } from './speech-cues.js';
 
 const project = name => '/project/' + name.split('/').map(encodeURIComponent).join('/');
 const stage = document.querySelector('#stage');
 
-function mountSpeech(speech) {
+function mountSpeech(speech, rate) {
   if (!speech) return () => {};
   const images = speech.cutaways.map(({src,from,to}) => {
     const img = document.createElement('img');
@@ -14,9 +15,14 @@ function mountSpeech(speech) {
   const caption = document.createElement('div');
   caption.className = 'nf-caption'; caption.hidden = true;
   if (speech.captions) stage.append(caption);
+  const lines = speech.captions && speech.captions !== 'word'
+    ? groupCaptionLines(speech.words, rate[0] / rate[1])
+    : null;
   return async frame => {
     if (speech.captions) {
-      caption.textContent = speech.words.filter(w => w.start <= frame && frame < w.end).map(w => w.text).join(' ');
+      caption.textContent = lines
+        ? (lines.find(l => l.start <= frame && frame < l.end)?.text ?? '')
+        : speech.words.filter(w => w.start <= frame && frame < w.end).map(w => w.text).join(' ');
       caption.hidden = !caption.textContent;
     }
     for (const {img,from,to} of images) {
@@ -41,7 +47,7 @@ async function setup() {
     stage.append(host); host.hidden = true;
     entries.set(scene.id, { host, scene, draw:null });
   }
-  const drawSpeech = mountSpeech(plan.speech);
+  const drawSpeech = mountSpeech(plan.speech, plan.rate);
   return async frame => {
     const visible = new Map(at(plan, frame).map(state => [state.id, state]));
     for (const [id, entry] of entries) {

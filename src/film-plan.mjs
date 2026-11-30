@@ -13,7 +13,8 @@ export async function loadFilmPlan(input, {wordsOnly = false} = {}) {
   const cuesFile = !wordsOnly && await inside(root,'edit/speech-cues.json').catch(e => { if (e.code !== 'ENOENT') throw e; });
   if (!cuesFile && !wordsOnly) return plan;
   const cues = wordsOnly ? {} : JSON.parse(await readFile(cuesFile,'utf8'));
-  if (!cues || typeof cues !== 'object' || Array.isArray(cues) || (cues.captions !== undefined && typeof cues.captions !== 'boolean') || !Array.isArray(cues.cutaways ?? [])) throw new Error('Invalid edit/speech-cues.json: use captions (boolean) and cutaways (array)');
+  const validCaptions = cues.captions === undefined || typeof cues.captions === 'boolean' || cues.captions === 'line' || cues.captions === 'word';
+  if (!cues || typeof cues !== 'object' || Array.isArray(cues) || !validCaptions || !Array.isArray(cues.cutaways ?? [])) throw new Error('Invalid edit/speech-cues.json: use captions (boolean, "line", or "word") and cutaways (array)');
   const alignment = JSON.parse(await readFile(await inside(root,'edit/speech.json'),'utf8'));
   if (!Array.isArray(alignment?.tracks)) throw new Error('Invalid edit/speech.json: expected aligned tracks');
   const sources = new Set(plan.audio.filter(c => c.gain > 0).map(c => c.src));

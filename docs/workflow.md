@@ -64,7 +64,7 @@ Add the sound explicitly to the `audio` array in `edit/shot-plan.json`, e.g. `{"
 
 After placing the voice, run `nf inspect film.mjs --words`. It prints the retained words in playback order: `word` is the zero-based output index, `sourceWord` is the original index within `src`, and `start`/`end` are output frames. It works before you author cues and even if an existing cue needs repair. Only explicitly mixed, non-muted aligned audio contributes words. Words whose midpoint lies outside a retained clip are dropped; retained intervals are clipped to that placement. Reusing a clip creates another placement of its words.
 
-To show one caption per active word, add `edit/speech-cues.json` with `{"captions":true}`. To also show an image during a phrase:
+To show sentence/phrase captions grouped by punctuation, pauses, and line length, add `edit/speech-cues.json` with `{"captions":true}` (or `"captions":"word"` for single-word captions). To also show an image during a phrase:
 
 ```json
 {
