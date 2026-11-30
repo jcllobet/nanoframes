@@ -7,8 +7,8 @@ export default {
   ],
   audio:[
     {src:'assets/beat.wav',scene:'scope',trim:30,duration:150,gain:0.72},
-    {src:'assets/sfx/whoosh.wav',scene:'opening',at:81,gain:0.12},
-    {src:'assets/sfx/pop.wav',scene:'scope',at:29,gain:0.23},
-    {src:'assets/sfx/chime.wav',scene:'end',at:14,gain:0.12}
+    {src:'assets/sfx/whoosh.flac',scene:'opening',at:81,gain:0.12},
+    {src:'assets/sfx/pop.flac',scene:'scope',at:29,gain:0.23},
+    {src:'assets/sfx/chime.flac',scene:'end',at:14,gain:0.12}
   ]
 };

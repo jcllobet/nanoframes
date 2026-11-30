@@ -21,11 +21,10 @@ nanoframes narrate --voices
 nanoframes speech MEDIA --dir PROJECT (--words ALIGNED.json | --model LOCAL_WHISPER_MODEL [--language en])
 nanoframes sfx list [--source all|elevenlabs|cc0|kenney|freesound|openverse|opengameart|wikimedia] [--query TEXT] [--json]
 nanoframes sfx search QUERY [--source all|openverse|freesound|kenney|opengameart|wikimedia] [--limit N] [--json]
-nanoframes sfx get SLUG_OR_URL_OR_QUERY --out FILE.wav [--source SOURCE] [--entry ZIP_ENTRY] [--json]
-nanoframes sfx pull [--force]
+nanoframes sfx get SLUG_OR_URL_OR_QUERY --out FILE.(flac|wav) [--source SOURCE] [--json]
 nanoframes storyboard push APP_DIR [--out FILE.figcraft] [--in FILE.figcraft] [--page NAME] [--section NAME] [--json]
 nanoframes storyboard pull STORYBOARD.json|FILE.figcraft --out DIR [--format svg|png] [--page NAME] [--scale 2] [--json]
-nanoframes storyboard kit ios|macos [--query TEXT] [--page NAME] [--json]
+nanoframes storyboard kit ios|macos [--file FILE.figcraft] [--query TEXT] [--page NAME] [--json]
 nanoframes record --windows [--json]
 nanoframes record --out CLIP.mp4 --seconds N [--window ID | --display N] [--fps 60] [--json]
 nanoframes check FILM [--json]
@@ -52,15 +51,15 @@ try {
     const { values, positionals } = parseArgs({
       args,
       allowPositionals: true,
-      options: { source:{type:'string'}, query:{type:'string'}, limit:{type:'string'}, out:{type:'string'}, entry:{type:'string'}, json:{type:'boolean'}, force:{type:'boolean'} }
+      options: { source:{type:'string'}, query:{type:'string'}, limit:{type:'string'}, out:{type:'string'}, json:{type:'boolean'} }
     });
-    if (file === 'list' || file === 'pull') await sfxSteps[file](values);
+    if (file === 'list') await sfxSteps.list(values);
     else await sfxSteps[file](positionals.join(' '), values);
   } else if (command === 'storyboard' && Object.hasOwn(storyboardSteps,file)) {
     const { values, positionals } = parseArgs({
       args,
       allowPositionals: true,
-      options: { in:{type:'string'}, page:{type:'string'}, section:{type:'string'}, out:{type:'string'}, format:{type:'string'}, scale:{type:'string'}, query:{type:'string'}, json:{type:'boolean'} }
+      options: { in:{type:'string'}, file:{type:'string'}, page:{type:'string'}, section:{type:'string'}, out:{type:'string'}, format:{type:'string'}, scale:{type:'string'}, query:{type:'string'}, json:{type:'boolean'} }
     });
     await storyboardSteps[file](positionals[0], values);
   } else if (command === 'record') {

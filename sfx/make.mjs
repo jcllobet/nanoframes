@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { MANIFEST_PATH, SFX_DIR, masterWav } from '../workflow/sfx.mjs';
+import { MANIFEST_PATH, SFX_DIR, masterAudio } from '../workflow/sfx.mjs';
 
 const MODEL = 'eleven_text_to_sound_v3';
 const DRY = 'Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech.';
@@ -82,7 +82,7 @@ if (process.env.ELEVENLABS_API_KEY && !process.env.ELEVENLABS_API_KEY.startsWith
 const manifest = JSON.parse(await readFile(MANIFEST_PATH, 'utf8'));
 for (const [slug, category, use, seconds, influence, oneShot, prompt] of SPECS) {
   if (only.size && !only.has(slug)) continue;
-  const target = join(SFX_DIR, `${slug}.wav`);
+  const target = join(SFX_DIR, `${slug}.flac`);
   if (existsSync(target) && !force) {
     console.log(`${slug.padEnd(22)} exists`);
     continue;
@@ -94,10 +94,9 @@ for (const [slug, category, use, seconds, influence, oneShot, prompt] of SPECS) 
     signal: AbortSignal.timeout(90000),
   });
   if (!res.ok) throw new Error(`${slug}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
-  const mastered = masterWav(Buffer.from(await res.arrayBuffer()), { oneShot });
-  await writeFile(target, mastered.wav);
+  const mastered = await masterAudio(Buffer.from(await res.arrayBuffer()), '.wav', target, { oneShot });
   manifest.effects[slug] = {
-    file: `${slug}.wav`,
+    file: `${slug}.flac`,
     source: 'elevenlabs',
     category,
     license: 'ElevenLabs v3',

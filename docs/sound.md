@@ -1,11 +1,11 @@
 # Sound effects
 
-Nanoframes includes **111 mastered 48 kHz stereo WAV sound effects** indexed in a single hashmap, [`sfx/manifest.json`](../sfx/manifest.json):
+Nanoframes includes **111 mastered 48 kHz stereo lossless FLAC sound effects** indexed in a single hashmap, [`sfx/manifest.json`](../sfx/manifest.json):
 
-1. **Studio library (`sfx/*.wav`, 59 WAVs)**: Generated with ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`) via [`sfx/make.mjs`](../sfx/make.mjs), covering Mac, iPhone, messaging, UI, transitions, and cinematic accents. ElevenLabs' commercial terms for generated audio apply.
-2. **Public Domain CC0 library (`sfx/cc0/*.wav`, 52 WAVs)**: Verified **CC0 1.0** recordings and UI packs from **Kenney**, **Freesound (via Openverse)**, **OpenGameArt**, and **Wikimedia Commons**. Every CC0 entry in `sfx/manifest.json` also carries its direct destination `url` (and `archiveEntry` for ZIP packs) for one-command download.
+1. **Studio library (`sfx/*.flac`, 59 files)**: Generated with ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`) via [`sfx/make.mjs`](../sfx/make.mjs), covering Mac, iPhone, messaging, UI, transitions, and cinematic accents. ElevenLabs' commercial terms for generated audio apply.
+2. **Public Domain CC0 library (`sfx/cc0/*.flac`, 52 files)**: Verified **CC0 1.0** recordings and UI packs from **Kenney**, **Freesound (via Openverse)**, **OpenGameArt**, and **Wikimedia Commons**. Every CC0 entry in `sfx/manifest.json` also carries its direct destination `url` for reference.
 
-All 111 files are mastered through one shared helper (`masterWav` in `workflow/sfx.mjs`): DC removal, silence trim, −1 dBFS peak normalization, measured `seconds`, `hit`, and narration-relative `gain`.
+All 111 files are mastered through FFmpeg (`masterAudio` in `workflow/sfx.mjs`): 20 Hz DC high-pass, silence trim, −1 dBFS peak normalization, lossless FLAC compression, and measured `seconds`, `hit`, and narration-relative `gain`.
 
 ## Studio library (`sfx/*.wav`)
 
@@ -79,9 +79,6 @@ audio: [
 ## Regenerate or refresh
 
 ```sh
-# Pull any missing CC0 WAVs defined in sfx/manifest.json (pass --force to re-download)
-npm run sfx:cc0
-
 # Regenerate specific ElevenLabs v3 studio effects
 ELEVENLABS_API_KEY=... node sfx/make.mjs --force imessage-sent mac-click
 ```

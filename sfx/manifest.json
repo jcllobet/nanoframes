@@ -4,7 +4,7 @@
   "usage": "Place an effect with {src, scene, at, gain}, where at = event frame - round(hit * fps). Suggested gains sit ~8 dB under -20 dBFS narration. CC0 entries include direct URLs for one-command fetch via `nanoframes sfx get <slug>`.",
   "effects": {
     "imessage-sent": {
-      "file": "imessage-sent.wav",
+      "file": "imessage-sent.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -15,7 +15,7 @@
       "prompt": "Modern smartphone sent message sound, quick upward airy swoosh ending in a soft bright bubble pop, sleek iOS style. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "imessage-received": {
-      "file": "imessage-received.wav",
+      "file": "imessage-received.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -26,7 +26,7 @@
       "prompt": "Modern smartphone incoming text message sound, single warm rounded glassy bubble bloop pop, friendly and subtle iOS style. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "iphone-notification": {
-      "file": "iphone-notification.wav",
+      "file": "iphone-notification.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -37,7 +37,7 @@
       "prompt": "Crisp modern smartphone notification alert, three short ascending bright glass marimba notes, clean and iconic iOS style. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "iphone-tap": {
-      "file": "iphone-tap.wav",
+      "file": "iphone-tap.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -48,7 +48,7 @@
       "prompt": "Single gentle fingertip tap on smooth smartphone glass screen, soft tactile muted touch sound. Isolated close-mic studio foley sound effect, crisp and realistic, zero room noise, no music, no speech."
     },
     "iphone-key-tap": {
-      "file": "iphone-key-tap.wav",
+      "file": "iphone-key-tap.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -59,7 +59,7 @@
       "prompt": "Single crisp soft smartphone touchscreen keyboard tap click, tiny muted wooden-plastic micro-click like typing on an iPhone. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "iphone-typing": {
-      "file": "iphone-typing.wav",
+      "file": "iphone-typing.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -70,7 +70,7 @@
       "prompt": "Short rapid burst of smartphone touchscreen keyboard taps, crisp soft iOS typing clicks at natural texting rhythm for about one and a half seconds. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "iphone-lock": {
-      "file": "iphone-lock.wav",
+      "file": "iphone-lock.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -81,7 +81,7 @@
       "prompt": "Single crisp smartphone screen lock sound, tight precise miniature mechanical latch click snap like locking an iPhone. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "iphone-unlock": {
-      "file": "iphone-unlock.wav",
+      "file": "iphone-unlock.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -92,7 +92,7 @@
       "prompt": "Subtle smartphone unlock sound, soft crisp micro-click with a tiny bright upward glass release. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "faceid-success": {
-      "file": "faceid-success.wav",
+      "file": "faceid-success.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -103,7 +103,7 @@
       "prompt": "Modern biometric face unlock confirmation chime, silky fast rising two-note crystalline glass tone, subtle and reassuring. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "pay-success": {
-      "file": "pay-success.wav",
+      "file": "pay-success.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -114,7 +114,7 @@
       "prompt": "Iconic contactless mobile payment success chime, two pure bright ascending crystalline glass bell dings, crisp Apple Pay style confirmation. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "pull-refresh": {
-      "file": "pull-refresh.wav",
+      "file": "pull-refresh.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -125,7 +125,7 @@
       "prompt": "Mobile app pull-to-refresh snap sound, subtle elastic stretch releasing into a light crisp water-drop pop. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "picker-tick": {
-      "file": "picker-tick.wav",
+      "file": "picker-tick.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -136,7 +136,7 @@
       "prompt": "One single crisp tiny watch-crown notch snap, ultra-short 15 millisecond dry precision micro-click, solitary transient. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "switch-on": {
-      "file": "switch-on.wav",
+      "file": "switch-on.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -147,7 +147,7 @@
       "prompt": "Clean modern UI toggle switch turning ON, crisp soft mechanical click with a tiny upward pitch pop. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "switch-off": {
-      "file": "switch-off.wav",
+      "file": "switch-off.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",
@@ -158,7 +158,7 @@
       "prompt": "Clean modern UI toggle switch turning OFF, crisp soft mechanical click with a tiny downward muted drop. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "mac-click": {
-      "file": "mac-click.wav",
+      "file": "mac-click.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -169,7 +169,7 @@
       "prompt": "ONLY ONE single crisp Apple MacBook trackpad click right at the start followed immediately by silence, tight dry tactile click. Isolated close-mic studio foley sound effect, crisp and realistic, zero room noise, no music, no speech."
     },
     "mac-double-click": {
-      "file": "mac-double-click.wav",
+      "file": "mac-double-click.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -180,7 +180,7 @@
       "prompt": "EXACTLY two crisp desktop mouse button clicks in quick succession (click-click) then total silence, clean close-mic studio recording. Isolated close-mic studio foley sound effect, crisp and realistic, zero room noise, no music, no speech."
     },
     "mac-hover": {
-      "file": "mac-hover.wav",
+      "file": "mac-hover.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -191,7 +191,7 @@
       "prompt": "One single ultra-short soft muted fingertip tap on matte plastic, tiny 25 millisecond minimal tactile pip, solitary transient. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "window-open": {
-      "file": "window-open.wav",
+      "file": "window-open.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -202,7 +202,7 @@
       "prompt": "Modern desktop app window opening sound, smooth quick airy upward whoosh-pop with a subtle warm glassy bloom. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "window-hide": {
-      "file": "window-hide.wav",
+      "file": "window-hide.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -213,7 +213,7 @@
       "prompt": "Modern desktop window minimizing and hiding into the dock, soft quick downward airy swoop-suck, sleek and understated macOS style. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "window-close": {
-      "file": "window-close.wav",
+      "file": "window-close.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -224,7 +224,7 @@
       "prompt": "Clean desktop window or modal dismissing sound, single short muted soft downward snap-thump, subtle UI close. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "app-switch": {
-      "file": "app-switch.wav",
+      "file": "app-switch.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -235,7 +235,7 @@
       "prompt": "Fast crisp lateral air flick for switching desktop apps or workspace tabs, sleek short soft swoosh. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "drag-pickup": {
-      "file": "drag-pickup.wav",
+      "file": "drag-pickup.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -246,7 +246,7 @@
       "prompt": "ONLY ONE short crisp soft upward UI bubble lift pop right at the start lasting 80 milliseconds then silence, picking up a draggable card. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "drag-drop": {
-      "file": "drag-drop.wav",
+      "file": "drag-drop.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -257,7 +257,7 @@
       "prompt": "Single clean tactile UI drop sound, soft damped magnetic snap thud as a file or card lands cleanly in a folder. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "trash-empty": {
-      "file": "trash-empty.wav",
+      "file": "trash-empty.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -268,7 +268,7 @@
       "prompt": "Classic desktop empty trash sound, brief crisp dry paper crumpling and quick rustle sweep. Isolated close-mic studio foley sound effect, crisp and realistic, zero room noise, no music, no speech."
     },
     "mac-alert": {
-      "file": "mac-alert.wav",
+      "file": "mac-alert.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -279,7 +279,7 @@
       "prompt": "Clean macOS-style desktop glass alert sound, single warm pure resonant crystal harmonic chime, calm and unmistakable. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "airdrop-chime": {
-      "file": "airdrop-chime.wav",
+      "file": "airdrop-chime.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -290,7 +290,7 @@
       "prompt": "Sleek modern wireless file transfer arrival chime, airy shimmering fast ascending glass chord triad, polished Apple style. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "slack-knock": {
-      "file": "slack-knock.wav",
+      "file": "slack-knock.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -301,7 +301,7 @@
       "prompt": "Modern workspace chat notification sound, crisp light three-tap wooden marimba brush-knock, friendly and punchy. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "volume-pop": {
-      "file": "volume-pop.wav",
+      "file": "volume-pop.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -312,7 +312,7 @@
       "prompt": "Classic macOS volume step feedback pop, single short warm rounded hollow woody bubble bloop. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "key-press": {
-      "file": "key-press.wav",
+      "file": "key-press.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -323,7 +323,7 @@
       "prompt": "Single crisp laptop scissor-switch keyboard key press and release, tight clean close-mic keystroke. Isolated close-mic studio foley sound effect, crisp and realistic, zero room noise, no music, no speech."
     },
     "typing": {
-      "file": "typing.wav",
+      "file": "typing.flac",
       "source": "elevenlabs",
       "category": "Mac",
       "license": "ElevenLabs v3",
@@ -334,7 +334,7 @@
       "prompt": "Natural short burst of crisp modern laptop keyboard typing at steady speed for about one and a half seconds. Isolated close-mic studio foley sound effect, crisp and realistic, zero room noise, no music, no speech."
     },
     "click": {
-      "file": "click.wav",
+      "file": "click.flac",
       "source": "elevenlabs",
       "category": "Interface",
       "license": "ElevenLabs v3",
@@ -345,7 +345,7 @@
       "prompt": "ONLY ONE single crisp sharp modern software UI button click right at the start lasting 35 milliseconds then complete silence. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "click-soft": {
-      "file": "click-soft.wav",
+      "file": "click-soft.flac",
       "source": "elevenlabs",
       "category": "Interface",
       "license": "ElevenLabs v3",
@@ -356,7 +356,7 @@
       "prompt": "Single soft muted gentle UI selection click, low-key warm tactile tap. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "tap": {
-      "file": "tap.wav",
+      "file": "tap.flac",
       "source": "elevenlabs",
       "category": "Interface",
       "license": "ElevenLabs v3",
@@ -367,7 +367,7 @@
       "prompt": "Single clean light finger tap on glass touchscreen, crisp subtle resonance. Isolated close-mic studio foley sound effect, crisp and realistic, zero room noise, no music, no speech."
     },
     "toggle": {
-      "file": "toggle.wav",
+      "file": "toggle.flac",
       "source": "elevenlabs",
       "category": "Interface",
       "license": "ElevenLabs v3",
@@ -378,7 +378,7 @@
       "prompt": "Single tactile UI toggle switch flipping on, clean click paired with a subtle short rising harmonic pip. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "pop": {
-      "file": "pop.wav",
+      "file": "pop.flac",
       "source": "elevenlabs",
       "category": "Interface",
       "license": "ElevenLabs v3",
@@ -389,7 +389,7 @@
       "prompt": "Single crisp modern glossy bubble pop for a UI badge or callout appearing on screen, clean and punchy. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "pop-soft": {
-      "file": "pop-soft.wav",
+      "file": "pop-soft.flac",
       "source": "elevenlabs",
       "category": "Interface",
       "license": "ElevenLabs v3",
@@ -400,7 +400,7 @@
       "prompt": "ONLY ONE gentle soft rounded hollow UI bubble pop lasting 90 milliseconds then complete silence, subtle muted pop for a small badge appearing. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "tick": {
-      "file": "tick.wav",
+      "file": "tick.flac",
       "source": "elevenlabs",
       "category": "Data",
       "license": "ElevenLabs v3",
@@ -411,7 +411,7 @@
       "prompt": "One single crisp bright miniature wooden pen-click snap, solitary ultra-short 15 millisecond high percussive tick, no echo. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "shutter": {
-      "file": "shutter.wav",
+      "file": "shutter.flac",
       "source": "elevenlabs",
       "category": "Interface",
       "license": "ElevenLabs v3",
@@ -422,7 +422,7 @@
       "prompt": "Crisp realistic modern camera shutter click and snap for taking a screenshot or photo. Isolated close-mic studio foley sound effect, crisp and realistic, zero room noise, no music, no speech."
     },
     "chime": {
-      "file": "chime.wav",
+      "file": "chime.flac",
       "source": "elevenlabs",
       "category": "Feedback",
       "license": "ElevenLabs v3",
@@ -433,7 +433,7 @@
       "prompt": "Warm modern two-note ascending melodic glass bell chime for task completion and success, clean bright sustain. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "ping": {
-      "file": "ping.wav",
+      "file": "ping.flac",
       "source": "elevenlabs",
       "category": "Feedback",
       "license": "ElevenLabs v3",
@@ -444,7 +444,7 @@
       "prompt": "Single clear pure crystalline harmonic bell ping to highlight an important metric or data point. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "notification": {
-      "file": "notification.wav",
+      "file": "notification.flac",
       "source": "elevenlabs",
       "category": "Feedback",
       "license": "ElevenLabs v3",
@@ -455,7 +455,7 @@
       "prompt": "Clean modern app notification chime, three crisp ascending warm marimba and glass notes, polished and friendly. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "error": {
-      "file": "error.wav",
+      "file": "error.flac",
       "source": "elevenlabs",
       "category": "Feedback",
       "license": "ElevenLabs v3",
@@ -466,7 +466,7 @@
       "prompt": "Modern subtle software UI error sound, two short low descending muted wooden-synth rejection bonks, unmistakable but not harsh. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "whoosh": {
-      "file": "whoosh.wav",
+      "file": "whoosh.flac",
       "source": "elevenlabs",
       "category": "Transition",
       "license": "ElevenLabs v3",
@@ -477,7 +477,7 @@
       "prompt": "Smooth modern motion graphics medium air whoosh transition, silky breathy stereo sweep building cleanly to a centered peak and fading smoothly. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "whoosh-short": {
-      "file": "whoosh-short.wav",
+      "file": "whoosh-short.flac",
       "source": "elevenlabs",
       "category": "Transition",
       "license": "ElevenLabs v3",
@@ -488,7 +488,7 @@
       "prompt": "Quick tight snappy short air whoosh for a UI card or graphic darting into frame, clean and modern. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "whoosh-deep": {
-      "file": "whoosh-deep.wav",
+      "file": "whoosh-deep.flac",
       "source": "elevenlabs",
       "category": "Transition",
       "license": "ElevenLabs v3",
@@ -499,7 +499,7 @@
       "prompt": "Heavy cinematic deep whoosh transition with rich low sub air body sweeping smoothly across stereo field into a dramatic peak. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "whip": {
-      "file": "whip.wav",
+      "file": "whip.flac",
       "source": "elevenlabs",
       "category": "Transition",
       "license": "ElevenLabs v3",
@@ -510,7 +510,7 @@
       "prompt": "Fast punchy whip pan camera transition swoosh, tight crisp high-energy air snap for quick video edits. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "swipe": {
-      "file": "swipe.wav",
+      "file": "swipe.flac",
       "source": "elevenlabs",
       "category": "Transition",
       "license": "ElevenLabs v3",
@@ -521,7 +521,7 @@
       "prompt": "Fast bright airy swipe flick sound for swiping a smartphone screen or flipping a UI card, sleek and light. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     },
     "slide": {
-      "file": "slide.wav",
+      "file": "slide.flac",
       "source": "elevenlabs",
       "category": "Motion",
       "license": "ElevenLabs v3",
@@ -532,7 +532,7 @@
       "prompt": "Soft smooth matte paper card sliding gently across a clean wooden desk surface, subtle crisp friction. Isolated close-mic studio foley sound effect, crisp and realistic, zero room noise, no music, no speech."
     },
     "page-flip": {
-      "file": "page-flip.wav",
+      "file": "page-flip.flac",
       "source": "elevenlabs",
       "category": "Motion",
       "license": "ElevenLabs v3",
@@ -543,7 +543,7 @@
       "prompt": "Single crisp realistic paper page flip turn, clean close-mic studio paper foley. Isolated close-mic studio foley sound effect, crisp and realistic, zero room noise, no music, no speech."
     },
     "thud": {
-      "file": "thud.wav",
+      "file": "thud.flac",
       "source": "elevenlabs",
       "category": "Motion",
       "license": "ElevenLabs v3",
@@ -554,7 +554,7 @@
       "prompt": "Single soft damped low tactile thud as a sleek UI card or heavy paper panel settles firmly into place. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "reverse-cymbal": {
-      "file": "reverse-cymbal.wav",
+      "file": "reverse-cymbal.flac",
       "source": "elevenlabs",
       "category": "Transition",
       "license": "ElevenLabs v3",
@@ -565,7 +565,7 @@
       "prompt": "Clean reversed metallic cymbal shimmer swell rising smoothly in volume and brightness to a crisp abrupt cut point at the end. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "sparkle": {
-      "file": "sparkle.wav",
+      "file": "sparkle.flac",
       "source": "elevenlabs",
       "category": "Accent",
       "license": "ElevenLabs v3",
@@ -576,7 +576,7 @@
       "prompt": "Delicate crystalline sparkle shimmer cascade of tiny high glass bells and soft airy chimes for a magical product reveal. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "reveal": {
-      "file": "reveal.wav",
+      "file": "reveal.flac",
       "source": "elevenlabs",
       "category": "Accent",
       "license": "ElevenLabs v3",
@@ -587,7 +587,7 @@
       "prompt": "Modern tech product reveal sound, ethereal shimmering airy swell rising smoothly into a clean warm harmonic glass and soft bass hit. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "impact": {
-      "file": "impact.wav",
+      "file": "impact.flac",
       "source": "elevenlabs",
       "category": "Accent",
       "license": "ElevenLabs v3",
@@ -598,7 +598,7 @@
       "prompt": "Deep punchy modern cinematic bass impact hit, tight clean transient slam followed by a smooth resonant sub-bass decay. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "sub-drop": {
-      "file": "sub-drop.wav",
+      "file": "sub-drop.flac",
       "source": "elevenlabs",
       "category": "Accent",
       "license": "ElevenLabs v3",
@@ -609,7 +609,7 @@
       "prompt": "Clean deep cinematic sub-bass drop, smooth powerful low-frequency pitch dive descending cleanly for a dramatic headline landing. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "riser": {
-      "file": "riser.wav",
+      "file": "riser.flac",
       "source": "elevenlabs",
       "category": "Build",
       "license": "ElevenLabs v3",
@@ -620,7 +620,7 @@
       "prompt": "Modern clean motion graphics tension riser lasting two and a half seconds, filtered air and subtle synth shimmer rising steadily in pitch and intensity to a tight climax at the end. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "riser-long": {
-      "file": "riser-long.wav",
+      "file": "riser-long.flac",
       "source": "elevenlabs",
       "category": "Build",
       "license": "ElevenLabs v3",
@@ -631,7 +631,7 @@
       "prompt": "Six-second cinematic tension riser build, smooth airy sweep and subtle harmonic shimmer escalating steadily to a crisp dramatic peak right at the end. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "glitch": {
-      "file": "glitch.wav",
+      "file": "glitch.flac",
       "source": "elevenlabs",
       "category": "Accent",
       "license": "ElevenLabs v3",
@@ -642,7 +642,7 @@
       "prompt": "Short crisp modern digital data glitch stutter, tight electronic micro-static and buffer-skip accent lasting under a second. Clean modern studio sound design effect, polished and punchy, zero background noise, no music, no speech."
     },
     "kenney-click": {
-      "file": "cc0/kenney-click.wav",
+      "file": "cc0/kenney-click.flac",
       "source": "kenney",
       "category": "Interface",
       "license": "CC0 1.0",
@@ -655,7 +655,7 @@
       "archiveEntry": "Audio/click_001.ogg"
     },
     "kenney-click-soft": {
-      "file": "cc0/kenney-click-soft.wav",
+      "file": "cc0/kenney-click-soft.flac",
       "source": "kenney",
       "category": "Interface",
       "license": "CC0 1.0",
@@ -668,7 +668,7 @@
       "archiveEntry": "Audio/click_003.ogg"
     },
     "kenney-mouse-click": {
-      "file": "cc0/kenney-mouse-click.wav",
+      "file": "cc0/kenney-mouse-click.flac",
       "source": "kenney",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -681,7 +681,7 @@
       "archiveEntry": "Audio/mouseclick1.ogg"
     },
     "kenney-mouse-release": {
-      "file": "cc0/kenney-mouse-release.wav",
+      "file": "cc0/kenney-mouse-release.flac",
       "source": "kenney",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -694,7 +694,7 @@
       "archiveEntry": "Audio/mouserelease1.ogg"
     },
     "kenney-hover": {
-      "file": "cc0/kenney-hover.wav",
+      "file": "cc0/kenney-hover.flac",
       "source": "kenney",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -707,7 +707,7 @@
       "archiveEntry": "Audio/rollover1.ogg"
     },
     "kenney-select": {
-      "file": "cc0/kenney-select.wav",
+      "file": "cc0/kenney-select.flac",
       "source": "kenney",
       "category": "Interface",
       "license": "CC0 1.0",
@@ -720,7 +720,7 @@
       "archiveEntry": "Audio/select_001.ogg"
     },
     "kenney-switch": {
-      "file": "cc0/kenney-switch.wav",
+      "file": "cc0/kenney-switch.flac",
       "source": "kenney",
       "category": "Interface",
       "license": "CC0 1.0",
@@ -733,7 +733,7 @@
       "archiveEntry": "Audio/switch_001.ogg"
     },
     "kenney-toggle-on": {
-      "file": "cc0/kenney-toggle-on.wav",
+      "file": "cc0/kenney-toggle-on.flac",
       "source": "kenney",
       "category": "iPhone",
       "license": "CC0 1.0",
@@ -746,7 +746,7 @@
       "archiveEntry": "Audio/toggle_001.ogg"
     },
     "kenney-toggle-off": {
-      "file": "cc0/kenney-toggle-off.wav",
+      "file": "cc0/kenney-toggle-off.flac",
       "source": "kenney",
       "category": "iPhone",
       "license": "CC0 1.0",
@@ -759,7 +759,7 @@
       "archiveEntry": "Audio/toggle_002.ogg"
     },
     "kenney-window-open": {
-      "file": "cc0/kenney-window-open.wav",
+      "file": "cc0/kenney-window-open.flac",
       "source": "kenney",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -772,7 +772,7 @@
       "archiveEntry": "Audio/maximize_001.ogg"
     },
     "kenney-window-hide": {
-      "file": "cc0/kenney-window-hide.wav",
+      "file": "cc0/kenney-window-hide.flac",
       "source": "kenney",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -785,7 +785,7 @@
       "archiveEntry": "Audio/minimize_001.ogg"
     },
     "kenney-open": {
-      "file": "cc0/kenney-open.wav",
+      "file": "cc0/kenney-open.flac",
       "source": "kenney",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -798,7 +798,7 @@
       "archiveEntry": "Audio/open_001.ogg"
     },
     "kenney-close": {
-      "file": "cc0/kenney-close.wav",
+      "file": "cc0/kenney-close.flac",
       "source": "kenney",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -811,7 +811,7 @@
       "archiveEntry": "Audio/close_001.ogg"
     },
     "kenney-back": {
-      "file": "cc0/kenney-back.wav",
+      "file": "cc0/kenney-back.flac",
       "source": "kenney",
       "category": "iPhone",
       "license": "CC0 1.0",
@@ -824,7 +824,7 @@
       "archiveEntry": "Audio/back_001.ogg"
     },
     "kenney-drop": {
-      "file": "cc0/kenney-drop.wav",
+      "file": "cc0/kenney-drop.flac",
       "source": "kenney",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -837,7 +837,7 @@
       "archiveEntry": "Audio/drop_002.ogg"
     },
     "kenney-confirmation": {
-      "file": "cc0/kenney-confirmation.wav",
+      "file": "cc0/kenney-confirmation.flac",
       "source": "kenney",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -850,7 +850,7 @@
       "archiveEntry": "Audio/confirmation_001.ogg"
     },
     "kenney-glass": {
-      "file": "cc0/kenney-glass.wav",
+      "file": "cc0/kenney-glass.flac",
       "source": "kenney",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -863,7 +863,7 @@
       "archiveEntry": "Audio/glass_001.ogg"
     },
     "kenney-scroll": {
-      "file": "cc0/kenney-scroll.wav",
+      "file": "cc0/kenney-scroll.flac",
       "source": "kenney",
       "category": "iPhone",
       "license": "CC0 1.0",
@@ -876,7 +876,7 @@
       "archiveEntry": "Audio/scroll_001.ogg"
     },
     "kenney-tick": {
-      "file": "cc0/kenney-tick.wav",
+      "file": "cc0/kenney-tick.flac",
       "source": "kenney",
       "category": "Data",
       "license": "CC0 1.0",
@@ -889,7 +889,7 @@
       "archiveEntry": "Audio/tick_001.ogg"
     },
     "kenney-error": {
-      "file": "cc0/kenney-error.wav",
+      "file": "cc0/kenney-error.flac",
       "source": "kenney",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -902,7 +902,7 @@
       "archiveEntry": "Audio/error_001.ogg"
     },
     "kenney-glitch": {
-      "file": "cc0/kenney-glitch.wav",
+      "file": "cc0/kenney-glitch.flac",
       "source": "kenney",
       "category": "Accent",
       "license": "CC0 1.0",
@@ -915,7 +915,7 @@
       "archiveEntry": "Audio/glitch_001.ogg"
     },
     "freesound-whoosh": {
-      "file": "cc0/freesound-whoosh.wav",
+      "file": "cc0/freesound-whoosh.flac",
       "source": "freesound",
       "category": "Transition",
       "license": "CC0 1.0",
@@ -927,7 +927,7 @@
       "page": "https://freesound.org/people/qubodup/sounds/60026"
     },
     "freesound-whoosh-deep": {
-      "file": "cc0/freesound-whoosh-deep.wav",
+      "file": "cc0/freesound-whoosh-deep.flac",
       "source": "freesound",
       "category": "Transition",
       "license": "CC0 1.0",
@@ -939,7 +939,7 @@
       "page": "https://freesound.org/people/Kinoton/sounds/351256"
     },
     "freesound-swipe": {
-      "file": "cc0/freesound-swipe.wav",
+      "file": "cc0/freesound-swipe.flac",
       "source": "freesound",
       "category": "Transition",
       "license": "CC0 1.0",
@@ -951,7 +951,7 @@
       "page": "https://freesound.org/people/qubodup/sounds/60007"
     },
     "freesound-pop": {
-      "file": "cc0/freesound-pop.wav",
+      "file": "cc0/freesound-pop.flac",
       "source": "freesound",
       "category": "Interface",
       "license": "CC0 1.0",
@@ -963,7 +963,7 @@
       "page": "https://freesound.org/people/greenvwbeetle/sounds/244654"
     },
     "freesound-ui-click": {
-      "file": "cc0/freesound-ui-click.wav",
+      "file": "cc0/freesound-ui-click.flac",
       "source": "freesound",
       "category": "Interface",
       "license": "CC0 1.0",
@@ -975,7 +975,7 @@
       "page": "https://freesound.org/people/benzix2/sounds/467951"
     },
     "freesound-notification": {
-      "file": "cc0/freesound-notification.wav",
+      "file": "cc0/freesound-notification.flac",
       "source": "freesound",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -987,7 +987,7 @@
       "page": "https://freesound.org/people/Jofae/sounds/380482"
     },
     "freesound-loading-chime": {
-      "file": "cc0/freesound-loading-chime.wav",
+      "file": "cc0/freesound-loading-chime.flac",
       "source": "freesound",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -999,7 +999,7 @@
       "page": "https://freesound.org/people/Raclure/sounds/405546"
     },
     "freesound-ding": {
-      "file": "cc0/freesound-ding.wav",
+      "file": "cc0/freesound-ding.flac",
       "source": "freesound",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -1011,7 +1011,7 @@
       "page": "https://freesound.org/people/greenvwbeetle/sounds/241288"
     },
     "freesound-elevator-ding": {
-      "file": "cc0/freesound-elevator-ding.wav",
+      "file": "cc0/freesound-elevator-ding.flac",
       "source": "freesound",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -1023,7 +1023,7 @@
       "page": "https://freesound.org/people/collierhs_colinlib/sounds/588718"
     },
     "freesound-glass-ping": {
-      "file": "cc0/freesound-glass-ping.wav",
+      "file": "cc0/freesound-glass-ping.flac",
       "source": "freesound",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -1035,7 +1035,7 @@
       "page": "https://freesound.org/people/skylarjulian/sounds/521332"
     },
     "freesound-shutter": {
-      "file": "cc0/freesound-shutter.wav",
+      "file": "cc0/freesound-shutter.flac",
       "source": "freesound",
       "category": "Interface",
       "license": "CC0 1.0",
@@ -1047,7 +1047,7 @@
       "page": "https://freesound.org/people/Kodack/sounds/271010"
     },
     "freesound-key-press": {
-      "file": "cc0/freesound-key-press.wav",
+      "file": "cc0/freesound-key-press.flac",
       "source": "freesound",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -1059,7 +1059,7 @@
       "page": "https://freesound.org/people/jim-ph/sounds/194798"
     },
     "freesound-paper-crumple": {
-      "file": "cc0/freesound-paper-crumple.wav",
+      "file": "cc0/freesound-paper-crumple.flac",
       "source": "freesound",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -1071,7 +1071,7 @@
       "page": "https://freesound.org/people/razrox/sounds/197179"
     },
     "freesound-page-flip": {
-      "file": "cc0/freesound-page-flip.wav",
+      "file": "cc0/freesound-page-flip.flac",
       "source": "freesound",
       "category": "Motion",
       "license": "CC0 1.0",
@@ -1083,7 +1083,7 @@
       "page": "https://freesound.org/people/davidbain/sounds/136778"
     },
     "freesound-error": {
-      "file": "cc0/freesound-error.wav",
+      "file": "cc0/freesound-error.flac",
       "source": "freesound",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -1095,7 +1095,7 @@
       "page": "https://freesound.org/people/BloodPixelHero/sounds/572936"
     },
     "freesound-impact": {
-      "file": "cc0/freesound-impact.wav",
+      "file": "cc0/freesound-impact.flac",
       "source": "freesound",
       "category": "Accent",
       "license": "CC0 1.0",
@@ -1107,7 +1107,7 @@
       "page": "https://freesound.org/people/chriskalos/sounds/172779"
     },
     "freesound-thud": {
-      "file": "cc0/freesound-thud.wav",
+      "file": "cc0/freesound-thud.flac",
       "source": "freesound",
       "category": "Motion",
       "license": "CC0 1.0",
@@ -1119,7 +1119,7 @@
       "page": "https://freesound.org/people/kyles/sounds/51816"
     },
     "freesound-riser": {
-      "file": "cc0/freesound-riser.wav",
+      "file": "cc0/freesound-riser.flac",
       "source": "freesound",
       "category": "Build",
       "license": "CC0 1.0",
@@ -1131,7 +1131,7 @@
       "page": "https://freesound.org/people/Rizzard/sounds/561207"
     },
     "freesound-riser-hit": {
-      "file": "cc0/freesound-riser-hit.wav",
+      "file": "cc0/freesound-riser-hit.flac",
       "source": "freesound",
       "category": "Build",
       "license": "CC0 1.0",
@@ -1143,7 +1143,7 @@
       "page": "https://freesound.org/people/AudioPapkin/sounds/649826"
     },
     "freesound-glitch": {
-      "file": "cc0/freesound-glitch.wav",
+      "file": "cc0/freesound-glitch.flac",
       "source": "freesound",
       "category": "Accent",
       "license": "CC0 1.0",
@@ -1155,7 +1155,7 @@
       "page": "https://freesound.org/people/_jack/sounds/251678"
     },
     "oga-bell": {
-      "file": "cc0/oga-bell.wav",
+      "file": "cc0/oga-bell.flac",
       "source": "opengameart",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -1168,7 +1168,7 @@
       "archiveEntry": "bell_01.ogg"
     },
     "oga-glass": {
-      "file": "cc0/oga-glass.wav",
+      "file": "cc0/oga-glass.flac",
       "source": "opengameart",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -1181,7 +1181,7 @@
       "archiveEntry": "glass_01.ogg"
     },
     "oga-hit": {
-      "file": "cc0/oga-hit.wav",
+      "file": "cc0/oga-hit.flac",
       "source": "opengameart",
       "category": "Motion",
       "license": "CC0 1.0",
@@ -1194,7 +1194,7 @@
       "archiveEntry": "hit_01.ogg"
     },
     "oga-air-whoosh": {
-      "file": "cc0/oga-air-whoosh.wav",
+      "file": "cc0/oga-air-whoosh.flac",
       "source": "opengameart",
       "category": "Transition",
       "license": "CC0 1.0",
@@ -1207,7 +1207,7 @@
       "archiveEntry": "sfx100v2_air_01.ogg"
     },
     "oga-lock-open": {
-      "file": "cc0/oga-lock-open.wav",
+      "file": "cc0/oga-lock-open.flac",
       "source": "opengameart",
       "category": "Interface",
       "license": "CC0 1.0",
@@ -1220,7 +1220,7 @@
       "archiveEntry": "sfx100v2_lock_open_01.ogg"
     },
     "oga-item-pickup": {
-      "file": "cc0/oga-item-pickup.wav",
+      "file": "cc0/oga-item-pickup.flac",
       "source": "opengameart",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -1233,7 +1233,7 @@
       "archiveEntry": "sfx100v2_items_01.ogg"
     },
     "wikimedia-mouse-click": {
-      "file": "cc0/wikimedia-mouse-click.wav",
+      "file": "cc0/wikimedia-mouse-click.flac",
       "source": "wikimedia",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -1245,7 +1245,7 @@
       "page": "https://commons.wikimedia.org/wiki/File:Computer_Mouse_Click.wav"
     },
     "wikimedia-mouse-double-click": {
-      "file": "cc0/wikimedia-mouse-double-click.wav",
+      "file": "cc0/wikimedia-mouse-double-click.flac",
       "source": "wikimedia",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -1257,7 +1257,7 @@
       "page": "https://commons.wikimedia.org/wiki/File:Computer_mouse_double_click.ogg"
     },
     "wikimedia-typewriter-ding": {
-      "file": "cc0/wikimedia-typewriter-ding.wav",
+      "file": "cc0/wikimedia-typewriter-ding.flac",
       "source": "wikimedia",
       "category": "Feedback",
       "license": "CC0 1.0",
@@ -1269,7 +1269,7 @@
       "page": "https://commons.wikimedia.org/wiki/File:406243_stubb_typewriter-ding-near-mono.wav"
     },
     "wikimedia-keyboard-typing": {
-      "file": "cc0/wikimedia-keyboard-typing.wav",
+      "file": "cc0/wikimedia-keyboard-typing.flac",
       "source": "wikimedia",
       "category": "Mac",
       "license": "CC0 1.0",
@@ -1281,7 +1281,7 @@
       "page": "https://commons.wikimedia.org/wiki/File:IBM_M2_sound.ogg"
     },
     "wikimedia-slr-shutter": {
-      "file": "cc0/wikimedia-slr-shutter.wav",
+      "file": "cc0/wikimedia-slr-shutter.flac",
       "source": "wikimedia",
       "category": "Interface",
       "license": "CC0 1.0",
@@ -1293,7 +1293,7 @@
       "page": "https://commons.wikimedia.org/wiki/File:Ausl%C3%B6seger%C3%A4usch_SLR_Serienaufnahme_mit_AF_Sch%C3%A4rfepriorit%C3%A4t.ogg"
     },
     "ios-pop": {
-      "file": "ios-pop.wav",
+      "file": "ios-pop.flac",
       "source": "elevenlabs",
       "category": "iPhone",
       "license": "ElevenLabs v3",

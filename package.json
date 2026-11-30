@@ -9,7 +9,6 @@
   "scripts": { "film": "node cli.mjs render example/film.mjs --out film.mp4",
     "test": "node scripts/verify.mjs",
     "sfx": "node sfx/make.mjs",
-    "sfx:cc0": "node cli.mjs sfx pull",
     "setup:figcraft": "bash scripts/setup-figcraft.sh" },
   "figcraft": {
     "version": "0.19.0",

@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { availableParallelism } from 'node:os';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { extname } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -49,11 +49,17 @@ export async function camera(url, size, scale = 1) {
       };
       return window.bounded(window.ready,'scene setup').then(draw => { window.draw = draw; });
     });
-    return p;
+    const cdp = await p.context().newCDPSession(p);
+    return { p, cdp };
   };
-  const shoot = async (p, frame, path) => {
+  const shoot = async ({ p, cdp }, frame, path) => {
     await p.evaluate(f => window.bounded(window.draw(f),`frame ${f}`), frame);
-    await p.screenshot({ path, type:'png', timeout:30000 });
+    const { data } = await cdp.send('Page.captureScreenshot', {
+      format: 'png',
+      optimizeForSpeed: true,
+      clip: { x: 0, y: 0, width: size[0], height: size[1], scale },
+    });
+    await writeFile(path, Buffer.from(data, 'base64'));
   };
   const browser = await launch();
   try {

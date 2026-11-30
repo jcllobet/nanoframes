@@ -37,6 +37,12 @@ try {
   await browser.shot(15, still);
   await browser.captureRange(0, 30, f => join(root, numbered(f)));
   assert.deepEqual(await readFile(still), await readFile(join(root, numbered(15))));
+  const hiCam = await camera(server.url, plan.size, 2);
+  try {
+    await hiCam.shot(0, join(root, '2x.png'));
+    const s2x = (await probe(join(root, '2x.png'))).find(s => s.codec_type === 'video');
+    assert.deepEqual([s2x.width, s2x.height], [320, 180]);
+  } finally { await hiCam.close(); }
   assert.equal((await prepare(root, { ...plan, scenes: [{ ...plan.scenes[0], props: { headline: 'Edit' } }, plan.scenes[1]] }, 0, 30)).extracted, 0);
 
   const decode = (file, args) => execFileSync('ffmpeg', ['-v', 'error', '-i', file, ...args, 'pipe:1']);

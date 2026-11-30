@@ -169,43 +169,25 @@ async function pullStoryboard(sourceFile, { out, page, format = 'svg', scale = '
   return exported;
 }
 
-async function searchKit(platform, { query = '', page = '', json = false } = {}) {
+async function searchKit(platform, { file, query = '', page = '', json = false } = {}) {
   const key = (platform || '').toLowerCase();
   const isIos = key === 'ios' || key === 'ipados', isMac = key === 'macos' || key === 'mac';
-  if (!isIos && !isMac) throw new Error('storyboard kit expects platform "ios" or "macos"');
-
-  const cacheMap = join(process.env.NANOFRAMES_UI_KITS_HOME || join(homedir(), '.cache/nanoframes/ui-kits'), isIos ? 'ios-ipados-27.map.json' : 'macos-27.map.json');
+  if (!file && !isIos && !isMac) throw new Error('storyboard kit expects platform "ios" or "macos" (or --file <FILE.figcraft>)');
+  const figcraftPath = file ? resolve(file) : join(ROOT, 'kits', isIos ? 'ios/ios-ui-kit.figcraft' : 'macos/macos-ui-kit.figcraft');
+  if (!existsSync(figcraftPath)) throw new Error(`FigCraft kit not found: ${figcraftPath}`);
+  const kitName = file ? figcraftPath : (isIos ? 'Nanoframes iOS 27 UI Kit' : 'Nanoframes macOS 27 UI Kit');
   const q = query.trim().toLowerCase(), pFilter = page.trim().toLowerCase();
-  let kitName, figcraftPath, hits = [];
-
-  if (existsSync(cacheMap)) {
-    const data = JSON.parse(await readFile(cacheMap, 'utf8'));
-    kitName = data.fileName; figcraftPath = cacheMap.replace(/\.map\.json$/, '.figcraft');
-    for (const p of data.pages || []) {
-      if (pFilter && !p.name.toLowerCase().includes(pFilter)) continue;
-      for (const s of [...(p.sets || []), ...(p.singles || [])]) {
-        const hay = `${p.name} ${s.name} ${Object.keys(s.axes || {}).join(' ')} ${Object.values(s.axes || {}).flat().join(' ')}`.toLowerCase();
-        if (!q || hay.includes(q)) hits.push({ page: p.name, ...s });
-      }
-    }
-  } else {
-    figcraftPath = join(ROOT, 'kits', isIos ? 'ios/ios-ui-kit.figcraft' : 'macos/macos-ui-kit.figcraft');
-    kitName = isIos ? 'Nanoframes iOS 27 UI Kit' : 'Nanoframes macOS 27 UI Kit';
-    const [{ result: list }] = await runScript([{ command: 'component.list', params: {} }], ['--in', figcraftPath]);
-    for (const c of list || []) {
-      const pg = c.folder?.[0] || '';
-      if (pFilter && !pg.toLowerCase().includes(pFilter)) continue;
-      if (!q || `${pg} ${c.name} ${c.label || ''}`.toLowerCase().includes(q)) hits.push({ page: pg, id: c.id, name: c.name });
-    }
+  const [{ result: list }] = await runScript([{ command: 'component.list', params: {} }], ['--in', figcraftPath]);
+  const hits = [];
+  for (const c of list || []) {
+    const pg = c.folder?.[0] || '';
+    if (pFilter && !pg.toLowerCase().includes(pFilter)) continue;
+    if (!q || `${pg} ${c.name} ${c.label || ''}`.toLowerCase().includes(q)) hits.push({ page: pg, id: c.id, name: c.name });
   }
-
   if (json) console.log(JSON.stringify({ kit: kitName, figcraft: figcraftPath, count: hits.length, results: hits }, null, 2));
   else {
     console.log(`${kitName} → ${figcraftPath}`);
-    for (const h of hits.slice(0, 40)) {
-      const axes = h.axes ? ` | ${Object.entries(h.axes).map(([k, v]) => `${k}=${Array.isArray(v) ? v.join('/') : v}`).join(', ')}` : '';
-      console.log(`  [${h.page}] ${h.name} (${h.size ? `${h.size}${h.variants ? `, ${h.variants}v` : ''}` : `id=${h.id}`})${axes}`);
-    }
+    for (const h of hits.slice(0, 40)) console.log(`  [${h.page}] ${h.name} (id=${h.id})`);
     console.log(`\n${hits.length} matching component(s)`);
   }
   return hits;
