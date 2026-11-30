@@ -57,6 +57,8 @@ The comparison matches scenes by ID and local frame, not by absolute timestamp. 
 ## Go further
 
 - [Authoring contract](docs/authoring.md): HTML pictures, the three clocks, exact footage frames, and audio.
+- [Music beds](docs/music.md): 40 instrumental tracks in 20 styles, 60–172 BPM, about 30 s and 1 min, with suggested gains.
+- [Sound effects](docs/sound.md): 58 studio-grade ElevenLabs v3 WAVs + 53 verified CC0 1.0 WAVs (Kenney, Freesound/Openverse, OpenGameArt, Wikimedia Commons), a direct-URL CC0 hashmap, and `nanoframes sfx` live CC0 search.
 - [CLI recipes](docs/workflow.md): measure a reference, sync a cutaway to speech, inspect a rough, or compare two cuts. Customer intake, direction, storyboards and revision guidance live in the separate `nano-video-agency` repo.
 - `npm test` exercises real footage, seek order, fractional frame rate, and audio placement. `node cli.mjs --help` lists the commands.
 

@@ -7,6 +7,7 @@ import { initProject } from './workflow/project.mjs';
 import { study } from './workflow/study.mjs';
 import { referenceSteps } from './workflow/reference.mjs';
 import { narrate, speech } from './workflow/speech.mjs';
+import { sfxSteps } from './workflow/sfx.mjs';
 import { review } from './workflow/review.mjs';
 import { compareCuts } from './workflow/compare.mjs';
 
@@ -15,6 +16,9 @@ nanoframes study FILE_OR_DIRECT_MP4_URL [--dir PROJECT] [--id SLUG]
 nanoframes teardown shots|sheet|frame|audio|words|write|check [--dir PROJECT] [--id SLUG] [step options]
 nanoframes narrate LINES.txt --out MEDIA.wav [--voice NAME]
 nanoframes speech MEDIA --dir PROJECT (--words ALIGNED.json | --model LOCAL_WHISPER_MODEL [--language en])
+nanoframes sfx list [--source all|elevenlabs|cc0|kenney|freesound|openverse|opengameart|wikimedia] [--query TEXT] [--json]
+nanoframes sfx search QUERY [--source all|openverse|freesound|kenney|opengameart|wikimedia] [--limit N] [--json]
+nanoframes sfx get SLUG_OR_URL_OR_QUERY --out FILE.wav [--source SOURCE] [--entry ZIP_ENTRY] [--json]
 nanoframes check FILM [--json]
 nanoframes inspect FILM [--frame SELECTOR | --words | --against saved-plan.json]
 nanoframes still FILM --frame SELECTOR [--out frame.png]
@@ -35,6 +39,14 @@ try {
     const options = Object.fromEntries('dir id threshold min-shot font from to fps at region noise min-silence file reference style'.split(' ').map(k => [k,{type:'string'}]));
     const { values } = parseArgs({ args, options:{ ...options, grid:{type:'boolean'} } });
     referenceSteps[file]({ dir:'.', ...values });
+  } else if (command === 'sfx' && Object.hasOwn(sfxSteps,file)) {
+    const { values, positionals } = parseArgs({
+      args,
+      allowPositionals: true,
+      options: { source:{type:'string'}, query:{type:'string'}, limit:{type:'string'}, out:{type:'string'}, entry:{type:'string'}, json:{type:'boolean'} }
+    });
+    if (file === 'list') await sfxSteps.list(values);
+    else await sfxSteps[file](positionals.join(' '), values);
   }
   else {
     if (!Object.hasOwn(flags,command) || !file) throw new Error(usage);
