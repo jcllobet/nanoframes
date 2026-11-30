@@ -914,19 +914,6 @@
       "page": "https://kenney.nl/assets/interface-sounds",
       "archiveEntry": "Audio/glitch_001.ogg"
     },
-    "kenney-pluck": {
-      "file": "cc0/kenney-pluck.wav",
-      "source": "kenney",
-      "category": "Interface",
-      "license": "CC0 1.0",
-      "use": "Warm rounded UI pluck for badges or chat bubbles.",
-      "seconds": 0.1,
-      "hit": 0,
-      "gain": 0.49,
-      "url": "https://kenney.nl/download-link/6173736574732f696e746572666163652d736f756e6473",
-      "page": "https://kenney.nl/assets/interface-sounds",
-      "archiveEntry": "Audio/pluck_001.ogg"
-    },
     "freesound-whoosh": {
       "file": "cc0/freesound-whoosh.wav",
       "source": "freesound",
@@ -1304,6 +1291,17 @@
       "gain": 0.56,
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Ausl%C3%B6seger%C3%A4usch_SLR_Serienaufnahme_mit_AF_Sch%C3%A4rfepriorit%C3%A4t.ogg",
       "page": "https://commons.wikimedia.org/wiki/File:Ausl%C3%B6seger%C3%A4usch_SLR_Serienaufnahme_mit_AF_Sch%C3%A4rfepriorit%C3%A4t.ogg"
+    },
+    "ios-pop": {
+      "file": "ios-pop.wav",
+      "source": "elevenlabs",
+      "category": "iPhone",
+      "license": "ElevenLabs v3",
+      "use": "Velvety muted iOS haptic pop for list items, rows, or chips appearing.",
+      "seconds": 0.278,
+      "hit": 0.027,
+      "gain": 0.18,
+      "prompt": "One single tiny ultra-short soft organic water droplet pop, 60 milliseconds dry muted warm rounded Apple iOS UI blip, instant clean decay, zero reverb, zero tail. Isolated clean studio UI sound effect, dry, crisp, zero background noise, no music, no speech."
     }
   }
 }

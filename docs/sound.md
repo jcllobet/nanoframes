@@ -2,8 +2,8 @@
 
 Nanoframes includes **111 mastered 48 kHz stereo WAV sound effects** indexed in a single hashmap, [`sfx/manifest.json`](../sfx/manifest.json):
 
-1. **Studio library (`sfx/*.wav`, 58 WAVs)**: Generated with ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`) via [`sfx/make.mjs`](../sfx/make.mjs), covering Mac, iPhone, messaging, UI, transitions, and cinematic accents. ElevenLabs' commercial terms for generated audio apply.
-2. **Public Domain CC0 library (`sfx/cc0/*.wav`, 53 WAVs)**: Verified **CC0 1.0** recordings and UI packs from **Kenney**, **Freesound (via Openverse)**, **OpenGameArt**, and **Wikimedia Commons**. Every CC0 entry in `sfx/manifest.json` also carries its direct destination `url` (and `archiveEntry` for ZIP packs) for one-command download.
+1. **Studio library (`sfx/*.wav`, 59 WAVs)**: Generated with ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`) via [`sfx/make.mjs`](../sfx/make.mjs), covering Mac, iPhone, messaging, UI, transitions, and cinematic accents. ElevenLabs' commercial terms for generated audio apply.
+2. **Public Domain CC0 library (`sfx/cc0/*.wav`, 52 WAVs)**: Verified **CC0 1.0** recordings and UI packs from **Kenney**, **Freesound (via Openverse)**, **OpenGameArt**, and **Wikimedia Commons**. Every CC0 entry in `sfx/manifest.json` also carries its direct destination `url` (and `archiveEntry` for ZIP packs) for one-command download.
 
 All 111 files are mastered through one shared helper (`masterWav` in `workflow/sfx.mjs`): DC removal, silence trim, −1 dBFS peak normalization, measured `seconds`, `hit`, and narration-relative `gain`.
 
@@ -11,7 +11,7 @@ All 111 files are mastered through one shared helper (`masterWav` in `workflow/s
 
 | Group | Effects |
 |---|---|
-| iPhone | `imessage-sent`, `imessage-received`, `iphone-notification`, `iphone-tap`, `iphone-key-tap`, `iphone-typing`, `iphone-lock`, `iphone-unlock`, `faceid-success`, `pay-success`, `pull-refresh`, `picker-tick`, `switch-on`, `switch-off` |
+| iPhone | `imessage-sent`, `imessage-received`, `iphone-notification`, `iphone-tap`, `ios-pop`, `iphone-key-tap`, `iphone-typing`, `iphone-lock`, `iphone-unlock`, `faceid-success`, `pay-success`, `pull-refresh`, `picker-tick`, `switch-on`, `switch-off` |
 | Mac | `mac-click`, `mac-double-click`, `mac-hover`, `window-open`, `window-hide`, `window-close`, `app-switch`, `drag-pickup`, `drag-drop`, `trash-empty`, `mac-alert`, `airdrop-chime`, `slack-knock`, `volume-pop`, `key-press`, `typing` |
 | Interface | `click`, `click-soft`, `tap`, `toggle`, `pop`, `pop-soft`, `shutter` |
 | Data | `tick` |
@@ -25,7 +25,7 @@ All 111 files are mastered through one shared helper (`masterWav` in `workflow/s
 
 | Source | Effects |
 |---|---|
-| Kenney (22) | `kenney-click`, `kenney-click-soft`, `kenney-mouse-click`, `kenney-mouse-release`, `kenney-hover`, `kenney-select`, `kenney-switch`, `kenney-toggle-on`, `kenney-toggle-off`, `kenney-window-open`, `kenney-window-hide`, `kenney-open`, `kenney-close`, `kenney-back`, `kenney-drop`, `kenney-confirmation`, `kenney-glass`, `kenney-scroll`, `kenney-tick`, `kenney-error`, `kenney-glitch`, `kenney-pluck` |
+| Kenney (21) | `kenney-click`, `kenney-click-soft`, `kenney-mouse-click`, `kenney-mouse-release`, `kenney-hover`, `kenney-select`, `kenney-switch`, `kenney-toggle-on`, `kenney-toggle-off`, `kenney-window-open`, `kenney-window-hide`, `kenney-open`, `kenney-close`, `kenney-back`, `kenney-drop`, `kenney-confirmation`, `kenney-glass`, `kenney-scroll`, `kenney-tick`, `kenney-error`, `kenney-glitch` |
 | Freesound / Openverse (20) | `freesound-whoosh`, `freesound-whoosh-deep`, `freesound-swipe`, `freesound-pop`, `freesound-ui-click`, `freesound-notification`, `freesound-loading-chime`, `freesound-ding`, `freesound-elevator-ding`, `freesound-glass-ping`, `freesound-shutter`, `freesound-key-press`, `freesound-paper-crumple`, `freesound-page-flip`, `freesound-error`, `freesound-impact`, `freesound-thud`, `freesound-riser`, `freesound-riser-hit`, `freesound-glitch` |
 | OpenGameArt (6) | `oga-bell`, `oga-glass`, `oga-hit`, `oga-air-whoosh`, `oga-lock-open`, `oga-item-pickup` |
 | Wikimedia Commons (5) | `wikimedia-mouse-click`, `wikimedia-mouse-double-click`, `wikimedia-typewriter-ding`, `wikimedia-keyboard-typing`, `wikimedia-slr-shutter` |
