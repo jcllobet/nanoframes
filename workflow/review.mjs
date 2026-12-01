@@ -29,7 +29,9 @@ export async function review(command, input, { film, out, record: explicit }) {
     audioDuration: !!a && Math.abs(Number(a.duration) - seconds) <= 0.05,
     streams: v.codec_name === 'h264' && a?.codec_name === 'aac' && Number(a.sample_rate) === 48000
   });
-  if (command === 'audit') checks.size = plan.size[0] === v.width && plan.size[1] === v.height;
+  const scale = record?.scale ?? 1;
+  const even = value => Math.ceil(Math.round(value * scale) / 2) * 2;
+  if (command === 'audit') checks.size = even(plan.size[0]) === v.width && even(plan.size[1]) === v.height;
   await ffmpeg(['-xerror','-i',file,'-map','0:v:0','-map','0:a:0?','-f','null','-']);
   checks.decoded = true;
   const sheets = contactSheets(file, evidence, { width: v.width, height: v.height, seconds }, { font: labelFont() });
