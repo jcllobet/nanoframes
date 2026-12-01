@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { at, compile } from '../src/timeline.js';
 import { groupCaptionLines } from '../src/speech-cues.js';
+import { cameraTransform, pointerArc, spring } from '../kits/motion.js';
 import { prepare } from '../src/prepare.mjs';
 import { camera, serve } from '../src/browser.mjs';
 import { encode } from '../src/encode.mjs';
@@ -69,6 +70,10 @@ try {
     { start: 43, end: 48, text: 'Paused' },
     { start: 48, end: 54, text: 'NextClip' },
   ]);
+  assert.equal(spring(0), 0);
+  assert.ok(Math.abs(spring(2) - 1) < 1e-3);
+  assert.equal(cameraTransform(0.5, [{ at: 0, x: 0, y: 0, scale: 1 }, { at: 1, x: -100, y: 40, scale: 2 }]), 'scale(1.5000) translate(-50.00px, 20.00px)');
+  assert.deepEqual(pointerArc(0.5, [0, 0], [100, 0], 0, 1, -40), { x: 50, y: -20, visible: true });
 
   const output = join(root, 'proof.mp4');
   await encode(root, plan, root, 0, 30, output);

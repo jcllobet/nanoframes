@@ -62,6 +62,7 @@ The comparison matches scenes by ID and local frame, not by absolute timestamp. 
 - [Sound effects](docs/sound.md): 111 mastered 48 kHz lossless FLACs (59 ElevenLabs v3 + 52 verified CC0 1.0) in one `sfx/manifest.json` hashmap, plus `nanoframes sfx` search and fetch.
 - [iOS system UI kit](docs/ios-kit.md): Zero-VM Liquid Glass iOS system screens (`kits/ios/`, native `.figcraft` kit), local macOS Apple-icon extractor, and `nanoframes storyboard` (powered by pinned FigCraft CLI `0.19.0`).
 - [macOS system UI kit](docs/macos-kit.md): Zero-VM Liquid Glass macOS desktop, menu bar + dropdowns, frosted Dock, native windows, notifications, Terminal (`kits/macos/`, native `.figcraft` kit), and local macOS icon extractor.
+- Seekable motion helpers (`kits/motion.js`): closed-form `spring`, 4K `cameraTransform` push-in/pan, curved `pointerArc`, `tapPulse`, and `maskReveal`.
 - [CLI recipes](docs/workflow.md): measure a reference, sync a cutaway to speech, inspect a rough, or compare two cuts. Customer intake, direction, storyboards and revision guidance live in the separate `nano-video-agency` repo.
 - `npm test` exercises real footage, seek order, fractional frame rate, and audio placement. `node cli.mjs --help` lists the commands.
 
