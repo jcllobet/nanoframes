@@ -22,8 +22,8 @@ nanoframes speech MEDIA --dir PROJECT (--words ALIGNED.json | --model LOCAL_WHIS
 nanoframes sfx list [--source all|elevenlabs|cc0|kenney|freesound|openverse|opengameart|wikimedia] [--query TEXT] [--json]
 nanoframes sfx search QUERY [--source all|openverse|freesound|kenney|opengameart|wikimedia] [--limit N] [--json]
 nanoframes sfx get SLUG_OR_URL_OR_QUERY --out FILE.(flac|wav) [--source SOURCE] [--json]
-nanoframes storyboard push APP_DIR [--out FILE.figcraft] [--in FILE.figcraft] [--page NAME] [--section NAME] [--json]
-nanoframes storyboard pull STORYBOARD.json|FILE.figcraft --out DIR [--format svg|png] [--page NAME] [--scale 2] [--json]
+nanoframes storyboard push APP_DIR [--out FILE.html|FILE.figcraft] [--figcraft] [--in FILE.figcraft] [--page NAME] [--section NAME] [--json]
+nanoframes storyboard pull APP_DIR|STORYBOARD.json|FILE.figcraft --out DIR [--figcraft] [--format svg|png] [--page NAME] [--scale 2] [--json]
 nanoframes storyboard kit ios|macos [--file FILE.figcraft] [--query TEXT] [--page NAME] [--json]
 nanoframes record --windows [--json]
 nanoframes record --out CLIP.mp4 --seconds N [--window ID | --display N] [--fps 60] [--json]
@@ -59,7 +59,7 @@ try {
     const { values, positionals } = parseArgs({
       args,
       allowPositionals: true,
-      options: { in:{type:'string'}, file:{type:'string'}, page:{type:'string'}, section:{type:'string'}, out:{type:'string'}, format:{type:'string'}, scale:{type:'string'}, query:{type:'string'}, json:{type:'boolean'} }
+      options: { in:{type:'string'}, file:{type:'string'}, page:{type:'string'}, section:{type:'string'}, out:{type:'string'}, format:{type:'string'}, scale:{type:'string'}, query:{type:'string'}, figcraft:{type:'boolean'}, json:{type:'boolean'} }
     });
     await storyboardSteps[file](positionals[0], values);
   } else if (command === 'record') {
