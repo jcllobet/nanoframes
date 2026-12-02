@@ -67,3 +67,56 @@ export function maskReveal(t, start, dur = 0.45, liftPx = 22) {
     clipPath: `inset(0 0 ${((1 - u) * 100).toFixed(1)}% 0)`,
   };
 }
+
+/**
+ * Position an overlay element inside a screen container using a normalized measured anchor
+ * (`{ x, y, w, h, radius? }` where x,y,w,h are in 0..1 relative to the captured screen).
+ * Keeps highlight borders locked to exact UI edges regardless of container scale or render resolution.
+ */
+export function applyAnchorBox(el, anchor, { pad = 0, radiusScale = 1 } = {}) {
+  if (!el || !anchor) return;
+  const pct = n => `${(Number(n) * 100).toFixed(4)}%`;
+  el.style.left = pad ? `calc(${pct(anchor.x)} - ${pad}px)` : pct(anchor.x);
+  el.style.top = pad ? `calc(${pct(anchor.y)} - ${pad}px)` : pct(anchor.y);
+  el.style.width = pad ? `calc(${pct(anchor.w)} + ${pad * 2}px)` : pct(anchor.w);
+  el.style.height = pad ? `calc(${pct(anchor.h)} + ${pad * 2}px)` : pct(anchor.h);
+  if (anchor.radius !== undefined && anchor.radius !== null) {
+    const r = Math.max(0, Number(anchor.radius) * radiusScale + pad);
+    el.style.borderRadius = `${r.toFixed(1)}px`;
+  }
+}
+
+/**
+ * Compute pixel [x, y] coordinates inside a screen container (element or `{ width, height }`)
+ * from a normalized measured anchor (`{ x, y, w, h }`). Defaults to the anchor's center.
+ */
+export function anchorPoint(anchor, container, rx = 0.5, ry = 0.5) {
+  if (!anchor || !container) return [0, 0];
+  const width = container.clientWidth ?? container.width ?? 0;
+  const height = container.clientHeight ?? container.height ?? 0;
+  return [
+    (anchor.x + anchor.w * rx) * width,
+    (anchor.y + anchor.h * ry) * height,
+  ];
+}
+
+/**
+ * Compute a safe `cameraTransform` keyframe `{ scale, x, y }` centered on a measured anchor
+ * inside a screen container, clamped so the scaled frame never reveals empty margins outside the stage.
+ */
+export function cameraToAnchor(anchor, scale, stageSize, frameBox) {
+  const [sw, sh] = stageSize;
+  const fx = frameBox?.left ?? 0, fy = frameBox?.top ?? 0;
+  const fw = frameBox?.width ?? sw, fh = frameBox?.height ?? sh;
+  const ax = fx + (anchor.x + anchor.w / 2) * fw;
+  const ay = fy + (anchor.y + anchor.h / 2) * fh;
+  const rawX = sw / 2 - ax;
+  const rawY = sh / 2 - ay;
+  const maxX = Math.max(0, (sw * (scale - 1)) / (2 * scale));
+  const maxY = Math.max(0, (sh * (scale - 1)) / (2 * scale));
+  return {
+    scale,
+    x: Math.max(-maxX, Math.min(maxX, rawX)),
+    y: Math.max(-maxY, Math.min(maxY, rawY)),
+  };
+}

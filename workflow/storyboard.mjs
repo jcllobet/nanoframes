@@ -62,6 +62,26 @@ function findCapture(root, id) {
   throw new Error(`Missing capture for "${id}" under ${join(root, 'captures')}`);
 }
 
+async function loadAnchors(root, screen) {
+  const sidecar = join(root, 'captures', `${screen.id}.anchors.json`);
+  const fromFile = existsSync(sidecar) ? JSON.parse(await readFile(sidecar, 'utf8')) : null;
+  const inline = screen.anchors && typeof screen.anchors === 'object' ? screen.anchors : null;
+  const merged = { ...(inline || {}), ...(fromFile || {}) };
+  const normalized = {};
+  for (const [key, val] of Object.entries(merged)) {
+    if (val && typeof val === 'object' && Number.isFinite(val.x) && Number.isFinite(val.y) && Number.isFinite(val.w) && Number.isFinite(val.h)) {
+      normalized[key] = {
+        x: Number(val.x),
+        y: Number(val.y),
+        w: Number(val.w),
+        h: Number(val.h),
+        ...(Number.isFinite(val.radius) ? { radius: Number(val.radius) } : {}),
+      };
+    }
+  }
+  return Object.keys(normalized).length ? normalized : undefined;
+}
+
 function loadCanonicalManifest(appDir) {
   const root = resolve(appDir);
   const manifestPath = join(root, 'screens.json');
@@ -388,8 +408,9 @@ async function pushStoryboard(appDir, { out, in: inFile, page, section: sectionN
     cornerRadius: manifest.device?.cornerRadius ?? (isMac ? 14 : 53),
   };
 
-  const screens = manifest.screens.map(s => {
+  const screens = await Promise.all(manifest.screens.map(async s => {
     const capturePath = findCapture(root, s.id);
+    const anchors = await loadAnchors(root, s);
     return {
       id: s.id,
       title: s.title || s.id,
@@ -397,10 +418,11 @@ async function pushStoryboard(appDir, { out, in: inFile, page, section: sectionN
       route: s.route || '',
       release: s.release || '',
       components: s.iosComponents || s.components || [],
+      ...(anchors ? { anchors } : {}),
       capturePath,
       capture: relative(root, capturePath).split('\\').join('/'),
     };
-  });
+  }));
 
   const wantsFigcraft = Boolean(figcraft || (out && String(out).endsWith('.figcraft')));
   const titleText = sectionName || `${manifest.app || 'App'} — ${manifest.platform || 'App'} Screen Storyboard (${screens.length} screens)`;
@@ -475,7 +497,8 @@ async function pullStoryboard(sourceFile, { out, page, format = 'png', scale = '
       const ext = extname(sourceImg).toLowerCase() || '.png';
       const destName = `${s.id}${ext}`;
       await copyFile(sourceImg, join(outDir, destName));
-      exported.push({ id: s.id, title: s.title || s.id, flow: s.flow || '', file: destName });
+      const anchors = s.anchors || (appDir ? await loadAnchors(appDir, s) : undefined);
+      exported.push({ id: s.id, title: s.title || s.id, flow: s.flow || '', file: destName, ...(anchors ? { anchors } : {}) });
     }
     const manifestOut = { engine: 'nanoframes-canvas', appDir, format: extname(exported[0].file).slice(1), screens: exported };
     await writeFile(join(outDir, 'storyboard.json'), JSON.stringify(manifestOut, null, 2) + '\n');
@@ -510,7 +533,8 @@ async function pullStoryboard(sourceFile, { out, page, format = 'png', scale = '
     if (fmt === 'png') args.push('--scale', scaleStr);
     if (pageName) args.push('--page', pageName);
     await runFigcraft(args);
-    exported.push({ id: s.id, title: s.title, flow: s.flow || '', nodeId: s.nodeId, file: `${s.id}.${fmt}` });
+    const anchors = s.anchors || (appDir ? await loadAnchors(appDir, s) : undefined);
+    exported.push({ id: s.id, title: s.title, flow: s.flow || '', nodeId: s.nodeId, file: `${s.id}.${fmt}`, ...(anchors ? { anchors } : {}) });
   }
   await writeFile(join(outDir, 'storyboard.json'), JSON.stringify({ engine: `figcraft-cli ${PINNED_VERSION}`, file: figcraftFile, pageName, format: fmt, screens: exported }, null, 2) + '\n');
   console.log(json ? JSON.stringify({ outDir, format: fmt, screens: exported }, null, 2) : `Exported ${exported.length} ${fmt.toUpperCase()} screens from ${figcraftFile} into ${outDir}`);
