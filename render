@@ -17,7 +17,7 @@ temp=$(mktemp -d "$(dirname -- "$output")/.nanoframes.XXXXXX")
 trap 'rm -rf -- "$temp"' EXIT
 
 movie=$temp/picture.mp4
-"$@" | ffmpeg -nostdin -hide_banner -loglevel error -xerror \
+"$@" | ffmpeg -nostdin -hide_banner -loglevel error -xerror -abort_on empty_output -progress "$temp/progress" \
   -framerate "$fps" -i pipe:0 \
   -vf 'pad=ceil(iw/2)*2:ceil(ih/2)*2' -c:v libx264 -preset fast -crf 17 \
   -pix_fmt yuv420p -movflags +faststart "$movie"
@@ -29,3 +29,5 @@ if [[ -n $soundtrack ]]; then
   movie=$temp/film.mp4
 fi
 mv -f -- "$movie" "$output"
+frames=$(awk -F= '$1 == "frame" {frames=$2} END {print frames}' "$temp/progress")
+printf '%s: %s frames at %s fps, rendered in %ss\n' "$output" "$frames" "$fps" "$SECONDS" >&2

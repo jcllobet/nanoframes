@@ -1,8 +1,17 @@
-# Sound effects
+# Sound
 
 Pick a sound for something the viewer should notice. A dry click can mark a button press. For a closing door, the latch from the original recording may fit the room better than a studio hit. Leave space around dialogue.
 
-**Source a sound.** This checkout includes a [glass tap](glass.flac) from Kenney’s Interface Sounds (`Audio/glass_001.ogg`, CC0). For other effects, the earlier Nanoframes library has auditionable files and a manifest with source, license, and hit time. For location recordings, search by material and action, such as “wooden latch closing,” and check the individual recording’s license and credit. [Kenney](https://kenney.nl/assets/interface-sounds) · [Nanoframes library](https://github.com/jcllobet/nanoframes/tree/4514514/sfx) · [Freesound](https://freesound.org/)
+**Find a sound.** The checkout includes 111 FLAC effects and 48 instrumental MP3s. From the repository root, search either catalog for just the files that fit. These queries select a shutter by action and a music bed by mood.
+
+```sh
+jq -r '.effects[] | select(.use | test("shutter"; "i")) | [.file, .hit, .gain] | @tsv' sfx/manifest.json
+jq -r '.tracks[] | select(.mood | contains("reflective")) | [.file, .seconds, .gain] | @tsv' music/manifest.json
+```
+
+Paths are relative to each catalog. An effect’s `hit` is the accent time in seconds. The suggested `gain` is a linear multiplier for mixing under speech. The effects include 52 CC0 recordings and 59 ElevenLabs-generated sounds. Music comes from Google Lyria and ElevenLabs. Generated assets follow their providers’ terms. [Effect sources and licenses](../sfx/manifest.json) · [Music credits and metadata](../music/manifest.json)
+
+For a location recording, search by material and action, such as “wooden latch closing,” and check the individual recording’s license and credit. [Freesound](https://freesound.org/) · [Kenney](https://kenney.nl/assets/interface-sounds)
 
 **Make a sound.** Two tones with a short attack and a decaying tail make a soft chime. Change the frequencies to tune it and the decay to shorten the ring.
 
