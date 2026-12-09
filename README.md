@@ -1,8 +1,10 @@
 # Nanoframes
 
-Open this directory in a coding agent, give it your source material, and describe the video you want. Its [entire instruction](AGENTS.md) is twelve words.
+Open this directory in a coding agent and ask for a video. A brief, a clip, or “make me something” is enough to start. With an open request, the agent picks a premise from what’s here or creates one from scratch. [Agent prompt](AGENTS.md)
 
 Try “Make the eclipse last eight seconds. Hold totality for one second, add a soft chime as the sun reappears, and save it as `film.mp4`.”
+
+The [sound notes](sound/README.md) include a local glass tap, sources for recorded effects, and a recipe for making and placing an original chime.
 
 ## Render the example
 
