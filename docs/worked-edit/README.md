@@ -14,15 +14,15 @@ Keep the transformation from `AAAA` to `4A`. Bring the second shot in half a sec
 | Where to look | In `page/styles.css`, give the symbol row one character of room to its left in **both** scenes. Place the count in that space with `right:100%`. The shared font and color rules remain unchanged. | Open the board strip. The first `A` of the run and the remaining `A` share a left edge; all four input letters and the final `4A` fit. |
 | What moves | In `scenes/pair.html`, make the `A` an ordinary span. Remove the symbol transform track from `scenes/pair-motion.js`. Keep the count wipe and the explanation's focus/fade. | Play the cut at normal speed. Check a middle frame, not just the endpoints. Seek backward and confirm it draws the same picture. |
 
-## Reproduce from a fresh starter
+## Reproduce the edit
 
-Run from the framework checkout. The patch applies to the HTML starter at `7d2da24`. The temporary directory keeps the original separate from the revision.
+Run from the framework checkout. The original two-shot project is preserved in [before/](before/film.mjs). The temporary directory keeps the original separate from the revision.
 
 ```sh
 NF="$PWD/cli.mjs"
 PATCH="$PWD/docs/worked-edit/edit.patch"
 JOB=$(mktemp -d)
-node "$NF" init "$JOB/before"
+cp -R docs/worked-edit/before "$JOB/before"
 cp -R "$JOB/before" "$JOB/after"
 (cd "$JOB/after" && git apply "$PATCH")
 node "$NF" render "$JOB/before/film.mjs" --out "$JOB/before.mp4"

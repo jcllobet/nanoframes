@@ -10,6 +10,8 @@ import { prepare } from '../src/prepare.mjs';
 import { camera, serve } from '../src/browser.mjs';
 import { encode } from '../src/encode.mjs';
 import { ffmpeg, numbered, probe } from '../src/media.mjs';
+import { render } from '../src/render.mjs';
+import { checkFilm } from '../workflow/check.mjs';
 
 const root = await realpath(await mkdtemp(join(tmpdir(), 'nanoframes-check-')));
 let server, browser;
@@ -24,7 +26,7 @@ try {
   assert.deepEqual(at(plan, 20), [{ id: 'card', local: 4, source: null }]);
 
   await writeFile(join(root, src), '<!doctype html><img data-footage style="width:100%" alt="frame marker">');
-  await writeFile(join(root, 'card.html'), '<!doctype html><body style="background:white"></body>');
+  await writeFile(join(root, 'card.html'), '<!doctype html><body style="background:rgb(var(--frame, 255) 0 0)"></body>');
   await ffmpeg(['-f', 'lavfi', '-i', `nullsrc=s=160x90:r=30000/1001,geq=lum='if(bitand(N,pow(2,floor(X/20))),220,30)':cb=128:cr=128`, '-frames:v', '24', '-c:v', 'ffv1', join(root, 'count.mkv')]);
   await ffmpeg(['-f', 'lavfi', '-i', `aevalsrc=if(between(n\\,0\\,199)+between(n\\,${sample(8)}\\,${sample(8) + 199})\\,0.5*sin(2*PI*3000*n/48000)\\,0):s=48000:d=0.4`, join(root, 'tick.wav')]);
 
@@ -47,6 +49,19 @@ try {
   assert.equal((await prepare(root, { ...plan, scenes: [{ ...plan.scenes[0], props: { headline: 'Edit' } }, plan.scenes[1]] }, 0, 30)).extracted, 0);
 
   const decode = (file, args) => execFileSync('ffmpeg', ['-v', 'error', '-i', file, ...args, 'pipe:1']);
+  const rgb = file => decode(file, ['-f', 'rawvideo', '-pix_fmt', 'rgb24']);
+  for (const f of [29, 16, 20]) {
+    await browser.shot(f, still);
+    assert.deepEqual([...rgb(still).subarray(0, 3)], [f - 16, 0, 0]);
+  }
+  const film = join(root, 'clip.mjs');
+  await writeFile(film, `export default ${JSON.stringify({
+    size: plan.size, fps: rate, scenes: [{ id: 'clip', duration: 20, footage: { src: 'count.mkv', trim: 3 } }]
+  })}`);
+  assert.equal((await checkFilm(film)).ok, true);
+  await render('still', film, { frame: 'clip:15', out: still, timeout: '0' });
+  assert.deepEqual(rgb(still), rgb(join(root, numbered(15))));
+  assert.throws(() => compile({size: plan.size, fps: rate, scenes: [{id: 'missing', duration: 1}]}), /src or footage/);
   for (const f of [0, 1, 14, 15]) {
     const pixels = decode(join(root, numbered(f)), ['-f', 'rawvideo', '-pix_fmt', 'gray']);
     const source = Array.from({ length: 8 }, (_, i) => (pixels[45 * 160 + i * 20 + 10] > 128 ? 1 << i : 0)).reduce((a, b) => a + b, 0);

@@ -15,7 +15,7 @@ export async function checkFilm(input) {
     }
     if (plan.css !== null) await asset('film.css',plan.css);
     for (const scene of plan.scenes) {
-      await asset(`scenes[${scene.id}].src`,scene.src);
+      if (scene.src) await asset(`scenes[${scene.id}].src`,scene.src);
       if (scene.motion) await asset(`scenes[${scene.id}].motion`,scene.motion);
       if (scene.footage) await asset(`scenes[${scene.id}].footage.src`,scene.footage.src);
     }

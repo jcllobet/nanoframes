@@ -13,6 +13,7 @@ import { numbered } from './media.mjs';
 import { saveRecord, witnessFrames } from './render-record.mjs';
 
 export async function render(command, input, options) {
+  const started = performance.now();
   const file = await realpath(input), root = dirname(file);
   const wordsOnly = command === 'inspect' && options.words;
   const plan = await loadFilmPlan(file,{wordsOnly});
@@ -36,6 +37,14 @@ export async function render(command, input, options) {
   if (end <= first) throw new Error('Empty frame range: --to is exclusive and must be after --from');
   const scale = options.scale === undefined ? (command === 'rough' ? 0.5 : 1) : Number(options.scale);
   if (!Number.isFinite(scale) || scale < 0.25 || scale > 4) throw new Error('--scale must be a number between 0.25 and 4');
+  const timeout = options.timeout ?? '30';
+  if (!/^\d+$/.test(timeout) || Number(timeout) > 2147483) {
+    throw new Error('--timeout takes whole seconds from 0 to 2147483');
+  }
+  const out = resolve(options.out ?? (command === 'still' ? 'frame.png' : 'film.mp4'));
+  if (!samples && command !== 'preview' && !out.toLowerCase().endsWith(command === 'still' ? '.png' : '.mp4')) {
+    throw new Error('Expected .png for still or .mp4 for render');
+  }
   const witnesses = witnessFrames(plan,first,end,options.witness === undefined ? [] : options.witness.split(',').map(s => resolveFrame(plan,s)));
   const { folders, extracted } = await prepare(root,plan,first,end,samples,scale);
   if (!samples) console.log(`Prepared ${extracted} new footage frames`);
@@ -46,14 +55,11 @@ export async function render(command, input, options) {
       console.log(server.url);
       await new Promise(ok => { process.once('SIGINT',ok); process.once('SIGTERM',ok); }); return;
     }
+    browser = await camera(server.url,plan.size,scale,Number(timeout) * 1000);
     if (samples) {
-      browser = await camera(server.url,plan.size);
       console.log(await captureSamples(browser,plan,samples,options.out,boards?'boards':'sample')); return;
     }
-    const out = resolve(options.out ?? (command === 'still' ? 'frame.png' : 'film.mp4'));
-    if (!out.toLowerCase().endsWith(command === 'still' ? '.png' : '.mp4')) throw new Error('Expected .png for still or .mp4 for render');
     await mkdir(dirname(out),{ recursive:true });
-    browser = await camera(server.url,plan.size,scale);
     if (command === 'still') await browser.shot(first,out);
     else {
       temp = await mkdtemp(join(tmpdir(),'nanoframes-'));
@@ -61,6 +67,7 @@ export async function render(command, input, options) {
       await encode(root,plan,temp,first,end,out);
       await saveRecord(out,plan,first,end,witnesses,temp,scale);
     }
-    console.log(`${out} (${end-first} frame${end-first === 1 ? '' : 's'})`);
+    const seconds = ((performance.now() - started) / 1000).toFixed(2);
+    console.log(`${out} (${end-first} frame${end-first === 1 ? '' : 's'} in ${seconds}s)`);
   } finally { try { await browser?.close(); } finally { await server.close(); if (temp) await rm(temp,{ recursive:true,force:true }); } }
 }

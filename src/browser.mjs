@@ -3,7 +3,6 @@ import { availableParallelism } from 'node:os';
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { extname } from 'node:path';
-import { chromium } from 'playwright-core';
 import { inside } from './media.mjs';
 
 const engine = import.meta.dirname;
@@ -36,24 +35,27 @@ export async function serve(root, plan, folders, boards = false) {
   return { url: `http://127.0.0.1:${server.address().port}`, close: () => { server.closeAllConnections(); return new Promise(ok => server.close(ok)); } };
 }
 
-export async function camera(url, size, scale = 1) {
+export async function camera(url, size, scale = 1, timeoutMs = 30000) {
+  const { chromium } = await import('playwright-core');
+  async function bounded(work, label) {
+    if (timeoutMs === 0) return work;
+    let timer;
+    try {
+      return await Promise.race([work, new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`Timed out after ${timeoutMs / 1000}s: ${label}`)), timeoutMs);
+      })]);
+    } finally { clearTimeout(timer); }
+  }
   const launch = () => chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   const openStage = async b => {
     const p = await b.newPage({ viewport: { width:size[0], height:size[1] }, deviceScaleFactor:scale });
-    await p.goto(`${url}/stage`);
-    await p.evaluate(() => {
-      window.bounded = async (work, label) => {
-        let timer;
-        try { return await Promise.race([work, new Promise((_,fail) => { timer = setTimeout(() => fail(new Error(`Timed out: ${label}`)),30000); })]); }
-        finally { clearTimeout(timer); }
-      };
-      return window.bounded(window.ready,'scene setup').then(draw => { window.draw = draw; });
-    });
+    await p.goto(`${url}/stage`, { timeout: timeoutMs });
+    await bounded(p.evaluate(async () => { window.draw = await window.ready; }), 'scene setup');
     const cdp = await p.context().newCDPSession(p);
     return { p, cdp };
   };
   const shoot = async ({ p, cdp }, frame, path) => {
-    await p.evaluate(f => window.bounded(window.draw(f),`frame ${f}`), frame);
+    await bounded(p.evaluate(f => window.draw(f), frame), `frame ${frame}`);
     const { data } = await cdp.send('Page.captureScreenshot', {
       format: 'png',
       optimizeForSpeed: true,

@@ -15,7 +15,8 @@ export async function mountHtml(host, scene, context, boards, initialFootage) {
   frame.style.cssText = 'display:block;width:100%;height:100%;border:0';
   frame.title = scene.id;
   const loaded = new Promise((ok,fail) => { frame.onload = ok; frame.onerror = () => fail(new Error(`Cannot load ${scene.src}`)); });
-  frame.src = context.asset(scene.src);
+  if (scene.src) frame.src = context.asset(scene.src);
+  else frame.srcdoc = '<!doctype html><img data-footage alt="" style="display:block;width:100%;height:100%;object-fit:contain">';
   host.append(frame);
   await loaded;
   const doc = frame.contentDocument, body = doc?.body;
@@ -39,6 +40,7 @@ export async function mountHtml(host, scene, context, boards, initialFootage) {
     if (typeof draw !== 'function') throw new Error(`${scene.motion}: mount must return a draw function`);
   }
   return async state => {
+    body.style.setProperty('--frame', String(state.local));
     for (const plate of plates) if (plate.getAttribute('src') !== state.footage) plate.src = state.footage;
     if (poses.length) body.dataset.pose = poses.findLast(([,frame]) => frame<=state.local)[0];
     if (draw) await draw(state);

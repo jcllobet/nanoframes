@@ -74,12 +74,13 @@ export function compile(film) {
   const positions = new Map();
   const resolved = scenes.map(scene => {
     requireValue(typeof scene.id === 'string' && /^[a-zA-Z][\w-]*$/.test(scene.id) && !positions.has(scene.id), `invalid or duplicate scene id: ${scene.id}`);
-    requireValue(typeof scene.src === 'string' && scene.src.endsWith('.html'), `${scene.id}: scene src must be a local .html document; put optional seekable JavaScript in motion`);
+    const footageOnly = scene.src === undefined && scene.footage !== undefined;
+    requireValue(footageOnly || (typeof scene.src === 'string' && scene.src.endsWith('.html')), `${scene.id}: supply a local .html src or footage`);
     const duration = frames(scene.duration, `${scene.id}.duration`, 1);
     const start = placed(scene, positions, [...positions.values()].at(-1)?.end ?? 0);
     const footage = scene.footage ? { src: scene.footage.src, trim: frames(scene.footage.trim ?? 0, `${scene.id}.trim`) } : null;
     if (footage) requireValue(typeof footage.src === 'string' && footage.src.length, `${scene.id}: missing footage src`);
-    const row = { id: scene.id, src: scene.src, props: scene.props ?? {}, start, duration, end: start + duration, footage };
+    const row = { id: scene.id, src: scene.src ?? null, props: scene.props ?? {}, start, duration, end: start + duration, footage };
     if (scene.motion !== undefined) {
       requireValue(typeof scene.motion === 'string' && /\.m?js$/.test(scene.motion), `${scene.id}: motion must be a local .js or .mjs module`);
       row.motion = scene.motion;

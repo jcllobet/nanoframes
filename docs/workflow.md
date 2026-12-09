@@ -1,6 +1,6 @@
 # Framework CLI recipes
 
-No agent, agency checkout, account or API key is required. Film modules execute trusted local code. For customer intake, direction and editorial review, use the separate `nano-video-agency` repository.
+Use any command independently. Film modules execute trusted local code. Run `node cli.mjs help COMMAND` for its options.
 
 ## Start a runnable film
 
@@ -13,20 +13,26 @@ nf init /tmp/my-film
 cd /tmp/my-film
 ```
 
-`init` requires a **new** directory. It creates a runnable shot plan, HTML scenes, CSS and an optional motion module. See [HTML storyboards and motion](html-scenes.md). The existing optional `--brief`, `--script` and `--brand` flags still copy caller-supplied files byte-for-byte. The framework supplies no creative documents by default and never reads them to render a film.
+`init` creates a new directory containing `film.mjs` and `title.html`. The optional `--brief`, `--script` and `--brand` flags copy the supplied files alongside them.
 
 ## Check and sample an edit
 
-From a starter film directory, with the `nf` function above:
+From the starter directory:
 
 ```sh
 nf check film.mjs --json
-nf inspect film.mjs > out/before.json
-# Edit the duration of run in edit/shot-plan.json.
-nf inspect film.mjs --against out/before.json
-nf sample film.mjs --frames pair:-1,pair,pair:12 --out out/sample-v2
-nf rough film.mjs --from pair:-6 --to pair:6 --out out/join-v2.mp4
+nf inspect film.mjs > before.json
+nf sample film.mjs --frames title,title:6,title:12 --out out/fade
+nf rough film.mjs --from title --to title:18 --out out/opening.mp4
 ```
+
+After changing the duration in `film.mjs`, `nf inspect film.mjs --against before.json` shows which placements moved. For a sound edit, play the affected range with its mix. For a change to a picture, inspect that frame or crop a decoded frame with FFmpeg:
+
+```sh
+ffmpeg -v error -i out/opening.mp4 -vf "select=eq(n\,12),crop=240:120:120:72" -frames:v 1 out/detail.png
+```
+
+`still`, `sample`, `boards`, `rough`, and `render` accept `--timeout SECONDS`. The default is 30 seconds for stage navigation, setup, and each draw. Zero disables these deadlines. A full export can run as long as needed. The export prints its frame count and elapsed time.
 
 - `check` exits nonzero on diagnostics. Its JSON contains `ok`, `film`, and `diagnostics` with `path`, `code`, and `message`. It checks reserved film, scene, footage and audio keys, compiles placements, loads configured speech cues, and checks declared asset paths. Scene `props` remain open. It does not run scene code, discover assets referenced dynamically by JS/CSS, or verify media decodes. Every command that compiles a film rejects unknown reserved keys. Only `check` preflights all declared scene assets; `boards` still skips motion modules.
 - `inspect --against` compares a saved **resolved plan** with the current one, without drawing. Changed start/duration, placement of audio, scene order and props are visible. Unchanged paths do not prove that source, media, voice or pixels are unchanged. For edited pixels use `sample`, then compare recorded exports when needed.
@@ -58,7 +64,7 @@ nf speech media/narration/take-01.wav --dir . --words media/narration/take-01.wo
 
 Local transcription requires a separately installed `whisper-cli` (whisper.cpp) and compatible model. Nothing downloads automatically. Alternatively use `--words /path/to/aligned.json` instead of `--model`: e.g. `{"words":[{"word":"Four","start":0.1,"end":0.4}]}`. For filmed speech run `speech` on the original local video with its audio. `edit/speech.json` keeps one track per project-relative source path, with its hash, text, words, and normalization counts. Word times are **source seconds**, not scene frames. Verify recognition and timing by listening; neither ASR nor import verifies the approved script was spoken.
 
-Add the sound explicitly to the `audio` array in `edit/shot-plan.json`, e.g. `{"src":"media/narration/take-01.wav","scene":"run","at":0,"duration":80}` for an 80-frame take in a film at least that long. Set duration from the actual take. A palette edit needs no re-recording. A new take needs a new alignment.
+Add the sound to the `audio` array in `film.mjs`, e.g. `{src:"media/narration/take-01.wav", scene:"title", duration:48}` for a 48-frame take. Set duration from the actual take. A palette edit needs no re-recording. A new take needs a new alignment.
 
 ### Keep captions and cutaways on the spoken word
 
@@ -84,7 +90,7 @@ Style `.nf-caption` and `.nf-cutaway` in `page/styles.css`. The same overlay is 
 ## Rough cut, evidence and master
 
 ```sh
-nf still film.mjs --frame 48 --out out/style-frame.png
+nf still film.mjs --frame 12 --out out/style-frame.png
 nf rough film.mjs --out out/rough-v1.mp4
 nf review out/rough-v1.mp4 --film film.mjs
 nf render film.mjs --out out/master-v1.mp4

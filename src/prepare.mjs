@@ -23,7 +23,7 @@ export async function prepare(root, plan, first, end, samples, scale = 1) {
     if (scene.end <= first || end <= scene.start) continue;
     const selected = samples?.filter(frame => frame >= scene.start && frame < scene.end);
     if (selected && !selected.length) continue;
-    await inside(root, scene.src);
+    if (scene.src) await inside(root, scene.src);
     if (!scene.footage) continue;
     version ??= (await run('ffmpeg', ['-version'])).split('\n')[0];
     const file = await inside(root, scene.footage.src);

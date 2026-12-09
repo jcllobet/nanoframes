@@ -12,7 +12,7 @@ Pick the iOS capture pathway that matches what already exists for the app:
 
 ## Pathway 1: Recording an existing iOS app (`phone-harness` / iPhone Mirroring)
 
-When the app is already installed on a real iPhone, drive the interaction cleanly through macOS **iPhone Mirroring** (for example with [`phone-harness`](https://github.com/phone-harness/phone-harness)) while recording the mirrored window to MP4. Import the clip into the film project's `assets/` and mount it inside a Nanoframes phone shell via `<img data-footage>` and `footage: { src, trim }` in `edit/shot-plan.json` (see [Authoring contract](authoring.md)). You can still pair real app footage with `kits/ios/` for surrounding Lock Screen, iMessage, or notification beats.
+When the app is already installed on a real iPhone, drive the interaction cleanly through macOS **iPhone Mirroring** (for example with [`phone-harness`](https://github.com/phone-harness/phone-harness)) while recording the mirrored window to MP4. Import the clip into the film project's `assets/` and mount it inside a Nanoframes phone shell via `<img data-footage>` and `footage: { src, trim }` in `film.mjs` (see [Authoring contract](authoring.md)). You can still pair real app footage with `kits/ios/` for surrounding Lock Screen, iMessage, or notification beats.
 
 ## Pathway 2: Reusable iOS Liquid Glass Kit (`kits/ios/`)
 

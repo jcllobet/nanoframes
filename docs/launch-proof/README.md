@@ -2,7 +2,7 @@
 
 [Before: cut to the detail](before.mp4) · [After: push into the detail](hero.mp4) · [After, decoded at 390 px wide](phone.png)
 
-Both 3.5-second films use the same local [picture](board.png): a 2× Chromium capture of `boards` output for the real starter. The `pair/counted` frame is 62 in that film. We do not redraw the number or generate another board for the close-up. In [board.html](board.html), the image scales about a point inside the mint `4`. The surrounding crop changes; that point does not. The [revision](after.mjs) adds only a transform track. It lands on the same CSS pose as [the original](before.mjs).
+Both 3.5-second films use the same local [picture](board.png): a 2× Chromium capture of `boards` output for the [two-shot example](../worked-edit/before/film.mjs). The `pair/counted` frame is 62 in that film. We do not redraw the number or generate another board for the close-up. In [board.html](board.html), the image scales about a point inside the mint `4`. The surrounding crop changes; that point does not. The [revision](after.mjs) adds only a transform track. It lands on the same CSS pose as [the original](before.mjs).
 
 ## Protect one pose
 
