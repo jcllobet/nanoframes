@@ -1,3 +1,5 @@
 Make or edit the video the user wants. If the direction is open, choose a story from the available material or invent one. Ask for a missing input when the request depends on it. Choose your own tools. Check the finished picture and sound against the intent, then deliver the playable file.
 
+For narration, decide who is speaking, to whom, and why the line matters. Give the listener time to see a reveal or absorb a number. When the brief leaves the voice engine open, prefer ElevenLabs v3 for expressive reads if available. Listen to the take in the cut and redo any line that feels rushed or forced. [Voice direction](sound/README.md#voice)
+
 The [README](README.md) lists optional rendering helpers, examples, and sounds.

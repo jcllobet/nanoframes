@@ -2,6 +2,14 @@
 
 Pick a sound for something the viewer should notice. A dry click can mark a button press. For a closing door, the latch from the original recording may fit the room better than a studio hit. Leave space around dialogue.
 
+## Voice
+
+Give the narrator someone to talk to. For the puzzle reveal, picture a storyteller beside one listener, sharing a secret. For the museum board, picture a colleague explaining a surprising result. Let the choice of speaker and the wording carry most of the emotion.
+
+ElevenLabs v3 (`eleven_v3`) can interpret a cue at the moment the delivery changes. Try “You press in the last piece. [softly] Then you switch off the lamp. [long pause] That's when the second picture wakes up.” Generate connected lines together so the thought carries across sentences. If the blackout needs a precise hold, adjust the silence in the edit. For a local voice such as Kokoro, send just the spoken words and shape the pause in the edit. Caption the words you hear and time them to the finished take. [ElevenLabs prompting guide](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices)
+
+## Effects and music
+
 **Find a sound.** The checkout includes 111 FLAC effects and 48 instrumental MP3s. From the repository root, search either catalog for just the files that fit. These queries select a shutter by action and a music bed by mood.
 
 ```sh
