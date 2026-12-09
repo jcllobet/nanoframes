@@ -1,7 +1,23 @@
 # Nanoframes
 
-Give an agent [the prompt](AGENTS.md), your brief, any source material, and a workspace where it can make the video. The brief defines the result. The agent chooses the tools and the process.
+Open this directory in a coding agent, give it your source material, and describe the video you want. Its [entire instruction](AGENTS.md) is twelve words.
 
-For example, “Cut this interview to 30 seconds. Keep the speaker’s last sentence intact and deliver a square video with captions.”
+Try “Make the eclipse last eight seconds. Hold totality for one second, add a soft chime as the sun reappears, and save it as `film.mp4`.”
+
+## Render the example
+
+From the checkout, run this with Bash, Python 3, and FFmpeg with libx264 on your path:
+
+```sh
+./render 24 eclipse.mp4 python3 examples/eclipse.py
+```
+
+[Watch the five-second film](examples/eclipse.mp4) · [Edit its source](examples/eclipse.py)
+
+## Bring your own frames
+
+`render [-a soundtrack] FPS OUTPUT.mp4 COMMAND [ARG ...]` runs your frame producer and streams its stdout straight into one encoder. Emit a sequence of complete PNG, JPEG, or binary PPM images of the same format and dimensions. Frame order is playback order. FPS may be a fraction such as `30000/1001`.
+
+The output is H.264. With `-a`, the helper uses ffprobe to measure the finished picture, then pads or trims the audio to match and copies the encoded video into the MP4. The destination is replaced only after a successful export. For a footage edit, the agent can work directly with the source in any editor.
 
 [Earlier renderer, examples, and media library](https://github.com/jcllobet/nanoframes/tree/4514514)
