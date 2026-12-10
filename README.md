@@ -44,6 +44,17 @@ The update example uses a terminal window, a camera move and a before-and-after 
 ./render -a examples/update/narration.flac 24 update.mp4 node browser/frames.mjs examples/update.html 960x540@2 0:468
 ```
 
+### Show a command and its result
+
+[`kits/terminal.js`](kits/terminal.js) draws typed input and recorded output from a clock. It does not execute the displayed command. `codeLines` preserves literal source lines and their numbers; `cueAt` selects the active caption, source line or callout. Seek directly to any frame, including a frame before the command starts.
+
+[Watch **Ask the file**](examples/terminal.mp4) · [Edit the example](examples/terminal.html). The same cue that says “Ninety-six frames” lights up the `nb_frames` output that proves it. From the repository root:
+
+```sh
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,r_frame_rate -of default=nw=1 examples/beats.mp4 > examples/terminal/probe.txt
+./render -a examples/terminal/narration.flac 24 examples/terminal.mp4 node browser/frames.mjs examples/terminal.html 960x540 0:255
+```
+
 ## Look at the cut
 
 `sheet [-w WORDS.txt] FILM [SHEET.png]` lays twelve evenly spaced frames, the first and last included, into one picture. It reports the film's size, frame rate, duration, loudness and true peak. Give it the narration text to get the speaking rate.
