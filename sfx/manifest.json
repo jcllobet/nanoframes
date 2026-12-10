@@ -1,7 +1,7 @@
 {
   "rate": 48000,
   "channels": 2,
-  "usage": "Place an effect with {src, scene, at, gain}, where at = event frame - round(hit * fps). Suggested gains sit ~8 dB under -20 dBFS narration. CC0 entries include direct URLs for one-command fetch via `nanoframes sfx get <slug>`.",
+  "usage": "Files are relative to this catalog. Hit is the audible accent in seconds from the start. Gain is a suggested linear multiplier under narration.",
   "effects": {
     "imessage-sent": {
       "file": "imessage-sent.flac",

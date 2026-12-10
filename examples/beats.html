@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Two tones, two beats</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #f5f1e7; color: #242a29; }
+  svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+  text { font: 20px "Helvetica Neue", Arial, sans-serif; }
+  .title { font: 72px Georgia, serif; letter-spacing: -3px; }
+  .tick { font: 18px ui-monospace, monospace; }
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="heading description">
+  <text class="title" id="heading" x="64" y="106">Two tones, two beats.</text>
+  <text id="description" x="68" y="159">Hear 220 Hz and 222 Hz together. The sound swells twice a second.</text>
+  <text x="68" y="239">Amplitude</text>
+  <path d="M68 272H892 M68 354H892" fill="none" stroke="#d7d4ca"/>
+  <path id="area" fill="#c6d9cd"/>
+  <path id="envelope" fill="none" stroke="#225948" stroke-width="4"/>
+  <path d="M68 436H892" stroke="#626b65"/>
+  <g text-anchor="middle">
+    <text class="tick" x="68" y="472">0 s</text>
+    <text class="tick" x="274" y="472">0.25</text>
+    <text class="tick" x="480" y="472">0.50</text>
+    <text class="tick" x="686" y="472">0.75</text>
+    <text class="tick" x="892" y="472">1 s</text>
+  </g>
+  <g id="cursor">
+    <path d="M0 259V436" stroke="#b53f1d" stroke-width="2"/>
+    <circle id="level" r="8" fill="#b53f1d" stroke="#f5f1e7" stroke-width="3"/>
+  </g>
+</svg>
+<script>
+  const y = seconds => 436 - 164 * Math.abs(Math.cos(2 * Math.PI * seconds));
+  const curve = Array.from({ length: 413 }, (_, i) =>
+    `${i === 0 ? 'M' : 'L'}${68 + 2 * i} ${y(i / 412)}`).join(' ');
+  document.querySelector('#envelope').setAttribute('d', curve);
+  document.querySelector('#area').setAttribute('d', `${curve} V436 H68 Z`);
+
+  window.draw = frame => {
+    const seconds = (frame % 24) / 24;
+    document.querySelector('#cursor').setAttribute('transform', `translate(${68 + 824 * seconds} 0)`);
+    document.querySelector('#level').setAttribute('cy', y(seconds));
+  };
+  window.draw(0);
+</script>
+</html>

@@ -1,9 +1,0 @@
-{
-  "size": [960, 540],
-  "fps": 24,
-  "scenes": [
-    { "id": "run", "src": "scenes/run.html", "duration": 48, "poses": { "copies": 0 } },
-    { "id": "pair", "after": "run", "src": "scenes/pair.html", "duration": 48, "poses": { "symbol": 0, "counted": 14, "explained": 28 }, "motion": "scenes/pair-motion.js" }
-  ],
-  "audio": []
-}

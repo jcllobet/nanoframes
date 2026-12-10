@@ -1,5 +1,7 @@
-# Working on Nanoframes
+Make or edit the video the user wants. If the direction is open, choose a story from the available material or invent one. Ask for a missing input when the request depends on it. Choose your own tools. Check the finished picture and sound against the intent, then deliver the playable file.
 
-Start with [README.md](README.md) for installation and CLI use, [docs/authoring.md](docs/authoring.md) for timeline units and [docs/html-scenes.md](docs/html-scenes.md) for the required HTML scene format. Use [docs/workflow.md](docs/workflow.md) for framework CLI recipes. Brief-first production skills and customer review belong to the separate `nano-video-agency` repository. Verify a new project with `init`, `rough`, `review`, `render`, and `audit` in a temporary directory. Keep workflow tools and third-party reference measurements outside `src/`. Keep the renderer independent of the example and of HyperFrames. Use trusted local film modules only.
+When showing software, use the product as your visual reference. For a PR or update, follow the diff to the affected screen. Capture the running app or recreate the view from its components, styles, copy or screenshots. Show the action and its actual result. If the product is fictional and has no reference, choose a plausible platform and use its familiar controls, navigation and interactions.
 
-Use `npm test` for the real Chromium + FFmpeg check. After changes to capture, mixing or timing, render `example/film.mjs`, inspect frame 231, and check `ffprobe -v error -show_streams film.mp4`. Do not commit local customer films, GSAP bundles, footage caches or intermediate frames. The committed `film.mp4` is built from this repository's own `example/` project.
+For narration, decide who is speaking, to whom, and why the line matters. Give the listener time to see a reveal or absorb a number. When the brief leaves the voice engine open, prefer ElevenLabs v3 for expressive reads if available. Listen to the take in the cut and redo any line that feels rushed or forced. [Voice direction](sound/README.md#voice)
+
+The [README](README.md) lists optional rendering helpers, examples, and sounds.
