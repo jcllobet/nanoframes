@@ -2,6 +2,8 @@ Make or edit the video the user wants. If the direction is open, choose a story 
 
 When showing software, use the product as your visual reference. For a PR or update, follow the diff to the affected screen. Capture the running app or recreate the view from its components, styles, copy or screenshots. Show the action and its actual result. If the product is fictional and has no reference, choose a plausible platform and use its familiar controls, navigation and interactions.
 
+If you’re going to zoom in, record or render the scene at a high enough resolution that the close-up stays sharp. When you switch to a closer view, keep the thing people were looking at near the same spot on screen so it’s easy to follow. After something changes, give people time to see what happened. Check that they can read the important detail on the screen they’ll watch it on.
+
 For narration, decide who is speaking, to whom, and why the line matters. Give the listener time to see a reveal or absorb a number. When the brief leaves the voice engine open, prefer ElevenLabs v3 for expressive reads if available. Listen to the take in the cut and redo any line that feels rushed or forced. [Voice direction](sound/README.md#voice)
 
 The [README](README.md) lists optional rendering helpers, examples, and sounds.
