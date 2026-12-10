@@ -38,10 +38,10 @@ Append a scale, as in `960x540@2`, to film the same layout at twice the detail. 
 
 `kits/motion.js` holds motion written as functions of time, so any frame can be drawn on its own: a damped spring, a camera path between keyframes, a curved pointer path, a tap ripple, a masked text reveal, and helpers that aim the camera at a measured element. `kits/effects.css` adds a wipe, an iris, a push and a focus pull driven by CSS variables. `kits/macos` and `kits/ios` draw familiar window, terminal, phone and system chrome as HTML strings.
 
-The update example uses a terminal window, a camera move and a before-and-after wipe to show one change in twelve seconds. Its before and after are real captures of [one small label](examples/update/detail.html) at each scale. [HTML source](examples/update.html) · [Watch](examples/update.mp4)
+The update example uses a terminal window, a camera move and a before-and-after wipe to show one change in twenty seconds. Its before and after are real captures of [one small label](examples/update/detail.html) at each scale. The scenes and captions follow the timing of the recorded narration, an ElevenLabs v3 voice. [HTML source](examples/update.html) · [Watch with sound](examples/update.mp4)
 
 ```sh
-./render 24 update.mp4 node browser/frames.mjs examples/update.html 960x540@2 0:288
+./render -a examples/update/narration.flac 24 update.mp4 node browser/frames.mjs examples/update.html 960x540@2 0:468
 ```
 
 ## Look at the cut

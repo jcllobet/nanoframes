@@ -17,13 +17,14 @@
   .mac-term-body b { color: #5df577; font-weight: 400; }
   .mac-term-body u { text-decoration: none; background: #e2e8f0; color: #1c1e26; }
   #compare { padding: 44px 64px 0; }
-  #plate { position: relative; width: 720px; height: 405px; margin-top: 22px; border: 1px solid #d7d4ca; border-radius: 10px; overflow: hidden; }
+  #plate { position: relative; width: 640px; height: 360px; margin-top: 22px; border: 1px solid #d7d4ca; border-radius: 10px; overflow: hidden; }
   #plate img { position: absolute; inset: 0; width: 100%; height: 100%; }
   #edge { position: absolute; top: 0; bottom: 0; width: 2px; background: #b53f1d; }
-  #labels { position: absolute; left: 808px; top: 132px; display: grid; gap: 14px; }
+  #labels { position: absolute; left: 728px; top: 132px; display: grid; gap: 14px; }
   #labels span { opacity: 0.35; }
   #end code { display: inline-block; margin-top: 34px; padding: 16px 22px; border-radius: 10px; background: #242a29; color: #f5f1e7; font: 19px ui-monospace, monospace; }
   #end code b { color: #f0b07a; font-weight: 400; }
+  #caption { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: 19px; color: #3d4441; }
 </style>
 <section id="title">
   <div class="kicker">Nanoframes update</div>
@@ -32,7 +33,7 @@
 </section>
 <section id="terminal"><div id="camera"></div></section>
 <section id="compare">
-  <div class="kicker">The same label, enlarged three times</div>
+  <div class="kicker">The same label, enlarged</div>
   <div id="plate">
     <img src="update/soft.png" alt="The label captured at 240 by 135">
     <img id="sharp" class="nf-wipe" src="update/sharp.png" alt="The label captured at twice that scale">
@@ -45,6 +46,7 @@
   <h2>Add @2 to the size.</h2>
   <code>node browser/frames.mjs scene.html 960x540<b>@2</b> 0:96</code>
 </section>
+<div id="caption"></div>
 <script type="module">
   import { cameraToAnchor, cameraTransform, clamp01, easeInOut, maskReveal } from '../kits/motion.js';
   import { terminalWindow } from '../kits/macos/macos.js';
@@ -55,7 +57,13 @@
   const typed = camera.querySelector('#typed');
   const result = camera.querySelector('#result');
   const sections = Object.fromEntries(['title', 'terminal', 'compare', 'end'].map(id => [id, document.querySelector('#' + id)]));
-  const spans = { title: [0, 2.4], terminal: [2.4, 6], compare: [6, 9.2], end: [9.2, 12] };
+  const spans = { title: [0, 3.3], terminal: [3.3, 8.8], compare: [8.8, 15.9], end: [15.9, 19.5] };
+  const spoken = [
+    [0.4, 3.04, 'Close-ups in Nanoframes now stay sharp.'],
+    [3.6, 8.4, 'Add a scale to the frame size, and the same scene is captured at twice the detail.'],
+    [9.1, 14.94, 'Here is one small label, enlarged. First as it was, then at double scale.'],
+    [16.2, 18.76, 'To use it, add @2 to the size.'],
+  ];
 
   typed.innerHTML = `<b>%</b> ${command}`;
   const box = typed.getBoundingClientRect();
@@ -66,17 +74,18 @@
     for (const [id, [from, to]] of Object.entries(spans)) {
       sections[id].style.opacity = t < from || t >= to ? 0 : clamp01((t - from) / 0.25) * (id === 'end' ? 1 : clamp01((to - t) / 0.25));
     }
-    sections.title.style.opacity = t < 2.4 ? clamp01((2.4 - t) / 0.25) : 0;
+    sections.title.style.opacity = t < 3.3 ? clamp01((3.3 - t) / 0.25) : 0;
+    document.querySelector('#caption').textContent = spoken.find(([from, to]) => t >= from && t < to + 0.3)?.[2] ?? '';
     Object.assign(document.querySelector('#lede').style, maskReveal(t, 0.5));
 
-    const letters = Math.round(clamp01((t - 2.8) / 1.5) * command.length);
+    const letters = Math.round(clamp01((t - 3.7) / 1.5) * command.length);
     typed.innerHTML = `<b>%</b> ${command.slice(0, letters)}${letters < command.length ? '<u>&nbsp;</u>' : ''}`;
-    result.style.opacity = t >= 4.5 ? 1 : 0;
-    camera.style.transform = cameraTransform(t, [{ at: 4.7, scale: 1, x: 0, y: 0 }, { at: 5.4, ...close }]);
+    result.style.opacity = t >= 6.6 ? 1 : 0;
+    camera.style.transform = cameraTransform(t, [{ at: 6.8, scale: 1, x: 0, y: 0 }, { at: 7.5, ...close }]);
 
-    const reveal = easeInOut((t - 7) / 1.1);
+    const reveal = easeInOut((t - 13.47) / 1);
     document.querySelector('#sharp').style.setProperty('--covered', `${(1 - reveal) * 100}%`);
-    document.querySelector('#edge').style.left = `${reveal * 718}px`;
+    document.querySelector('#edge').style.left = `${reveal * 638}px`;
     document.querySelector('#edge').style.opacity = reveal > 0 && reveal < 1 ? 1 : 0;
     document.querySelector('#was').style.opacity = reveal < 0.5 ? 1 : 0.35;
     document.querySelector('#now').style.opacity = reveal >= 0.5 ? 1 : 0.35;
