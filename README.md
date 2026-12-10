@@ -32,6 +32,26 @@ ffmpeg -v error -f lavfi \
 ./render -a tones.wav 24 beats.mp4 node browser/frames.mjs examples/beats.html 960x540 0:96
 ```
 
+Append a scale, as in `960x540@2`, to film the same layout at twice the detail. A close-up cropped from those frames stays sharp. A page can import scripts and read data from files beside it, and a local file that fails to load stops the capture with its path.
+
+## Borrow a move or a frame
+
+`kits/motion.js` holds motion written as functions of time, so any frame can be drawn on its own: a damped spring, a camera path between keyframes, a curved pointer path, a tap ripple, a masked text reveal, and helpers that aim the camera at a measured element. `kits/effects.css` adds a wipe, an iris, a push and a focus pull driven by CSS variables. `kits/macos` and `kits/ios` draw familiar window, terminal, phone and system chrome as HTML strings.
+
+The update example uses a terminal window, a camera move and a before-and-after wipe to show one change in twelve seconds. Its before and after are real captures of [one small label](examples/update/detail.html) at each scale. [HTML source](examples/update.html) · [Watch](examples/update.mp4)
+
+```sh
+./render 24 update.mp4 node browser/frames.mjs examples/update.html 960x540@2 0:288
+```
+
+## Look at the cut
+
+`sheet [-w WORDS.txt] FILM [SHEET.png]` lays twelve evenly spaced frames, the first and last included, into one picture. It reports the film's size, frame rate, duration, loudness and true peak. Give it the narration text to get the speaking rate.
+
+```sh
+./sheet update.mp4
+```
+
 ## Edit existing footage
 
 The included movies are ordinary media files. For example, take two seconds from the middle of the scored film, keeping its sound, then inspect a frame a quarter-second into the cut.

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Close-ups stay sharp</title>
+<link rel="stylesheet" href="../kits/effects.css">
+<link rel="stylesheet" href="../kits/macos/macos.css">
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #f5f1e7; color: #242a29; font: 20px "Helvetica Neue", Arial, sans-serif; }
+  section { position: absolute; inset: 0; opacity: 0; }
+  h1 { margin: 0; font: 72px Georgia, serif; letter-spacing: -3px; }
+  h2 { margin: 0; font: 40px Georgia, serif; letter-spacing: -1.2px; }
+  .kicker { font: 15px ui-monospace, monospace; letter-spacing: 0.4px; color: #626b65; }
+  #title, #end { padding: 168px 64px 0; }
+  #title p, #end p { margin: 22px 0 0 4px; max-width: 640px; line-height: 1.4; }
+  #camera { position: absolute; inset: 0; transform-origin: center; }
+  .mac-term-body { font-size: 17px; }
+  .mac-term-body b { color: #5df577; font-weight: 400; }
+  .mac-term-body u { text-decoration: none; background: #e2e8f0; color: #1c1e26; }
+  #compare { padding: 44px 64px 0; }
+  #plate { position: relative; width: 720px; height: 405px; margin-top: 22px; border: 1px solid #d7d4ca; border-radius: 10px; overflow: hidden; }
+  #plate img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #edge { position: absolute; top: 0; bottom: 0; width: 2px; background: #b53f1d; }
+  #labels { position: absolute; left: 808px; top: 132px; display: grid; gap: 14px; }
+  #labels span { opacity: 0.35; }
+  #end code { display: inline-block; margin-top: 34px; padding: 16px 22px; border-radius: 10px; background: #242a29; color: #f5f1e7; font: 19px ui-monospace, monospace; }
+  #end code b { color: #f0b07a; font-weight: 400; }
+</style>
+<section id="title">
+  <div class="kicker">Nanoframes update</div>
+  <h1>Close-ups stay sharp.</h1>
+  <p id="lede">Frame capture now takes a scale, so a scene drawn at 960 × 540 can be filmed at twice the detail.</p>
+</section>
+<section id="terminal"><div id="camera"></div></section>
+<section id="compare">
+  <div class="kicker">The same label, enlarged three times</div>
+  <div id="plate">
+    <img src="update/soft.png" alt="The label captured at 240 by 135">
+    <img id="sharp" class="nf-wipe" src="update/sharp.png" alt="The label captured at twice that scale">
+    <div id="edge"></div>
+  </div>
+  <div id="labels" class="kicker"><span id="was">240x135</span><span id="now">240x135@2</span></div>
+</section>
+<section id="end">
+  <div class="kicker">To use it</div>
+  <h2>Add @2 to the size.</h2>
+  <code>node browser/frames.mjs scene.html 960x540<b>@2</b> 0:96</code>
+</section>
+<script type="module">
+  import { cameraToAnchor, cameraTransform, clamp01, easeInOut, maskReveal } from '../kits/motion.js';
+  import { terminalWindow } from '../kits/macos/macos.js';
+
+  const command = 'node browser/frames.mjs scene.html 960x540@2 0:96';
+  const camera = document.querySelector('#camera');
+  camera.innerHTML = terminalWindow({ title: 'zsh', x: 120, y: 110, w: 720, h: 300, lines: ['<span id="typed"></span>', '<span id="result">96 frames, each 1920 × 1080</span>'] });
+  const typed = camera.querySelector('#typed');
+  const result = camera.querySelector('#result');
+  const sections = Object.fromEntries(['title', 'terminal', 'compare', 'end'].map(id => [id, document.querySelector('#' + id)]));
+  const spans = { title: [0, 2.4], terminal: [2.4, 6], compare: [6, 9.2], end: [9.2, 12] };
+
+  typed.innerHTML = `<b>%</b> ${command}`;
+  const box = typed.getBoundingClientRect();
+  const close = cameraToAnchor({ x: box.left / 960, y: box.top / 540, w: box.width / 960, h: box.height / 540 }, 1.25, [960, 540]);
+
+  window.draw = frame => {
+    const t = frame / 24;
+    for (const [id, [from, to]] of Object.entries(spans)) {
+      sections[id].style.opacity = t < from || t >= to ? 0 : clamp01((t - from) / 0.25) * (id === 'end' ? 1 : clamp01((to - t) / 0.25));
+    }
+    sections.title.style.opacity = t < 2.4 ? clamp01((2.4 - t) / 0.25) : 0;
+    Object.assign(document.querySelector('#lede').style, maskReveal(t, 0.5));
+
+    const letters = Math.round(clamp01((t - 2.8) / 1.5) * command.length);
+    typed.innerHTML = `<b>%</b> ${command.slice(0, letters)}${letters < command.length ? '<u>&nbsp;</u>' : ''}`;
+    result.style.opacity = t >= 4.5 ? 1 : 0;
+    camera.style.transform = cameraTransform(t, [{ at: 4.7, scale: 1, x: 0, y: 0 }, { at: 5.4, ...close }]);
+
+    const reveal = easeInOut((t - 7) / 1.1);
+    document.querySelector('#sharp').style.setProperty('--covered', `${(1 - reveal) * 100}%`);
+    document.querySelector('#edge').style.left = `${reveal * 718}px`;
+    document.querySelector('#edge').style.opacity = reveal > 0 && reveal < 1 ? 1 : 0;
+    document.querySelector('#was').style.opacity = reveal < 0.5 ? 1 : 0.35;
+    document.querySelector('#now').style.opacity = reveal >= 0.5 ? 1 : 0.35;
+  };
+</script>
