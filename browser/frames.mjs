@@ -2,10 +2,10 @@ import { resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { pathToFileURL } from 'node:url';
 
-const usage = 'node browser/frames.mjs PAGE WIDTHxHEIGHT FRAME|START:END';
+const usage = 'node browser/frames.mjs PAGE WIDTHxHEIGHT[@SCALE] FRAME|START:END';
 
 function selection(size, range) {
-  const dimensions = /^(\d+)x(\d+)$/.exec(size);
+  const dimensions = /^(\d+)x(\d+)(?:@([1-4]))?$/.exec(size);
   const frames = /^(\d+)(?::(\d+))?$/.exec(range);
   if (!dimensions || !frames) throw new Error(usage);
   const width = Number(dimensions[1]);
@@ -15,21 +15,25 @@ function selection(size, range) {
   if (![width, height, start, end].every(Number.isSafeInteger) || width < 1 || height < 1 || end <= start) {
     throw new Error('Use positive viewport dimensions and a nonempty frame range with an exclusive end.');
   }
-  return { viewport: { width, height }, start, end };
+  return { viewport: { width, height }, scale: Number(dimensions[3] ?? 1), start, end };
 }
 
-async function* capture(input, { viewport, start, end }) {
+async function* capture(input, { viewport, scale, start, end }) {
   const { chromium } = await import('playwright-core');
   const chrome = process.env.CHROME_PATH;
-  const browser = await chromium.launch(chrome ? { executablePath: chrome } : { channel: 'chrome' });
+  const browser = await chromium.launch({ ...(chrome ? { executablePath: chrome } : { channel: 'chrome' }), args: ['--allow-file-access-from-files'] });
   try {
     const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setDeviceMetricsOverride', { ...viewport, deviceScaleFactor: scale, mobile: false });
     let scriptError;
     page.on('pageerror', error => { scriptError ??= error; });
+    page.on('requestfailed', request => {
+      if (request.url().startsWith('file:')) scriptError ??= new Error(`${request.failure()?.errorText ?? 'Failed'} loading ${request.url()}`);
+    });
     const url = /^https?:\/\//i.test(input) ? input : pathToFileURL(resolve(input)).href;
     const response = await page.goto(url, { timeout: 0 });
     if (response && !response.ok()) throw new Error(`${response.status()} loading ${url}`);
-    const cdp = await page.context().newCDPSession(page);
     for (let frame = start; frame < end; frame++) {
       try {
         await page.evaluate(async index => {
