@@ -55,6 +55,24 @@ ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames
 ./render -a examples/terminal/narration.flac 24 examples/terminal.mp4 node browser/frames.mjs examples/terminal.html 960x540 0:255
 ```
 
+### Keep subtitles near the bottom
+
+Link `kits/subtitles.css` and put `<p class="nf-subtitle"><span></span></p>` inside the positioned video stage. Set the span's `textContent` from the active cue; empty cues have no background. The last line stays 4% above the bottom as earlier lines wrap upward. Use `--nf-subtitle-bottom` to clear important UI, or `<strong>` for a spoken emphasis. The terminal example uses this kit.
+
+### Record a real interaction
+
+For a visible product change, choose whether the action, its result, or matched before and after takes explain it best. Prepare a Playwright page on an authorized preview with safe sample data. `kits/record-ui.js` works with the pinned Playwright in `browser/` (install its recorder once with `cd browser && npx playwright-core install ffmpeg`). It records the actual viewport, not a reconstruction:
+
+```js
+await recordUI(page, 'after.webm', async page => {
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await page.getByText('Changes saved').waitFor();
+  await page.waitForTimeout(1000);
+});
+```
+
+Start from the same viewport and state on both revisions for a comparison. Never record private accounts or unrelated tabs.
+
 ## Look at the cut
 
 `sheet [-w WORDS.txt] FILM [SHEET.png]` lays twelve evenly spaced frames, the first and last included, into one picture. It reports the film's size, frame rate, duration, loudness and true peak. Give it the narration text to get the speaking rate.
