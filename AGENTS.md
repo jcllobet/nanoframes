@@ -6,4 +6,6 @@ If you’re going to zoom in, record or render the scene at a high enough resolu
 
 For narration, decide who is speaking, to whom, and why the line matters. Give the listener time to see a reveal or absorb a number. When the brief leaves the voice engine open, prefer ElevenLabs v3 for expressive reads if available. Listen to the take in the cut and redo any line that feels rushed or forced. [Voice direction](sound/README.md#voice)
 
+Use an existing sound effect or piece of music if it fits the scene, or make your own with whatever tools you choose. A short script can give a switch its particular click, or you can compose a few notes that begin just as the picture changes.
+
 The [README](README.md) lists optional rendering helpers, examples, and sounds.
