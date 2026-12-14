@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>She moved · Intro Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f7;color:#14151f;font:26px 'Helvetica Neue',Arial,sans-serif;overflow:hidden}
+header,main,footer{position:absolute}header{inset:38px 62px auto;display:flex;align-items:center;font-size:30px;font-weight:600;letter-spacing:-1px;gap:12px}header img{width:47px}header small{margin-left:auto;font:18px ui-monospace,monospace;letter-spacing:0;color:#435249}
+main{inset:116px 62px 120px;border-radius:20px;overflow:hidden;background:white;box-shadow:0 10px 38px #1919230a}
+main img{position:absolute;visibility:hidden}#line{position:absolute;height:5px;border-radius:9px;background:#128a3f;transform-origin:left center}footer{inset:auto 50px 40px;text-align:center;font-size:34px;letter-spacing:-.7px}
+</style>
+<header><img src="mark.svg">Intro Desk<small>Sample data · simulated report</small></header>
+<main><img id="row" src="row.png"><img id="blank" src="choices.png"><img id="filled" src="flag.png"><img id="saved" src="flagged.png"><div id="line"></div></main>
+<footer></footer>
+<script src="flag.js"></script>
+<script>
+const ease=u=>(1-Math.cos(Math.PI*Math.min(1,Math.max(0,u))))/2;
+window.draw=frame=>{
+  const t=frame/24, move=ease((t-7.5)/.83), down=ease((t-9.16)/.65);
+  const [image,width,x,y,z]=t<6.45?[row,756,220,75,2.7+.2*ease(t/6)]:
+    t<11.38?[t<7.02?blank:filled,560,280,144+move*286+down*126,1.98]:
+    [saved,756,224,85,2.73+.16*ease((t-14)/6)];
+  const dx=578-x*z,dy=242-y*z;
+  for(const node of document.querySelectorAll('main img'))node.style.visibility=node===image?'visible':'hidden';
+  Object.assign(image.style,{width:width*z+'px',transform:`translate(${dx}px,${dy}px)`});
+  const target=[[2.45,4.35,116,100,114],[4.65,6.32,116,122,82],[7,7.58,58,197,173],[8.46,9.23,38,476,199],[9.83,11.23,394,651,124],[11.72,13.87,119,124,101],[14.15,16.2,116,100,115]].find(([s,e])=>t>=s&&t<e);
+  line.style.opacity=target?1:0;
+  if(target){const [s,e,l,b,w]=target;Object.assign(line.style,{left:dx+l*z+'px',top:dy+b*z+'px',width:w*z+'px',transform:`scaleX(${ease((t-s)/.29)})`})}
+  document.querySelector('footer').textContent=cues.findLast(([s,e])=>t>=s&&t<e+.14)?.[2]??'';
+};
+</script>

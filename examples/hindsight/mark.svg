@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 20 20" fill="none">
+  <title>hindsight</title>
+  <g transform="translate(10 10) scale(0.234) translate(-51 -51)">
+    <path d="M41 12A29 29 0 0 1 64.44 58.08L68.50 62.13A8 8 0 0 1 75.65 64.33L87.67 76.36A8 8 0 0 1 76.36 87.67L64.33 75.65A8 8 0 0 1 62.13 68.50L58.08 64.44A29 29 0 1 1 41 12Z" fill="#37352f"/>
+    <rect x="29.3" y="32" width="6.4" height="16" rx="3.2" fill="#ffffff"/>
+    <rect x="46.3" y="32" width="6.4" height="16" rx="3.2" fill="#ffffff"/>
+  </g>
+</svg>

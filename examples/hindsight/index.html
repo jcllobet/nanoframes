@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Three lines · Hindsight</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edeaff;color:#211d33;font:26px 'Helvetica Neue',Arial,sans-serif;overflow:hidden}
+header,main,footer,#end{position:absolute}header{inset:44px 68px auto;display:flex;align-items:center;font-size:30px;font-weight:600;letter-spacing:-1px;gap:8px}header img{width:44px}header small{margin-left:auto;font:18px ui-monospace,monospace;letter-spacing:0}
+main{inset:140px 68px 144px;overflow:hidden;border-radius:22px;box-shadow:0 12px 40px #33236812;background:white}
+main img{position:absolute;transform-origin:0 0;width:880px}#focus{position:absolute;background:#fff175;mix-blend-mode:multiply;transform-origin:left center;border-radius:5px}
+footer{inset:auto 50px 42px;text-align:center;font-size:34px;letter-spacing:-.7px}
+#end{inset:0;display:grid;place-content:center;text-align:center;justify-items:center;gap:20px;padding-bottom:70px;background:#edeaff}
+#end img{width:130px}h1{font-size:105px;line-height:1;letter-spacing:-7px;margin:0}p{font:italic 48px Georgia;margin:12px 0}
+</style>
+<header><img src="mark.svg">hindsight<small>octo-org / lines</small></header>
+<main><img id="changes" src="commit-changes.jpg"><img id="thread" src="commit-conversation.jpg"><div id="focus"></div></main>
+<div id="end"><img src="mark.svg"><h1>hindsight</h1><p>Why is this line here?</p></div><footer></footer>
+<script src="hindsight.js"></script>
+<script>
+const ease = u => (1-Math.cos(Math.PI*Math.max(0, Math.min(1,u))))/2;
+const shots = [
+  [0,0,327,429,3.55], [2,0,326,429,3.7], [3,0,386,195,2.38],
+  [4.1,0,339,160,3], [4.55,1,339,160,3], [5.65,1,396,242,2.58],
+  [8.9,1,396,244,2.66], [10.82,1,396,244,2.66],
+  [11.22,0,330,431,3.5], [12.49,0,330,431,3.5], [12.92,1,354,380,2.96],
+  [15.3,1,354,380,3.04], [16.12,1,440,265,1.38]
+];
+window.draw = frame => {
+  const t=frame/24, k=shots.findLastIndex(([at])=>at<=t), [a,tab,x,y,z]=shots[k];
+  const [b,next,X,Y,Z]=shots[k+1]??shots[k], p=ease((t-a)/(b-a||1));
+  const scale=z+(Z-z)*p, left=572-(x+(X-x)*p)*scale, top=218-(y+(Y-y)*p)*scale;
+  for(const image of document.querySelectorAll('main img')) image.style.transform=`translate(${left}px,${top}px) scale(${scale})`;
+  thread.style.opacity=p<.5?tab:next;
+  const mark=[[.24,2,239,424,89,13],[3.62,4.62,173,140,64,16],[5.85,10.6,200,229,383,14],[11.3,12.5,263,436,127,11],[13.2,15.4,235,379,88,13]].find(([start,stop])=>t>=start&&t<stop);
+  const bar=document.querySelector('#focus');bar.style.display=mark?'block':'none';
+  if(mark){const [start,stop,mx,my,w,h]=mark;Object.assign(bar.style,{left:left+mx*scale+'px',top:top+my*scale+'px',width:w*scale+'px',height:h*scale+'px',transform:`scaleX(${ease((t-start)/.32)})`})}
+  end.style.opacity=ease((t-16.35)/.48);
+  document.querySelector('footer').textContent=cues.find(([s,e])=>t>=s&&t<e+.14)?.[2]??'';
+};
+</script>
