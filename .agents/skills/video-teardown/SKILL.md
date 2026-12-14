@@ -74,5 +74,3 @@ Use only the notes you need. For a detailed handoff, two optional files are:
 - `style.json`: describe the reusable edit. Include type size and placement, overlays, transitions, palette, rhythm and sound cues. Cite the times you checked. Note any uncertain or unmeasured details.
 
 For a quick study, a few time-coded observations are enough. State what to try in the new film and why. Use your own footage, voice, words, music, colors and brand. Keep reference media and transcripts out of Git. A reference is not permission to reuse its assets.
-
-Adapted from o11's `ostack-video-teardown` skill and measurement code, revision `40dabec`. See [license](LICENSE).
