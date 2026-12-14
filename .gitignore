@@ -6,3 +6,5 @@ __pycache__/
 .env
 research/
 *.sheet.png
+/examples/claude-code/*
+!/examples/claude-code/README.md

@@ -1,19 +1,36 @@
 # Editing the examples
 
-Each HTML file draws one frame at a time. Open the linked script to change captions and timing. The FLAC beside it is the finished audio mix. Render from the repo root after the [browser setup](../README.md#try-one-frame).
+Render from the repo root after the [browser setup](../README.md#try-one-frame). The [launch catalog](../docs/launches.md) is for creative references. The examples below show how to implement individual techniques.
 
-**Hindsight.** The [Changes](hindsight/commit-changes.jpg) and [Conversation](hindsight/commit-conversation.jpg) captures are from the same sample commit in `hindsight` at `73cc4c63`, under `docs/assets/screenshots`. The film cuts between them. The yellow emphasis is editorial. Read the prompt and the scanner change before editing [the narration cues](hindsight/hindsight.js).
+## Replication: Claude Code
 
-**Intro Desk.** The repo had no product screenshots. The [launch](intro-desk/index.html) and [contact update](intro-desk/flag.html) use the actual Svelte components from `intro-desk` at `ce60d55`, not a logged-in session. The flag UI matches PR #71 (`451e692`). The company, contact and request are fictional. No message was sent.
+[Agent View](claude-code/README.md) follows the same character from a small terminal icon to a lasso swing and back. The local reconstruction includes layered SVG art, a simulated terminal, six synthesized sound layers and a frame-by-frame comparison.
 
-To repeat the capture, mount `ContactRow`, `Dialog`, `IntroSheet` and `FlagSheet` with `src/app.css` and the local fonts. Replace the desk context with a sample contact and in-memory actions. Click **I can introduce** or **Details wrong?**. Capture the row, the sheet and the resulting row at 3×. A request isn't an introduction. A flag isn't a correction. The components show both distinctions. [Launch cues](intro-desk/intro.js) · [Update cues](intro-desk/flag.js)
+## Many to one
 
-These three films use local Kokoro voices and original synthesized scores. The marks and product captures belong to their respective products. These cuts predate [reference study](../docs/launches.md). The [launch catalog](launches.json) preserves o11's metadata and adds tags and file hashes. It does not grant permission to reuse the films.
+[Introducing agent view in Claude Code](https://videos.cleantake.dev/product-demo/claude/e2a31e2f/video.mp4#t=7.5,24) makes a feature visible before it explains the controls. From 7.5–14s, scattered terminals get pulled into one window. At 16s the window is centered. Around 18–23s the view moves close enough to see a task ask for input and get a reply. The camera stops gathering things just when the viewer needs to read. These are observations from sampled frames, not Anthropic’s production files.
+
+**Try the edit:** Can twelve samples of a five-second eclipse tell you whether the sun ever disappeared? The [scene](between/index.html) gathers scattered prints into the actual `sheet` layout. It holds on frames 54 and 64, then reveals frame 60 from the original clip. Frame numbers start at zero.
 
 ```sh
-./render -a examples/intro-desk/intro.flac 24 intro.mp4 node browser/frames.mjs examples/intro-desk/index.html 1280x720 0:481
-./render -a examples/intro-desk/flag.flac 24 flag.mp4 node browser/frames.mjs examples/intro-desk/flag.html 1280x720 0:493
+python3 examples/between/render.py between.mp4
 ```
+
+The [build script](between/render.py) extracts the images, synthesizes the score and renders 14 seconds. No reference assets or downloads are needed. In the scene, change `snap` to start all twelve slides at once. Compare that with the staggered version: can you still follow the order? The notes in `score()` land as each slide settles. Change their spacing too if you want to keep them in sync.
+
+## Product capture
+
+**[Hindsight](hindsight.mp4).** The [Changes](hindsight/commit-changes.jpg) and [Conversation](hindsight/commit-conversation.jpg) captures are from the same sample commit in `hindsight` at `73cc4c63`, under `docs/assets/screenshots`. The film cuts between them. The yellow emphasis is editorial. Read the prompt and the scanner change before editing [the narration cues](hindsight/hindsight.js).
+
+The FLAC contains the Kokoro narration and synthesized score. The mark and screenshots belong to Hindsight.
+
+```sh
+./render -a examples/hindsight/hindsight.flac 24 hindsight.mp4 node browser/frames.mjs examples/hindsight/index.html 1280x720 0:509
+```
+
+**When login blocks capture.** For Intro Desk, we mounted the real Svelte components with the app’s CSS and fonts, a fictional contact and in-memory actions. Capture the row, the open form and the saved state at 3×. Label the simulation. Show what changed: saving a flag asks the team to check the record; it does not correct the contact details.
+
+## Explainers
 
 **Ask the file.** The [terminal](terminal.html) displays recorded output. Refresh it from the real clip before changing any numbers. `96 ÷ 24 = 4` describes the clip, not the explainer.
 

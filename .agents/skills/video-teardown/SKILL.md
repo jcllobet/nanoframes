@@ -1,13 +1,15 @@
 ---
 name: video-teardown
-description: Study a reference film before making a launch video, or break down an edit, its hook, pacing, framing, typography and sound. Use for a local clip or a selected launch catalog film. Not needed to check the technical validity of an export.
+description: Study a launch film or reverse engineer a video into a close, editable copy. Use for shot-by-shot replication, 1:1 reconstruction, matching artwork, motion and sound, or comparing a rebuild to the original. Skip routine export validation.
 compatibility: Python 3.9+, ffmpeg and ffprobe. The catalog CLI uses Node 22.18+ and curl.
 license: MIT
 ---
 
 # Study a reference film
 
-Start with a creative question. How does the film explain a workflow without a voiceover? When does the viewer see the payoff? How does the camera keep a small detail legible?
+**Reverse engineer a video into a close copy, match 1:1 or fix drift?** Follow [Replicate a reference](replicate.md). Skip the search for other films, not the search for missing artwork. An analysis-only request stops at the study.
+
+**Making a new film?** Start with a creative question. How does the film explain a workflow without a voiceover? When does the viewer see the payoff? How does the camera keep a small detail legible?
 
 These are instruments, not a workflow. Choose your own criteria. Inspect the source, combine functions or write your own analysis. Study your own draft the same way. If the numbers contradict the pictures, investigate.
 
@@ -64,7 +66,7 @@ timeline(film, 'rhythm.svg', start=1, end=6, cuts=[c['time'] for c in cuts])
 
 The SVG aligns eight stills with 100 ms measurements and any supplied cut markers. Luma scales to the selected range; compare numeric samples, not chart heights, between films. For a closer look try a narrow range or write your own experiment: mask the subtitles, blur to test visual hierarchy, or slow a transition. Keep experiments local and preserve the original.
 
-## Turn observations into an edit
+## Transfer techniques to a new film
 
 Use only the notes you need. For a detailed handoff, two optional files are:
 

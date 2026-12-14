@@ -36,7 +36,9 @@ node launch.mjs fetch ${film.slug} "$work"
 film="$work/${film.path.split('/').at(-1)}.mp4"
 python3 .agents/skills/video-teardown/teardown.py "$film" "$work/study"
 
-Study the film before you script. Watch it through with sound if possible. Use the video-teardown skill for timed frames, scene changes and audio levels. Check the opening, each change of purpose and the ending closely.
+For a 1:1 rebuild, follow .agents/skills/video-teardown/replicate.md instead of adapting the film.
+
+For a new film, study the reference before you script. Watch it through with sound if possible. Use the video-teardown skill for timed frames, scene changes and audio levels. Check the opening, each change of purpose and the ending closely.
 
 Note what the viewer learns at each beat, how long the shot holds, what enters and leaves, and where the sound changes the meaning. Look at type, framing, movement and cuts. Cite the moments that support your observations and say what you couldn't inspect.
 

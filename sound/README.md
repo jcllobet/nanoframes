@@ -21,6 +21,8 @@ Paths are relative to each catalog. An effect’s `hit` is the accent time in se
 
 For a location recording, search by material and action, such as “wooden latch closing,” and check the individual recording’s license and credit. [Freesound](https://freesound.org/) · [Kenney](https://kenney.nl/assets/interface-sounds)
 
+**Build a score from a reference.** [Sound design](../.agents/skills/sound-design/SKILL.md) includes optional Python instruments to separate sustained tones from attacks, measure pitch and energy, and synthesize new layers. With NumPy available, try `python3 .agents/skills/sound-design/synth.py cue.wav` for a four-second whistle, plucked strings and a rope crack.
+
 **Make a sound.** Two tones with a short attack and a decaying tail make a soft chime. Change the frequencies to tune it and the decay to shorten the ring.
 
 ```sh
