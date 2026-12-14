@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Between frames</title>
+<style>body{margin:0}canvas{display:block;width:100%}</style>
+<canvas width="1920" height="1080"></canvas>
+<script>
+const c = document.querySelector('canvas').getContext('2d');
+const paper = '#f2efe5', ink = '#070c18', red = '#d43e18';
+const sheet = new Image(), full = new Image();
+sheet.src = 'sheet.png';
+full.src = '60.png';
+const ready = Promise.all([sheet.decode(), full.decode()]);
+const samples = Array.from({length: 12}, (_, i) => Math.floor(i * 119 / 11));
+const scattered = [
+  [-705,-269,-.21], [-269,-338,.12], [235,-285,-.13], [752,-282,.28],
+  [-875,98,.09], [-367,-2,-.18], [308,46,.24], [831,56,-.11],
+  [-701,422,.32], [-166,364,-.12], [245,406,.17], [741,370,-.32]
+];
+const mix = (a,b,u) => a+(b-a)*u;
+const ease = x => .5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
+function type(s,x,y,size,color=ink,mono=false) {
+  c.fillStyle=color;
+  c.textAlign='center';
+  c.font=mono ? `${size}px Menlo, monospace` : `italic ${size}px Georgia, serif`;
+  c.letterSpacing=mono ? '1px' : `${-.053*size}px`;
+  c.fillText(s,x,y);
+}
+function slide(i,x,y,scale,angle,alpha) {
+  c.save();
+  c.globalAlpha=alpha;
+  c.translate(x,y);
+  c.rotate(angle);
+  c.scale(scale,scale);
+  c.shadowBlur=22*scale;
+  c.shadowOffsetY=9*scale;
+  c.shadowColor='#27221330';
+  c.fillStyle='#fffcf6';
+  c.fillRect(-240,-162,480,324);
+  c.shadowColor='transparent';
+  if(i===12) c.drawImage(full,-232,-154,464,261);
+  else c.drawImage(sheet,i%4*480,Math.floor(i/4)*270,480,270,-232,-154,464,261);
+  type(String(samples[i] ?? 60).padStart(3,'0'),0,148,37,i===12 ? red : ink,true);
+  c.restore();
+}
+window.draw = async frame => {
+  await ready;
+  const t=frame/30, progress=(a,b)=>ease((t-a)/(b-a));
+  const focus=progress(5.2,6.12), split=progress(8.15,9.12);
+  c.fillStyle=paper;
+  c.fillRect(0,0,1920,1080);
+  c.save();
+  c.translate(960,591);
+  c.scale(1+1.23*focus,1+1.23*focus);
+  for(let i=0;i<12;i++) {
+    const [x,y,angle]=scattered[i];
+    const column=i%4-1.5, row=Math.floor(i/4)-1;
+    const arrive=progress(1.48+i*.082,2.38+i*.082);
+    const snap=progress(2.85+i*.105,3.55+i*.105);
+    const hero=i===5 || i===6;
+    const start=i===0 ? 1 : arrive;
+    const dx=mix(mix(0,x,arrive),column*416,snap);
+    const dy=mix(mix(0,y,arrive),row*284,snap);
+    const scale=mix(mix(i===0?2.16:.14,1.24,arrive),.83,snap);
+    slide(i,dx+Math.sign(column)*split*530,dy,scale,mix(0,angle,arrive)*(1-snap),start*(hero?1:1-focus));
+  }
+  c.restore();
+  const reveal=progress(8.31,9.46);
+  if(reveal) slide(12,960,588,.42+2.01*reveal,-.12*(1-reveal),reveal);
+  function title(s,a,b,y=113) {
+    c.globalAlpha=progress(a,a+.32)*(1-progress(b,b+.28));
+    type(s,960,y,91);
+    c.globalAlpha=1;
+  }
+  title('Did we catch totality?',-.32,1.48,155);
+  title('12 samples. 120 frames.',3.77,5.01);
+  title('Look between them.',5.98,7.86,184);
+  title('There it is.',9.17,11.12,139);
+  c.globalAlpha=progress(11.25,11.56);
+  c.fillStyle=ink;
+  c.fillRect(0,0,1920,1080);
+  c.globalAlpha=progress(11.56,11.89);
+  type('A sample can miss the moment.',960,577,101,paper);
+  c.globalAlpha=1;
+};
+</script>

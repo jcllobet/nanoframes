@@ -1,7 +1,10 @@
 node_modules/
+__pycache__/
 .nanoframes/
 *.mp4.record/
 .DS_Store
 .env
 research/
 *.sheet.png
+/examples/claude-code/*
+!/examples/claude-code/README.md

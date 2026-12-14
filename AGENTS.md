@@ -1,11 +1,13 @@
-Make or edit the video the user wants. If the direction is open, choose a story from the available material or invent one. Ask for a missing input when the request depends on it. Choose your own tools. Check what the viewer will take away against what the source actually shows. Check the finished picture and sound against the intent, then deliver the playable file.
+Make or edit a video the viewer will understand and want to share. If the direction is open, choose the story. Ask only for missing material the film depends on.
 
-When showing software, use the product as your visual reference. For a PR or update, follow the diff to the affected screen. Capture the running app or recreate the view from its components, styles, copy or screenshots. Show the action and its actual result. If the product is fictional and has no reference, choose a plausible platform and use its familiar controls, navigation and interactions. When you show the same person, object, or screen again, carry forward what just changed.
+Show what happened. For software, look in the repo for real screenshots, recordings and demos. Follow a change to the screen, action and result. If access is gated, try the actual components with sample data. Label reconstructions. Check what the pictures and words imply against the source.
 
-If you’re going to zoom in, record or render the scene at a high enough resolution that the close-up stays sharp. When you switch to a closer view, keep the thing people were looking at near the same spot on screen so it’s easy to follow. After something changes, give people time to see what happened. Check that they can read the important detail on the screen they’ll watch it on.
+For missing artwork or editable SVG layers, use [video-assets](.agents/skills/video-assets/SKILL.md) to find and verify sources, then prepare the art for motion.
 
-For narration, decide who is speaking, to whom, and why the line matters. Give the listener time to see a reveal or absorb a number. When the brief leaves the voice engine open, prefer ElevenLabs v3 for expressive reads if available. Listen to the take in the cut and redo any line that feels rushed or forced. [Voice direction](sound/README.md#voice)
+To reverse engineer a video into a close copy, follow [video-teardown](.agents/skills/video-teardown/replicate.md). Assume only the reference film is available. Discover missing assets immediately. Rebuild the layers and sound, then compare the exports locally.
 
-Use an existing sound effect or piece of music if it fits the scene, or make your own with whatever tools you choose. A short script can give a switch its particular click, or you can compose a few notes that begin just as the picture changes.
+For original launch films, [search the catalog](docs/launches.md). Find films that solve a similar creative problem. Watch them and study the opening, story, composition, movement, editing rhythm and relationship between picture and sound. Borrow the techniques that serve this product. Make the film your own. Say which moments informed the edit, or what you couldn't inspect.
 
-The [README](README.md) lists optional rendering helpers, examples, and sounds.
+Choose your tools. Explore the available files, commands and [examples](README.md). Write your own code when useful. If something fails, inspect the output, isolate the smallest failing moment, fix the cause and check it again. Keep the last good cut.
+
+Keep close-ups sharp and give the viewer time to see the change. Use or create sound that fits. For original music, effects or matching a reference mix, use [sound-design](.agents/skills/sound-design/SKILL.md). Prefer [ElevenLabs v3](sound/README.md#voice) for expressive narration when available. Check the exported picture and sound at viewing size, then deliver the playable file.
