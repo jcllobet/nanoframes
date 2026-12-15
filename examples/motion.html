@@ -12,24 +12,16 @@
 </style>
 <main>
   <header><h1 data-nf="per-word-rise">From notes to a plan</h1></header>
-  <p>&gt; <span data-nf="typed-prompt">Group these tasks by owner.</span></p>
+  <p>&gt; <span data-nf="typed-prompt" data-nf-start="30" data-nf-end="90">Group these tasks by owner.</span></p>
   <section>
-    <figure data-nf="before-after-wipe">
+    <figure data-nf="before-after-wipe" data-nf-start="75">
       <div>Write · Review · Publish</div>
       <div>Ari: Write · Kit: Review and publish</div>
     </figure>
   </section>
 </main>
 <script type="module">
-  import { mountMotion } from '../kits/hyperframes.js';
-  const rise = mountMotion(document.querySelector('header'), 5);
-  const type = mountMotion(document.querySelector('p'), 2);
-  const wipe = mountMotion(document.querySelector('section'), 2.5);
-  window.draw = frame => {
-    const seconds = frame / 30;
-    rise(seconds);
-    type(seconds - 1);
-    wipe(seconds - 2.5);
-  };
+  import { mountComponents } from '../kits/components.js';
+  window.draw = mountComponents(document, { fps: 30, frames: 150 });
   window.draw(149);
 </script>

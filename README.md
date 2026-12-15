@@ -80,7 +80,14 @@ For product demos, look for screenshots or recordings that match the revision. I
 
 For sound, browse the [111 effects and 48 music tracks](sound/README.md#effects-and-music) in the checkout.
 
-For inspiration, [search 485 launch films](docs/launches.md) by what happens on screen. The catalog and [time-coded notes](examples/observations.json) work offline with Node.js 22.18+. The videos are hosted separately.
+Nanoframes has two separate catalogs. Both searches work offline with Node.js 22.18+.
+
+| Catalog | What to use it for | Search |
+| --- | --- | --- |
+| [Launch videos](examples/launches.json) | Study the pacing, story and composition of 485 films. | `node launch.mjs search "code diff"` |
+| [Components](kits/components.json) | Find a technique for a shot among 104 selections. Use `--native` for the eight that run directly. | `node kits/component-catalog.mjs --native zoom` |
+
+The [launch video guide](docs/launches.md) covers [time-coded notes](examples/observations.json) and downloads. The videos are hosted separately. The [component kit](#animate-text-and-comparisons) needs no video downloads.
 
 ```sh
 node launch.mjs search "code diff"
@@ -124,14 +131,14 @@ This captures the highlighted fix at 12 seconds. `@2` doubles each pixel dimensi
 
 ## Animate text and comparisons
 
-The [motion catalog](kits/catalog.json) keeps the 104 selections from the CleanTake review of 448 Hyperframes 0.9.23 items, in 12 categories. The original descriptions and preview notes describe Hyperframes, not the native adaptations. [Search offline](kits/catalog.mjs) with Node 22.18+. Only results with `data-nf` run in Nanoframes. Other results are references for designing your own shot, not install commands.
+The [component catalog](kits/components.json) covers 12 categories. [Search](kits/component-catalog.mjs) for a shot by name or purpose. Results with `data-nf` describe the native behavior. Reference-only results are design ideas, not install commands. The source links and original preview notes document the review of 448 Hyperframes items.
 
 ```sh
-node kits/catalog.mjs zoom
-node kits/catalog.mjs --native
+node kits/component-catalog.mjs zoom
+node kits/component-catalog.mjs --native
 ```
 
-[Text and comparison](examples/motion.html) shows word rise, typing and a wipe. [Product motion](examples/product-motion.html) shows focus blur, a cursor, anchored zoom, count-up and a camera push. These eight [Hyperframes](https://github.com/heygen-com/hyperframes/tree/12906e0bfba41b72d9aad83d6a98c0c8943e5682/registry) adaptations need no GSAP or network access.
+[Text and comparison](examples/motion.html) shows word rise, typing and a wipe. [Product motion](examples/product-motion.html) shows focus blur, a cursor, anchored zoom, count-up and a camera push. Both run with just the Nanoframes kit. No external runtime, catalog or network access is needed to render.
 
 ```sh
 work=$(./workspace motion-demo)
@@ -139,15 +146,16 @@ work=$(./workspace motion-demo)
 ./render 30 "$work/product.mp4" node browser/frames.mjs examples/product-motion.html 1280x720 0:120
 ```
 
-In your HTML, put `data-nf="per-word-rise"` or `data-nf="typed-prompt"` on a plain text element. For `data-nf="before-after-wipe"`, give the container a size and two aligned children, before then after. Mount once on their parent and seek in seconds, including when you jump back to an earlier frame:
+In your HTML, put `data-nf="per-word-rise"` or `data-nf="typed-prompt"` on a plain text element. For `data-nf="before-after-wipe"`, give the container a size and two aligned children, before then after. Mount once and let the frame producer call `window.draw(frame)`:
 
 ```js
-import { mountMotion } from './kits/hyperframes.js';
-const seek = mountMotion(document.querySelector('main'), 5);
-window.draw = frame => seek(frame / 30);
+import { mountComponents } from './kits/components.js';
+window.draw = mountComponents(document, { fps: 30, frames: 150 });
 ```
 
-Keep [hyperframes.js](kits/hyperframes.js), [motion.js](kits/motion.js) and the [Hyperframes license](kits/HYPERFRAMES-LICENSE) together when copying the kit.
+Use the same frame rate as `render`. For a multi-shot film, pass the frame relative to the start of the shot. Use `data-nf-start="30" data-nf-end="90"` to run a component on frames 30 through 89. Outside that interval it holds its first or last state. A one-frame interval shows the completed state.
+
+Copy [components.js](kits/components.js), [motion.js](kits/motion.js) and the [source license](kits/HYPERFRAMES-LICENSE) together. Run `bash browser/test.sh` to verify frame capture and all native components.
 
 ## Export and inspect
 

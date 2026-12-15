@@ -56,3 +56,5 @@ if node browser/frames.mjs "$work/module.html" 161x91 1 > /dev/null 2>"$work/err
   exit 1
 fi
 grep -q 'steps.js' "$work/error"
+
+node browser/components.test.mjs
