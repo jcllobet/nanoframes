@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Product motion · Nanoframes</title>
+<style>
+  body { margin: 0; background: #f7f4ed; color: #172f32; font-family: system-ui, sans-serif; }
+  main { height: 100vh; display: grid; align-content: center; gap: 3vw; margin: 0 9vw; }
+  h1 { font-size: 4.8vw; letter-spacing: -.05em; margin: 0; }
+  figure { margin: 0; overflow: hidden; border-radius: 1.5vw; }
+  section { background: white; font-size: 2.8vw; display: flex; align-items: center; justify-content: space-between; padding: 6vw; }
+  strong { display: grid; place-items: center; width: 23vw; padding: 1.8vw 0; border-radius: 1vw; background: #94dcc3; }
+  footer { text-align: center; font-size: 2vw; }
+</style>
+<main>
+  <header><h1 data-nf="focus-blur-resolve">One download for the whole shoot</h1></header>
+  <figure>
+    <div data-nf="ui-focus-zoom" data-point="0.79 0.5">
+      <section data-nf="agent-cursor" data-point="0.79 0.5">
+        <span><b data-nf="count-up">24</b> clips selected</span>
+        <strong>Download</strong>
+      </section>
+    </div>
+  </figure>
+  <footer><div data-nf="push-in">Demo · Sample footage</div></footer>
+</main>
+<script type="module">
+  import { mountMotion } from '../kits/hyperframes.js';
+  const seek = mountMotion(document.querySelector('main'), 4);
+  const label = document.querySelector('strong');
+  window.draw = frame => {
+    const seconds = frame / 30;
+    seek(seconds);
+    label.textContent = seconds >= 1.35 ? 'shoot.zip' : 'Download';
+    document.querySelector('section span').style.opacity = Math.max(0, Math.min(1, (1.45 - seconds) / 0.25));
+  };
+  window.draw(119);
+</script>

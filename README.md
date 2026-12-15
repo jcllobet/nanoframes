@@ -124,11 +124,19 @@ This captures the highlighted fix at 12 seconds. `@2` doubles each pixel dimensi
 
 ## Animate text and comparisons
 
-[Render the motion example](examples/motion.html) to see three [Hyperframes](https://github.com/heygen-com/hyperframes/tree/12906e0bfba41b72d9aad83d6a98c0c8943e5682/registry/components) components adapted to the Nanoframes frame clock. No GSAP or network access is needed.
+The [motion catalog](kits/catalog.json) keeps the 104 selections from the CleanTake review of 448 Hyperframes 0.9.23 items, in 12 categories. The original descriptions and preview notes describe Hyperframes, not the native adaptations. [Search offline](kits/catalog.mjs) with Node 22.18+. Only results with `data-nf` run in Nanoframes. Other results are references for designing your own shot, not install commands.
+
+```sh
+node kits/catalog.mjs zoom
+node kits/catalog.mjs --native
+```
+
+[Text and comparison](examples/motion.html) shows word rise, typing and a wipe. [Product motion](examples/product-motion.html) shows focus blur, a cursor, anchored zoom, count-up and a camera push. These eight [Hyperframes](https://github.com/heygen-com/hyperframes/tree/12906e0bfba41b72d9aad83d6a98c0c8943e5682/registry) adaptations need no GSAP or network access.
 
 ```sh
 work=$(./workspace motion-demo)
 ./render 30 "$work/motion.mp4" node browser/frames.mjs examples/motion.html 1280x720 0:150
+./render 30 "$work/product.mp4" node browser/frames.mjs examples/product-motion.html 1280x720 0:120
 ```
 
 In your HTML, put `data-nf="per-word-rise"` or `data-nf="typed-prompt"` on a plain text element. For `data-nf="before-after-wipe"`, give the container a size and two aligned children, before then after. Mount once on their parent and seek in seconds, including when you jump back to an earlier frame:

@@ -10,6 +10,8 @@ To reverse engineer a video into a close copy, follow [video-teardown](.agents/s
 
 For original launch films, [search the catalog](docs/launches.md). Find films that solve a similar creative problem. Watch them and study the opening, story, composition, movement, editing rhythm and relationship between picture and sound. Borrow the techniques that serve this product. Make the film your own. Say which moments informed the edit, or what you couldn't inspect.
 
+For motion, search `node kits/catalog.mjs --native` for executable components and `node kits/catalog.mjs <term>` for design references. Use `data-nf` only for native results. See [the examples](README.md#animate-text-and-comparisons).
+
 Choose your tools. Explore the available files, commands and [examples](README.md). Write your own code when useful. If something fails, inspect the output, isolate the smallest failing moment, fix the cause and check it again. Keep the last good cut.
 
 Keep close-ups sharp and give the viewer time to see the change. Use or create sound that fits. For original music, effects or matching a reference mix, use [sound-design](.agents/skills/sound-design/SKILL.md). Prefer [ElevenLabs v3](sound/README.md#voice) for expressive narration when available. Check the exported picture and sound at viewing size, then deliver the playable file.
