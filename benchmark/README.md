@@ -18,7 +18,8 @@ The first trial used these jobs. **They are now examples, not unseen tests.** Do
 Use narrated H.264/AAC MP4s at 24 fps with captions in the picture. The first three tasks requested 20–32 seconds at 1280×720. The fixed edit requested 255 frames at 960×540. Keep editable sources. With Python 3.11+, FFmpeg and ffprobe:
 
 ```sh
-python3 benchmark/pair.py first.mp4 second.mp4 third.mp4 trial-01
+work=$(./workspace)
+python3 benchmark/pair.py first.mp4 second.mp4 third.mp4 "$work/trial-01"
 ```
 
 Omit the third input for a pair. This decodes the cuts, checks streams, average frame rate, non-silent audio and matching dimensions, strips metadata and rejects identical remuxes. It does **not** check speech, captions, exact brief requirements or truth.

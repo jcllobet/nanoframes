@@ -21,22 +21,24 @@ Paths are relative to each catalog. An effect’s `hit` is the accent time in se
 
 For a location recording, search by material and action, such as “wooden latch closing,” and check the individual recording’s license and credit. [Freesound](https://freesound.org/) · [Kenney](https://kenney.nl/assets/interface-sounds)
 
-**Build a score from a reference.** [Sound design](../.agents/skills/sound-design/SKILL.md) includes optional Python instruments to separate sustained tones from attacks, measure pitch and energy, and synthesize new layers. With NumPy available, try `python3 .agents/skills/sound-design/synth.py cue.wav` for a four-second whistle, plucked strings and a rope crack.
+**Build a score from a reference.** [Sound design](../.agents/skills/sound-design/SKILL.md) includes optional Python instruments to separate sustained tones from attacks, measure pitch and energy, and synthesize new layers. With NumPy available, try `python3 .agents/skills/sound-design/synth.py "$(./workspace)/cue.wav"` for a four-second whistle, plucked strings and a rope crack.
 
 **Make a sound.** Two tones with a short attack and a decaying tail make a soft chime. Change the frequencies to tune it and the decay to shorten the ring.
 
 ```sh
+work=$(./workspace)
 ffmpeg -v error -f lavfi \
   -i 'aevalsrc=0.16*(sin(2*PI*880*t)+0.3*sin(2*PI*1760*t))*exp(-6*t):s=48000:d=0.9' \
-  -af 'afade=t=in:d=0.008,afade=t=out:st=0.82:d=0.08' chime.wav
+  -af 'afade=t=in:d=0.008,afade=t=out:st=0.82:d=0.08' "$work/chime.wav"
 ```
 
 **Place it.** In the included eclipse, sunlight first reappears at frame 62. At 24 fps and 48 kHz, that is sample 124,000. From the repository root, add the cue to the silent film while copying the encoded picture:
 
 ```sh
-ffmpeg -v error -i examples/eclipse.mp4 -i chime.wav \
+work=$(./workspace)
+ffmpeg -v error -i examples/eclipse.mp4 -i "$work/chime.wav" \
   -af 'aresample=48000,adelay=124000S:all=1,apad' \
-  -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -t 5 eclipse-chime.mp4
+  -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -t 5 "$work/eclipse-chime.mp4"
 ```
 
 Substitute `sound/glass.flac` for `chime.wav` to audition the sourced cue. For an effect with a lead-in, start it earlier so its audible hit lands on the action. If the film already has dialogue or music, mix the delayed cue into that track with `amix` and listen to the result in context.
