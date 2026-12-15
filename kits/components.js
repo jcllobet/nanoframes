@@ -1,8 +1,3 @@
-/**
- * Adapted from the HeyGen Hyperframes registry items named in motionComponents
- * at 12906e0bfba41b72d9aad83d6a98c0c8943e5682. Copyright 2026 HeyGen, Inc. Apache-2.0 (HYPERFRAMES-LICENSE).
- * Adapted to the Nanoframes frame clock, motion helpers and the scene's own typography.
- */
 import { cameraToAnchor, cameraTransform, clamp01, easeInOut, easeOut, pointerArc, tapPulse } from './motion.js';
 
 function wordUnits(line) {
