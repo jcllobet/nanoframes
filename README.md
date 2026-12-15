@@ -1,32 +1,86 @@
-# Nanoframes
+<h1 align="center">Nanoframes</h1>
 
-Open this folder in a coding agent and ask for a film. Give it a product repo, a question or footage to edit. [The prompt](AGENTS.md) leaves the tools and the cut up to the agent.
+<p align="center">
+  <strong>Turn your last commit into a product video.</strong><br>
+  Your coding agent renders the MP4 locally. You keep the editable project.
+</p>
 
-**Try:** “Show me why I shouldn't delete these three lines.”
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#examples">Examples</a> ·
+  <a href="docs/launches.md">485 launch films</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
 
-**Replication example: [Claude Code’s Agent View](examples/claude-code/README.md).** See how a cowboy hat, a lasso and six sound layers bring scattered terminals into one view. The study is public; the editable reconstruction stays local. [Try the same edit](examples/README.md#many-to-one) with different material.
+<p align="center">
+  <a href="https://github.com/jcllobet/nanoframes/raw/refs/heads/main/examples/hindsight.mp4">
+    <img src="docs/hindsight-demo.gif" alt="Hindsight demo showing the three lines that keep a parser from dropping the last line of a file">
+  </a>
+</p>
 
-## Local projects
+<p align="center">
+  <strong>Hindsight · 2 screenshots → 21s demo</strong><br>
+  <a href="https://github.com/jcllobet/nanoframes/raw/refs/heads/main/examples/hindsight.mp4">Download MP4 with sound</a> ·
+  <a href="examples/hindsight/">See the source</a>
+</p>
 
-Keep a film and its editable files together, outside the repositories you work on. From the Nanoframes checkout:
+## Quickstart
 
-```sh
-work=$(./workspace road-survey)
+Nanoframes gives your agent [editing instructions](AGENTS.md), a local renderer, and a library of scenes, music, and sound effects.
+
+### With a coding agent
+
+Open your product repo in Codex, Claude Code, or another coding agent with shell access. Paste this prompt.
+
+```text
+Clone jcllobet/nanoframes from GitHub
+next to my repo with --depth 1.
+In nanoframes, read AGENTS.md and run
+npm ci --prefix browser.
+
+Make a 20-second demo of the latest
+user-visible change in my repo.
+Use real screenshots or footage to show
+the problem, the action, and the result.
+Add captions so it works on mute.
+Give me the MP4 and editable project.
 ```
 
-This creates `~/Movies/Nanoframes/road-survey/` or reopens it. Use `"$work"` for scenes, media, scripts, captions, previews and exports. When working from another repo, call the helper by its full path. The same project name opens the same folder from any repo. Run `./workspace --root` to find the library.
+For a second cut, try **“Open on the result. Make an eight-second GIF that loops in my README.”**
 
-Set `NANOFRAMES_HOME` to an absolute directory in your shell profile to change the library for all repos. This selects a location, not a migration or a sync service.
+### Render the example yourself
 
-`render` and `sheet` put bare output filenames in the folder printed by `./workspace` without arguments. Set `NANOFRAMES_PROJECT=road-survey` in your environment to select that project. Otherwise the helper uses the current library project, or the calling repo’s name and a checksum of its path. Outside Git it uses the working directory. Two checkouts with the same name get separate defaults.
+The Hindsight demo needs Bash, Node.js 22+ with npm, Chrome, and FFmpeg with libx264 and ffprobe. For Chromium, set `CHROME_PATH` to its executable. The narration and music are included. No agent or API key required.
 
-An output path with a slash is explicit, including `./film.mp4`. For a bare input name, `sheet` checks the workspace before the current directory. It saves sheets beside films already in the library and puts sheets for other inputs in the workspace. Frame generators write to stdout, so redirect stills into your project.
+```sh
+git clone --depth 1 https://github.com/jcllobet/nanoframes.git
+cd nanoframes
+npm ci --prefix browser
+work=$(./workspace hindsight-demo)
+./render -a examples/hindsight/hindsight.flac 24 "$work/demo.mp4" \
+  node browser/frames.mjs examples/hindsight/index.html 1280x720 0:509
+```
+
+Open `~/Movies/Nanoframes/hindsight-demo/demo.mp4`. You should see 21 seconds of captioned video at 1280×720.
+
+## Examples
+
+You can also start with a recording or a question. Open Nanoframes in your agent, point it at the material, and tell it what the viewer should understand.
+
+| Ask your agent | See how it works |
+| --- | --- |
+| “Show me why I shouldn't delete these three lines.” | [Follow a diff back to the conversation behind it](examples/README.md#product-capture) |
+| “Did the moon ever cover the whole sun?” | [Gather twelve stills into a grid, then reveal the missing moment](examples/README.md#many-to-one) |
+| “Prove this clip lasts four seconds.” | [Animate real terminal output](examples/README.md#explainers) |
+| “Why does this label go blurry when I zoom in?” | [Compare two captures with a wipe](examples/update.html) |
 
 ## Find the material
 
-Check the product README, docs and landing page for captures that match the revision. No login? Try an existing demo or mount the relevant component with sample data. [How Hindsight uses real screenshots](examples/README.md#product-capture).
+For product demos, look for screenshots or recordings that match the revision. If a login blocks capture, use the real component with sample data and label the reconstruction.
 
-For a launch, [study a reference](docs/launches.md). Search 485 films by visual detail or [time-coded observation](examples/observations.json). The [teardown skill](.agents/skills/video-teardown/SKILL.md) offers creative questions and optional Python tools to compare frames, inspect movement and plot sound against picture. Use them on references or your own draft.
+For sound, browse the [111 effects and 48 music tracks](sound/README.md#effects-and-music) in the checkout.
+
+For inspiration, [search 485 launch films](docs/launches.md) by what happens on screen. The catalog and [time-coded notes](examples/observations.json) work offline with Node.js 22.18+. The videos are hosted separately.
 
 ```sh
 node launch.mjs search "code diff"
@@ -34,28 +88,49 @@ node launch.mjs study decision code
 node launch.mjs recipe product-demo/linear-31e1ee33
 ```
 
-## Try one frame
+[Study Claude Code’s Agent View](examples/claude-code/README.md) to see how a lasso pulls scattered terminals into one window. The guide is public. The editable reconstruction stays local.
 
-For HTML, use Node 22+ and Chrome (`CHROME_PATH` can point to Chromium). Install the browser dependency once. The helper sets `--frame` and awaits `window.draw(frame)` when present.
+## Local projects
+
+Nanoframes keeps scenes, media, and exports together outside your repo. From the Nanoframes directory, create or reopen a project by name.
 
 ```sh
-npm ci --prefix browser
-work=$(./workspace terminal-demo)
-node browser/frames.mjs examples/terminal.html 960x540@2 180 > "$work/still.png"
+work=$(./workspace road-survey)
 ```
 
-`@2` doubles each pixel dimension without changing layout. Check a recording's actual resolution before cropping it.
+`$work` now points to `~/Movies/Nanoframes/road-survey/`. Run `./workspace --root` to find your library. From another repo, call the helper by its full path with the same project name.
+
+<details>
+<summary>Change the library or set a default project</summary>
+
+Set `NANOFRAMES_HOME` to an absolute directory in your shell profile. Existing files stay where they are.
+
+For bare output names, `render` and `sheet` use the directory from `./workspace`. Set `NANOFRAMES_PROJECT=road-survey` to select a project. Otherwise the helper uses the current library project or derives a name from the Git root and a checksum of its path. Outside Git it uses the working directory. Two checkouts with the same name get separate defaults.
+
+A slash makes an output path explicit, including `./film.mp4`. For a bare input name, `sheet` checks the workspace before the current directory. It saves sheets beside films already in the library and puts sheets for other inputs in the workspace.
+
+</details>
+
+## Try one frame
+
+After [installing the browser dependency](#render-the-example-yourself), check a close-up before rendering the whole video.
+
+```sh
+work=$(./workspace hindsight-demo)
+node browser/frames.mjs examples/hindsight/index.html 1280x720@2 288 > "$work/still.png"
+```
+
+This captures the highlighted fix at 12 seconds. `@2` doubles each pixel dimension without changing the layout. The browser sets the CSS property `--frame` and waits for `window.draw(frame)` when present.
 
 ## Export and inspect
 
-`render` pipes PNG, JPEG or binary PPM frames from any command into FFmpeg. Use Bash, FFmpeg with libx264 and ffprobe. `-a` trims or pads sound to the picture. The destination changes only on success.
+`render` accepts PNG, JPEG, or binary PPM frames from any command. In the [demo](#render-the-example-yourself), `0:509` draws frames 0 through 508. `-a` trims or pads the soundtrack to match. The destination changes only on success.
 
 ```sh
-work=$(./workspace terminal-demo)
-./render -a examples/terminal/narration.flac 24 "$work/film.mp4" node browser/frames.mjs examples/terminal.html 960x540 0:255
-./sheet "$work/film.mp4"
+work=$(./workspace hindsight-demo)
+./sheet "$work/demo.mp4"
 ```
 
-`0:255` draws frames 0 through 254. `sheet` samples the export and reports timing and loudness. If something looks wrong, compare that moment with a single rendered frame.
+Open `demo.sheet.png` beside the video to check 12 frames at a glance. The command also reports duration, frame count, and loudness.
 
-[Sound and voice](sound/README.md) · [Optional kits](kits/) · [Python example](examples/eclipse.py) · [Blind comparison](benchmark/README.md)
+[Sound and voice](sound/README.md) · [UI and motion kits](kits/) · [Python example](examples/eclipse.py) · [Video teardown](.agents/skills/video-teardown/SKILL.md) · [Blind comparison](benchmark/README.md)
