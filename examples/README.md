@@ -1,6 +1,6 @@
 # Editing the examples
 
-Render from the repo root after the [browser setup](../README.md#try-one-frame). The [launch catalog](../docs/launches.md) is for creative references. The examples below show how to implement individual techniques.
+Render from the repo root after the [browser setup](../README.md#try-one-frame). Bare export names go to the [local workspace](../README.md#local-projects). The [launch catalog](../docs/launches.md) is for creative references. The examples below show how to implement individual techniques.
 
 ## Replication: Claude Code
 
@@ -32,10 +32,10 @@ The FLAC contains the Kokoro narration and synthesized score. The mark and scree
 
 ## Explainers
 
-**Ask the file.** The [terminal](terminal.html) displays recorded output. Refresh it from the real clip before changing any numbers. `96 ÷ 24 = 4` describes the clip, not the explainer.
+**Ask the file.** The [terminal](terminal.html) displays recorded output. Compare it with the real clip before changing any numbers. `96 ÷ 24 = 4` describes the clip, not the explainer.
 
 ```sh
-ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,r_frame_rate -of default=nw=1 examples/beats.mp4 > examples/terminal/probe.txt
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,r_frame_rate -of default=nw=1 examples/beats.mp4 | diff - examples/terminal/probe.txt
 ./render -a examples/terminal/narration.flac 24 terminal.mp4 node browser/frames.mjs examples/terminal.html 960x540 0:255
 ```
 

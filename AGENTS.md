@@ -1,5 +1,7 @@
 Make or edit a video the viewer will understand and want to share. If the direction is open, choose the story. Ask only for missing material the film depends on.
 
+Keep each film outside both the Nanoframes checkout and the product repo. Before writing files, run `work=$(./workspace project-name)` from the Nanoframes directory. Choose a distinct, descriptive name for a new film. Reuse its folder for revisions. Keep editable code, copied or downloaded media, audio, captions, previews and exports under `"$work"`. Use temporary directories for disposable files. Read source material in place. Write to a repo only when the user explicitly asks. Deliver absolute local paths. See [local projects](README.md#local-projects).
+
 Show what happened. For software, look in the repo for real screenshots, recordings and demos. Follow a change to the screen, action and result. If access is gated, try the actual components with sample data. Label reconstructions. Check what the pictures and words imply against the source.
 
 For missing artwork or editable SVG layers, use [video-assets](.agents/skills/video-assets/SKILL.md) to find and verify sources, then prepare the art for motion.
