@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Nanoframes motion kit</title>
+<style>
+  body { margin: 0; background: #f7f4ed; color: #172f32; font-family: system-ui, sans-serif; }
+  main { height: 100vh; display: grid; align-content: center; gap: 3vw; margin: 0 9vw; }
+  h1 { font-size: 5.5vw; letter-spacing: -.05em; margin: 0; }
+  p { margin: 0; font: 2.4vw monospace; height: 3vw; }
+  figure { height: 19vw; margin: 0; border-radius: 1.5vw; }
+  figure div { display: grid; place-items: center; background: #e7ded2; font-size: 4vw; }
+  figure div + div { background: #94dcc3; }
+</style>
+<main>
+  <header><h1 data-nf="per-word-rise">From notes to a plan</h1></header>
+  <p>&gt; <span data-nf="typed-prompt">Group these tasks by owner.</span></p>
+  <section>
+    <figure data-nf="before-after-wipe">
+      <div>Write · Review · Publish</div>
+      <div>Ari: Write · Kit: Review and publish</div>
+    </figure>
+  </section>
+</main>
+<script type="module">
+  import { mountMotion } from '../kits/hyperframes.js';
+  const rise = mountMotion(document.querySelector('header'), 5);
+  const type = mountMotion(document.querySelector('p'), 2);
+  const wipe = mountMotion(document.querySelector('section'), 2.5);
+  window.draw = frame => {
+    const seconds = frame / 30;
+    rise(seconds);
+    type(seconds - 1);
+    wipe(seconds - 2.5);
+  };
+  window.draw(149);
+</script>

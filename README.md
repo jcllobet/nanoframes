@@ -122,6 +122,25 @@ node browser/frames.mjs examples/hindsight/index.html 1280x720@2 288 > "$work/st
 
 This captures the highlighted fix at 12 seconds. `@2` doubles each pixel dimension without changing the layout. The browser sets the CSS property `--frame` and waits for `window.draw(frame)` when present.
 
+## Animate text and comparisons
+
+[Render the motion example](examples/motion.html) to see three [Hyperframes](https://github.com/heygen-com/hyperframes/tree/12906e0bfba41b72d9aad83d6a98c0c8943e5682/registry/components) components adapted to the Nanoframes frame clock. No GSAP or network access is needed.
+
+```sh
+work=$(./workspace motion-demo)
+./render 30 "$work/motion.mp4" node browser/frames.mjs examples/motion.html 1280x720 0:150
+```
+
+In your HTML, put `data-nf="per-word-rise"` or `data-nf="typed-prompt"` on a plain text element. For `data-nf="before-after-wipe"`, give the container a size and two aligned children, before then after. Mount once on their parent and seek in seconds, including when you jump back to an earlier frame:
+
+```js
+import { mountMotion } from './kits/hyperframes.js';
+const seek = mountMotion(document.querySelector('main'), 5);
+window.draw = frame => seek(frame / 30);
+```
+
+Keep [hyperframes.js](kits/hyperframes.js), [motion.js](kits/motion.js) and the [Hyperframes license](kits/HYPERFRAMES-LICENSE) together when copying the kit.
+
 ## Export and inspect
 
 `render` accepts PNG, JPEG, or binary PPM frames from any command. In the [demo](#render-the-example-yourself), `0:509` draws frames 0 through 508. `-a` trims or pads the soundtrack to match. The destination changes only on success.
