@@ -8,7 +8,9 @@ For missing artwork or editable SVG layers, use [video-assets](.agents/skills/vi
 
 To reverse engineer a video into a close copy, follow [video-teardown](.agents/skills/video-teardown/replicate.md). Assume only the reference film is available. Discover missing assets immediately. Rebuild the layers and sound, then compare the exports locally.
 
-For original launch films, [search the catalog](docs/launches.md). Find films that solve a similar creative problem. Watch them and study the opening, story, composition, movement, editing rhythm and relationship between picture and sound. Borrow the techniques that serve this product. Make the film your own. Say which moments informed the edit, or what you couldn't inspect.
+For original launch films, [search the launch video catalog](docs/launches.md). Find films that solve a similar creative problem. Watch them and study the opening, story, composition, movement, editing rhythm and relationship between picture and sound. Borrow the techniques that serve this product. Make the film your own. Say which moments informed the edit, or what you couldn't inspect.
+
+For individual shots, search the separate component catalog with `node kits/component-catalog.mjs <term>`. Use `--native` for executable `data-nf` components. Mount once with `mountComponents` and pass shot-local frame numbers, not elapsed seconds. See [the examples](README.md#animate-text-and-comparisons). Run `bash browser/test.sh` after a change to the frame producer or components.
 
 Choose your tools. Explore the available files, commands and [examples](README.md). Write your own code when useful. If something fails, inspect the output, isolate the smallest failing moment, fix the cause and check it again. Keep the last good cut.
 
